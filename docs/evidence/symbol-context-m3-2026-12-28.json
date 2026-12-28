@@ -461,7 +461,12 @@
     }
   ],
   "evaluatorTypecheckReworkAttempts": 1,
-  "ci": "pending independent PR CI",
+  "ci": {
+    "runId": 52399345695,
+    "testedHead": "9d48ff4894f313fe9dff40519efac742a25ef6ca",
+    "conclusion": "success",
+    "checkedAtUtc": "2026-12-28T22:31:39.003332+00:00"
+  },
   "summary": {
     "full": {
       "coverage": 6,

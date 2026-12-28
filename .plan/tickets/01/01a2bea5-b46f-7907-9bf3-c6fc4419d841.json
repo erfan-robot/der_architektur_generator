@@ -14,16 +14,16 @@
   "acceptance": [
     {
       "text": "Aliased and shadowed cases and multiline ranges pass",
-      "met": false
+      "met": true
     },
     {
       "text": "source metadata private, old graph unchanged.",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T21:54:20.399Z",
-  "updatedAt": "2026-12-28T21:59:29.696Z",
+  "updatedAt": "2026-12-28T22:31:38.164Z",
   "assignee": null,
   "outcome": {
     "summary": "Optional checker-resolved named import symbol positions implemented with canonical declaration identity, aliases/reexports, owner and full multiline call, shadow exclusion and explicit unresolved; legacy graph byte-equivalent in fixture.",

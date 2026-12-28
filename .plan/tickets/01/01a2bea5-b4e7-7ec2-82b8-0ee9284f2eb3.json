@@ -14,20 +14,20 @@
   "acceptance": [
     {
       "text": "Unicode and too-small budget tests",
-      "met": false
+      "met": true
     },
     {
       "text": "overlap and three-run deterministic comparisons",
-      "met": false
+      "met": true
     },
     {
       "text": "old CLI unchanged.",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T21:54:20.519Z",
-  "updatedAt": "2026-12-28T22:28:20.951Z",
+  "updatedAt": "2026-12-28T22:31:38.387Z",
   "assignee": null,
   "outcome": {
     "summary": "Optional --mode symbol with full seeds, fair direct-site excerpts, deterministic merged line spans and explicit budget omissions; default legacy output byte-identical on RAG100. Typecheck corrected once for metadata rank shape; all ten semantic tests green.",

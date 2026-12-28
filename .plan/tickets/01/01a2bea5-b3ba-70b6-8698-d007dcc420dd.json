@@ -5,7 +5,7 @@
   "title": "Symbol-aware context prototype with frozen byte-budget and milestone measurements",
   "kind": "feature",
   "description": "Optional symbol mode; see docs/SYMBOL-CONTEXT-SEED.md. Keep control and frozen target unchanged.",
-  "status": "in_planning",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,18 +14,24 @@
   "acceptance": [
     {
       "text": "M0–M3 verified",
-      "met": false
+      "met": true
     },
     {
       "text": "raw metrics and exact source revisions retained",
-      "met": false
+      "met": true
     },
     {
       "text": "draft PR only.",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T21:54:20.218Z",
-  "updatedAt": "2026-12-28T21:54:20.218Z"
+  "updatedAt": "2026-12-28T22:31:38.967Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "M0–M3 complete and verified; optional prototype stays draft pending owner review. No consumer pin or production change; ARCH20 follow-up separate.",
+    "verifiedBy": "ARCH16–19 done, PR2 independent green, actual witness gate passed."
+  },
+  "completedAt": "2026-12-28T22:31:38.967Z"
 }

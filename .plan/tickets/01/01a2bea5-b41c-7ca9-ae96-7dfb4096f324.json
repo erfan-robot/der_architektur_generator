@@ -14,12 +14,12 @@
   "acceptance": [
     {
       "text": "Seed and old-mode timings/hashes committed, Deno and compiler pins recorded, lint decision justified.",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T21:54:20.316Z",
-  "updatedAt": "2026-12-28T21:55:38.506Z",
+  "updatedAt": "2026-12-28T22:31:38.005Z",
   "assignee": null,
   "outcome": {
     "summary": "Frozen seed 427d28d, code identical to old control; 3 byte-identical full-mode outputs, 63856 JSON bytes (63857 stdout), 6/7 full files, duet omitted; median 1151.18 ms. JS/TS lint range probe passes but syntax-only cannot establish symbol identity. Use existing TypeScript checker.",

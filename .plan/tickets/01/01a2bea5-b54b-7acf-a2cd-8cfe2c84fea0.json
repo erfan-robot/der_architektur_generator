@@ -5,7 +5,7 @@
   "title": "Compare symbol and original modes against frozen RAG100 witness checklist",
   "kind": "task",
   "description": "M3: 7 independently evaluated inputs at <=64000 UTF-8 bytes, including duet import plus call, sync; 3 repeat runs each, hashes, byte sizes, times, documented limits; tests and Pages build; draft PR.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,14 +14,20 @@
   "acceptance": [
     {
       "text": "Report all seven witnesses, actual bytes, timing medians/ranges and tests",
-      "met": false
+      "met": true
     },
     {
       "text": "explicitly report failure if gate unmet.",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T21:54:20.619Z",
-  "updatedAt": "2026-12-28T21:54:20.619Z"
+  "updatedAt": "2026-12-28T22:31:38.872Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Independent PR #2 CI 52399345695 success for tested head 9d48ff4. Frozen evaluator 7/7 symbol vs 6/7 whole at 64k; three identical hashes each; 19 local tests and pages build. Retrieval gate passed, no coding-velocity proof.",
+    "verifiedBy": "Exact head CI green; docs/SYMBOL-CONTEXT-REPORT.md and raw M3 evidence."
+  },
+  "completedAt": "2026-12-28T22:31:38.872Z"
 }

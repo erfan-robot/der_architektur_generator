@@ -1,6 +1,6 @@
 # Symbol context prototype — frozen RAG100 comparison
 
-**Result: retrieval witness gate passed.** Independent PR CI pending.
+**Result: retrieval witness gate passed.** [Independent PR CI](https://github.com/erfan-robot/der_architektur_generator/actions/runs/52399345695) passed.
 Same five seeds, same source revision, same config and pinned compiler,
 same 64,000 UTF-8-byte limit. Three CLI runs per mode.
 
