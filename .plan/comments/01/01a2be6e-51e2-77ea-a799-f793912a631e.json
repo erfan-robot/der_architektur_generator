@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be6e-51e2-77ea-a799-f793912a631e",
+  "ticketId": "01a2be66-e174-7ecb-9c19-853fe099df52",
+  "body": "User approved generator PR1; merged as 3b268d2. Main Deno checks and Pages workflow passed. Same Ragdoll base witness coverage increased from 0/18 to 18/18 with expanded scope, 10/10 actor alias witnesses. Pin adoption is separate RAG-98.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T20:53:50.690Z"
+}

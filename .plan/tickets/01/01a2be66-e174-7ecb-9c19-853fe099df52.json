@@ -5,7 +5,7 @@
   "title": "Resolve mixed JavaScript and TypeScript dependencies with committed Deno import maps",
   "kind": "bug",
   "description": "Extend compiler-scoped graph to JS/MJS/CJS/JSX sources; resolve exact local and prefix Deno inline imports from tracked root deno.json/deno.jsonc at selected revision, prioritize direct callers in bounded context; preserve no external reads or execution. Compare before/after on the same Ragdoll commit.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -31,7 +31,7 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T20:45:43.156Z",
-  "updatedAt": "2026-12-28T20:51:14.531Z",
+  "updatedAt": "2026-12-28T20:53:50.682Z",
   "repro": {
     "steps": [
       "Run semantic context on src/actor-status.mjs in Ragdoll base 9a3633b",
@@ -40,5 +40,10 @@
     "expected": "Legacy seed and local aliases resolve within the declared source scope.",
     "actual": "Legacy seed refused; typed source returned only itself because .mjs aliases were unresolved."
   },
-  "assignee": null
+  "assignee": null,
+  "outcome": {
+    "summary": "User approved generator PR1; merged as 3b268d2. Main Deno checks and Pages workflow passed. Same Ragdoll base witness coverage increased from 0/18 to 18/18 with expanded scope, 10/10 actor alias witnesses. Pin adoption is separate RAG-98.",
+    "verifiedBy": "PR 52383130643; main Deno 52383303571; Pages 52383303761; 15 tests, two builds."
+  },
+  "completedAt": "2026-12-28T20:53:50.682Z"
 }
