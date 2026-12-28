@@ -12,8 +12,9 @@ import {
 import { buildContext } from "../src/context.ts";
 import { buildSymbolContext } from "../src/symbol-context.ts";
 import { navigateSymbols } from "../src/navigation.ts";
+import { reverseImpact } from "../src/impact.ts";
 const usage =
-  "Usage: semantic generate|check|context|find|inspect --project PATH --config FILE [--ref HEAD] [--out DIR] [--seed PATH ... --budget BYTES --mode full|symbol] [--query ID_OR_NAME --match exact|contains --budget BYTES --limit N]";
+  "Usage: semantic generate|check|context|find|inspect|impact --project PATH --config FILE [--ref HEAD] [--out DIR] [--seed PATH ... --budget BYTES --mode full|symbol] [--query ID_OR_NAME --match exact|contains --budget BYTES --limit N]";
 if (import.meta.main) {
   try {
     const [command, ...args] = Deno.args;
@@ -22,11 +23,14 @@ if (import.meta.main) {
       Deno.exit(0);
     }
     if (
-      !["generate", "check", "context", "find", "inspect"].includes(command)
+      !["generate", "check", "context", "find", "inspect", "impact"].includes(
+        command,
+      )
     ) {
       throw Error("Unknown command");
     }
-    const navigation = command === "find" || command === "inspect";
+    const navigation = command === "find" || command === "inspect" ||
+      command === "impact";
     const flags = new Map<string, string>(), seeds: string[] = [];
     for (let i = 0; i < args.length; i += 2) {
       const k = args[i], v = args[i + 1];
@@ -72,7 +76,18 @@ if (import.meta.main) {
     const graph = analyzeTypeScript(sources, config, denoConfig, {
       symbolSites: navigation || command === "context" && mode === "symbol",
     });
-    if (command === "find" || command === "inspect") {
+    if (command === "impact") {
+      console.log(
+        JSON.stringify(
+          reverseImpact(graph, {
+            query: flags.get("--query") ?? "",
+            revision,
+            budget: Number(flags.get("--budget") ?? 24000),
+            limit: Number(flags.get("--limit") ?? 50),
+          }),
+        ),
+      );
+    } else if (command === "find" || command === "inspect") {
       const match = flags.get("--match") ?? "exact";
       if (match !== "exact" && match !== "contains") {
         throw Error("Invalid match mode");
