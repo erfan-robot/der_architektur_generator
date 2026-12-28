@@ -5,7 +5,7 @@
   "title": "Add read-only impact query with reverse graph and test-candidate witnesses",
   "kind": "task",
   "description": "ARCH23 seed: exact path/ID, direct/transitive callers/reverse dependency paths, cycle-safe distance, capped output, test candidates with evidence, mark unknown/dynamic; no execution or code changes.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,18 +14,37 @@
   "acceptance": [
     {
       "text": "Direct/transitive/cyclic/unknown cases validated",
-      "met": false
+      "met": true
     },
     {
       "text": "test candidates link to evidence",
-      "met": false
+      "met": true
     },
     {
       "text": "bounded and byte-reproducible.",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T22:45:12.820Z",
-  "updatedAt": "2026-12-28T22:45:12.820Z"
+  "updatedAt": "2026-12-28T23:22:22.468Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Cycle-safe file/symbol reverse graph, explicit edge witnesses, deduplicated test candidates, deterministic byte caps; evidence docs/evidence/semantic-navigation-r01-2026-12-28.json; all local checks passed.",
+    "changedFiles": [
+      "README.md",
+      "bin/semantic.ts",
+      "fixtures/navigation/config.json",
+      "fixtures/navigation/core/a.ts",
+      "fixtures/navigation/core/b.ts",
+      "fixtures/navigation/core/entry.ts",
+      "fixtures/navigation/tests/cycle.test.ts",
+      "src/impact.ts",
+      "tests/semantic.test.ts"
+    ],
+    "commits": [
+      "a175c4fd09e597dce9107884e84efc9b8c3cf0f1"
+    ]
+  },
+  "completedAt": "2026-12-28T23:22:22.468Z"
 }

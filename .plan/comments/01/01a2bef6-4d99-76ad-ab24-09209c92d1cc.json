@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bef6-4d99-76ad-ab24-09209c92d1cc",
+  "ticketId": "01a2bed4-47f4-7e5f-8eaf-67ebfcc5e5db",
+  "body": "Cycle-safe file/symbol reverse graph, explicit edge witnesses, deduplicated test candidates, deterministic byte caps; evidence docs/evidence/semantic-navigation-r01-2026-12-28.json; all local checks passed.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T23:22:22.489Z"
+}
