@@ -5,7 +5,7 @@
   "title": "Document setup and add CI reproducibility checks",
   "kind": "task",
   "description": "Add user-facing setup/readme, pinned Plantool and independent Deno CI, publish tested initial main.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -18,20 +18,21 @@
     },
     {
       "text": "CI checks code, tests and Plantool state",
-      "met": false
+      "met": true
     },
     {
       "text": "Release checkpoint with verified initial main",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:08:25.029Z",
-  "updatedAt": "2026-12-28T19:18:20.153Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-28T19:18:19.811Z",
-    "expiresAt": "2026-12-28T21:18:19.811Z"
-  }
+  "updatedAt": "2026-12-28T19:21:05.811Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Initial standalone main verified by clean recursive public clone, exact pinned Plantool, seven tests, Plantool validation and successful Pages build. CLI install locally tested, no global environment changes.",
+    "verifiedBy": "CI run 52367210402 and Pages run 52367210409 succeeded, main c5388be2e9af5a977db677ed3df34029b2811889; fresh clone exact tree 52e17f480aa29706fe4c7c9d4e442d30b5d3794b."
+  },
+  "completedAt": "2026-12-28T19:21:05.811Z"
 }

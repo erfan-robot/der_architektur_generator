@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be19-681c-7697-a611-0f61c3c5d7d7",
+  "ticketId": "01a2be0d-cc45-72b3-bf85-7d65c22c6283",
+  "body": "Initial standalone main verified by clean recursive public clone, exact pinned Plantool, seven tests, Plantool validation and successful Pages build. CLI install locally tested, no global environment changes.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:21:05.820Z"
+}

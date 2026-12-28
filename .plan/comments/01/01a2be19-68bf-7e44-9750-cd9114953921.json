@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be19-68bf-7e44-9750-cd9114953921",
+  "ticketId": "01a2be0f-d716-78b1-ba2f-2544317305ab",
+  "body": "Public website actual HTTP 200, exact source revision verified on roadmap, example HTML and JSON. SVG and both PlantUML downloads fetched; 6 demo files, 4 modules, 3 module arrows, no diagnostics. Only synthetic fixture and sanitized plan published.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:21:05.983Z"
+}

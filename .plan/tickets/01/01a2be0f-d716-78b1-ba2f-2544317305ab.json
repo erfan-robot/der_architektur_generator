@@ -5,7 +5,7 @@
   "title": "Publish read-only roadmap and synthetic demo via GitHub Pages",
   "kind": "feature",
   "description": "Automatic main-push Pages build; use the pinned Plantool sanitized export and an explicitly tracked synthetic Godot fixture only. Do not copy raw repository source or other project graphs, private config/logs. Link roadmap to generated example and exact source revision.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -22,16 +22,17 @@
     },
     {
       "text": "GitHub Pages workflow green and URL verified",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:10:38.870Z",
-  "updatedAt": "2026-12-28T19:18:50.260Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-28T19:18:20.015Z",
-    "expiresAt": "2026-12-28T21:18:20.015Z"
-  }
+  "updatedAt": "2026-12-28T19:21:05.977Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Public website actual HTTP 200, exact source revision verified on roadmap, example HTML and JSON. SVG and both PlantUML downloads fetched; 6 demo files, 4 modules, 3 module arrows, no diagnostics. Only synthetic fixture and sanitized plan published.",
+    "verifiedBy": "GitHub Pages run 52367210409 green; https://erfan-robot.github.io/der_architektur_generator/ and example/architecture.html checked live."
+  },
+  "completedAt": "2026-12-28T19:21:05.977Z"
 }
