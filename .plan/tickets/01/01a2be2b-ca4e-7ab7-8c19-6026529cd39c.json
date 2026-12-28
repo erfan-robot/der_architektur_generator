@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be2b-ca4e-7ab7-8c19-6026529cd39c",
+  "number": 13,
+  "title": "Evaluate end-to-end coding effort using technical context",
+  "kind": "task",
+  "description": "On independent comparable real tickets, separate source discovery, actual coding, tests and review. Use predeclared coverage and identical quality gate. Do not equate retrieval reduction with productivity.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Decide whether deterministic context actually saves assistant effort.",
+  "acceptance": [
+    {
+      "text": "Record comparable task baselines and tool/read measurements",
+      "met": false
+    },
+    {
+      "text": "Record acceptance and regressions",
+      "met": false
+    },
+    {
+      "text": "Report effort savings only if supported",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:41:10.606Z",
+  "updatedAt": "2026-12-28T19:41:10.606Z"
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be2b-4e15-7013-bd83-2bea248a4ace",
+  "ticketId": "01a2be23-6cbf-7400-984f-72209d279c07",
+  "body": "Prepared Mimico draft #13 (local scoped TS graph and Pages CI green; older MJS/import-map aliases not fully resolved) and separate private integration (private CI smoke passed, no publication); main branches unchanged.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:40:38.805Z"
+}

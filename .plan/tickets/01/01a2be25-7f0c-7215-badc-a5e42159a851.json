@@ -5,7 +5,7 @@
   "title": "Publish the generator's own code architecture",
   "kind": "task",
   "description": "Generate the real public project's graph alongside the small synthetic examples.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -22,15 +22,16 @@
     },
     {
       "text": "Published site contains only configured metadata and example graphs",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:34:18.124Z",
-  "updatedAt": "2026-12-28T19:34:27.606Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-28T19:34:18.186Z",
-    "expiresAt": "2026-12-28T20:34:18.186Z"
-  }
+  "updatedAt": "2026-12-28T19:40:38.197Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Self-architecture live (17 files, 84 symbols, 313 resolved call sites); roadmap links verified; CI and Pages green.",
+    "verifiedBy": "GitHub runs 52369868605 and 52369869054; public JSON exact revision a254c1b"
+  },
+  "completedAt": "2026-12-28T19:40:38.197Z"
 }

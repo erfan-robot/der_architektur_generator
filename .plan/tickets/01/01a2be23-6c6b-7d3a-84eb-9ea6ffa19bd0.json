@@ -14,18 +14,19 @@
   "acceptance": [
     {
       "text": "Pin a tested generator revision",
-      "met": false
+      "met": true
     },
     {
       "text": "Verify graph generation",
-      "met": false
+      "met": true
     },
     {
       "text": "No production workflow change without review",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:32:02.283Z",
-  "updatedAt": "2026-12-28T19:32:02.283Z"
+  "updatedAt": "2026-12-28T19:41:10.522Z",
+  "assignee": null
 }

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be2b-4dc7-70ea-98bb-232902e8f78e",
+  "ticketId": "01a2be23-6c6b-7d3a-84eb-9ea6ffa19bd0",
+  "body": "Prepared Plantool draft #83, verified local graph and context, Pages and CI green; main unchanged pending review. https://github.com/erfan-robot/plantool/pull/83",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:40:38.727Z"
+}

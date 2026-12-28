@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be2b-c92b-7e44-90ea-f480a0d9a74c",
+  "ticketId": "01a2be0d-ccde-7872-9701-a88a4a63b1bb",
+  "body": "Stacked draft CI and Pages build both green. Existing PRs untouched; deployment requires the chosen module branch workflow.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:41:10.315Z"
+}

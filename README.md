@@ -10,7 +10,8 @@ and optionally checks architectural rules. The optional TypeScript adapter uses 
 
 [Public roadmap](https://erfan-robot.github.io/der_architektur_generator/) ·
 [Live self-architecture](https://erfan-robot.github.io/der_architektur_generator/architecture/architecture.html) ·
-[Interactive synthetic example](https://erfan-robot.github.io/der_architektur_generator/example/architecture.html)
+[Godot example](https://erfan-robot.github.io/der_architektur_generator/example/architecture.html) ·
+[TypeScript example](https://erfan-robot.github.io/der_architektur_generator/typescript/architecture.html)
 
 ## Use
 
