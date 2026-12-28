@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2beaa-6caa-7974-9976-eb1acff9c3e2",
+  "ticketId": "01a2bea5-b46f-7907-9bf3-c6fc4419d841",
+  "body": "Optional checker-resolved named import symbol positions implemented with canonical declaration identity, aliases/reexports, owner and full multiline call, shadow exclusion and explicit unresolved; legacy graph byte-equivalent in fixture.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T21:59:29.706Z"
+}

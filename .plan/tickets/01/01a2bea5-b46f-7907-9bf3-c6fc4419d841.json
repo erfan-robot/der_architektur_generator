@@ -5,7 +5,7 @@
   "title": "Collect resolved symbol reference ranges using existing compiler host",
   "kind": "task",
   "description": "M1: resolve import aliases, shadowing, calls/uses, precise ranges and owner; unresolved explicit; no new dependencies; keep public graph source-free. Unit tests in mixed JS/TS.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -23,5 +23,11 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T21:54:20.399Z",
-  "updatedAt": "2026-12-28T21:54:20.399Z"
+  "updatedAt": "2026-12-28T21:59:29.696Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Optional checker-resolved named import symbol positions implemented with canonical declaration identity, aliases/reexports, owner and full multiline call, shadow exclusion and explicit unresolved; legacy graph byte-equivalent in fixture.",
+    "verifiedBy": "8 semantic and core regression tests green; evidence M1."
+  },
+  "completedAt": "2026-12-28T21:59:29.696Z"
 }

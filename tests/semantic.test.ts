@@ -304,3 +304,86 @@ Deno.test("limited context prioritizes direct callers over large transitive depe
     "transitive budget omission unreported",
   );
 });
+
+Deno.test("optional symbol sites resolve alias identity, multiline calls and shadowed names", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Sites",
+    roots: [{ path: "src", mode: "module", module: "core" }],
+  });
+  const inputs = [
+    {
+      path: "src/target.ts",
+      text:
+        "export function run(n:number){return n;}\nexport interface Shape {x:number}",
+    },
+    {
+      path: "src/barrel.ts",
+      text: 'export {run, type Shape} from "./target.ts";',
+    },
+    {
+      path: "src/caller.mjs",
+      text:
+        'import {run as alias} from "./barrel.ts";\nfunction outer(){\n alias(\n  1\n );\n function shadow(alias){ alias(2); }\n const f=alias;\n}\nconst aliasString="alias";',
+    },
+    {
+      path: "src/types.ts",
+      text:
+        'import {type Shape as S} from "./target.ts";\nconst data:S={x:1};\nimport {missing} from "npm:nope";',
+    },
+  ];
+  const regular = analyzeTypeScript(inputs, conf);
+  const captured = analyzeTypeScript(inputs, conf, undefined, {
+    symbolSites: true,
+  });
+  const { symbolSites, unresolvedSymbolSites, ...old } = captured;
+  assert(
+    JSON.stringify(regular) === JSON.stringify(old),
+    "legacy graph changed",
+  );
+  const sites = symbolSites?.filter((s) => s.path === "src/caller.mjs") ?? [];
+  assert(
+    sites.length === 3,
+    "shadow or missing real use: " + JSON.stringify(sites),
+  );
+  assert(
+    sites.every((s) =>
+      s.targetPath === "src/target.ts" && s.viaPath === "src/barrel.ts" &&
+      s.symbol === "run" && s.local === "alias"
+    ),
+    "alias target",
+  );
+  assert(
+    sites.some((s) =>
+      s.kind === "call" && s.startLine === 3 && s.endLine === 5 &&
+      s.owner.includes("#outer@")
+    ),
+    "multiline call range",
+  );
+  assert(
+    sites.some((s) => s.kind === "reference" && s.startLine === 7),
+    "reference range",
+  );
+  assert(
+    symbolSites?.some((s) =>
+      s.path === "src/types.ts" && s.typeOnly && s.kind === "reference" &&
+      s.startLine === 2
+    ),
+    "type site",
+  );
+  assert(
+    unresolvedSymbolSites?.some((s) =>
+      s.path === "src/types.ts" && s.reason === "unresolved-named-import"
+    ),
+    "unresolved explicit",
+  );
+  assert(
+    JSON.stringify(captured) ===
+      JSON.stringify(
+        analyzeTypeScript([...inputs].reverse(), conf, undefined, {
+          symbolSites: true,
+        }),
+      ),
+    "not deterministic",
+  );
+});

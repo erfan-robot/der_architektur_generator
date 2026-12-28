@@ -37,7 +37,28 @@ export type SymbolCall = {
   path: string;
   line: number;
 };
+/** Opt-in private context metadata; never included in the default graph. */
+export type SymbolSite = {
+  path: string;
+  targetPath: string;
+  viaPath: string;
+  symbol: string;
+  local: string;
+  typeOnly: boolean;
+  kind: "import" | "call" | "reference";
+  owner: string;
+  startLine: number;
+  endLine: number;
+};
+export type UnresolvedSymbolSite = {
+  path: string;
+  startLine: number;
+  endLine: number;
+  reason: "unsupported-import-form" | "unresolved-named-import";
+};
 export type Graph = {
+  symbolSites?: SymbolSite[];
+  unresolvedSymbolSites?: UnresolvedSymbolSite[];
   language?: "typescript";
   moduleResolution?: {
     config: string | null;

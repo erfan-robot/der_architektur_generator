@@ -5,7 +5,16 @@ import {
   moduleForPath,
   scopedTypeScriptPath,
 } from "../config.ts";
-import type { Edge, Graph, Source, SymbolCall, SymbolNode } from "../graph.ts";
+import type {
+  Edge,
+  Graph,
+  Source,
+  SymbolCall,
+  SymbolNode,
+  SymbolSite,
+  UnresolvedSymbolSite,
+} from "../graph.ts";
+import { collectSymbolSites } from "./sites.ts";
 import type { DenoConfigSnapshot } from "../git.ts";
 import { createLocalResolver, snapshotRoot as root } from "./imports.ts";
 
@@ -20,6 +29,7 @@ export function analyzeTypeScript(
   inputs: Source[],
   config: ArchitectureConfig,
   denoConfig?: DenoConfigSnapshot,
+  options: { symbolSites?: boolean } = {},
 ): Graph {
   const sources = inputs.filter((s) => scopedTypeScriptPath(s.path, config))
     .sort((a, b) => compare(a.path, b.path));
@@ -262,6 +272,22 @@ export function analyzeTypeScript(
       });
     }
   }
+  const symbolSites: SymbolSite[] = [];
+  const unresolvedSymbolSites: UnresolvedSymbolSite[] = [];
+  if (options.symbolSites) {
+    for (const sf of program.getSourceFiles()) {
+      const captured = collectSymbolSites(
+        sf,
+        checker,
+        pathOf,
+        (source) => table.has(source.fileName),
+        (specifier) => resolve(sf.fileName, specifier)?.slice(root.length),
+        (node) => declarations.get(node)?.id,
+      );
+      symbolSites.push(...captured.sites);
+      unresolvedSymbolSites.push(...captured.unresolved);
+    }
+  }
   const key = (x: unknown) => JSON.stringify(x);
   const files = sources.map(({ path }) => ({
     path,
@@ -280,5 +306,13 @@ export function analyzeTypeScript(
     symbols: nodes.sort((a, b) => compare(a.id, b.id)),
     calls: calls.sort((a, b) => compare(key(a), key(b))),
     unresolved: unresolved.sort((a, b) => compare(key(a), key(b))),
+    ...(options.symbolSites
+      ? {
+        symbolSites: symbolSites.sort((a, b) => compare(key(a), key(b))),
+        unresolvedSymbolSites: unresolvedSymbolSites.sort((a, b) =>
+          compare(key(a), key(b))
+        ),
+      }
+      : {}),
   };
 }
