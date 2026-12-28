@@ -182,3 +182,14 @@ fixed, documented Git revision and 18 predeclared references. See
 and [explicit mixed scope](fixtures/ragdoll-mixed-layout.json). The old graph
 found 0/18 witnesses; the new analyzer on the old scope found 10/18 and with the
 expanded scope 18/18. These are retrieval measurements, not a coding speedup.
+
+### Optional symbol-aware context (experimental)
+`deno task semantic context --project /path/to/project --config architecture.config.json --seed src/example.ts --budget 64000 --mode symbol`
+retains complete seed files and emits separate bounded `excerpts` for direct,
+checker-resolved named imports/calls/references, with inclusive line ranges and
+explicit omitted sections. The default (no `--mode`) keeps the original schema
+and whole-file behavior. Namespace/default/dynamic references remain incomplete.
+The context output is local and is not included in public graph artifacts.
+`deno task semantic:measure:symbol /path/to/mimico_active_ragdoll` runs the frozen
+RAG100 case three times per mode and independently checks seven exact source
+witnesses. See [seed and evaluation plan](docs/SYMBOL-CONTEXT-SEED.md).

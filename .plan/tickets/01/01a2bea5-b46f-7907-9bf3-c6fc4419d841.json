@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bea5-b46f-7907-9bf3-c6fc4419d841",
+  "number": 17,
+  "title": "Collect resolved symbol reference ranges using existing compiler host",
+  "kind": "task",
+  "description": "M1: resolve import aliases, shadowing, calls/uses, precise ranges and owner; unresolved explicit; no new dependencies; keep public graph source-free. Unit tests in mixed JS/TS.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2bea5-b3ba-70b6-8698-d007dcc420dd",
+  "why": "Avoid guessing from same-spelling names.",
+  "acceptance": [
+    {
+      "text": "Aliased and shadowed cases and multiline ranges pass",
+      "met": true
+    },
+    {
+      "text": "source metadata private, old graph unchanged.",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T21:54:20.399Z",
+  "updatedAt": "2026-12-28T22:31:38.164Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Optional checker-resolved named import symbol positions implemented with canonical declaration identity, aliases/reexports, owner and full multiline call, shadow exclusion and explicit unresolved; legacy graph byte-equivalent in fixture.",
+    "verifiedBy": "8 semantic and core regression tests green; evidence M1."
+  },
+  "completedAt": "2026-12-28T21:59:29.696Z"
+}

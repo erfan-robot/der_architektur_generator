@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "targetRevision": "2a4bb49153a48eae1e1fcdc09647be19a374a719",
+  "denoVersion": "2.9.10",
+  "configSha256": "4e38551c704a0ed4c87ee89c338b876cc8399454510db4e112ff33a637eb5b1a",
+  "budget": 64000,
+  "seeds": [
+    "src/lab-player-body.mjs",
+    "src/collider-debug.mjs",
+    "tests/player-body.test.mjs",
+    "tests/player-body-movement.test.mjs",
+    "tests/three-collider-overlays.test.mjs"
+  ],
+  "results": {
+    "full": [
+      {
+        "run": 1,
+        "mode": "full",
+        "wallMs": 802.35,
+        "jsonBytes": 63856,
+        "stdoutBytes": 63857,
+        "sha256": "4dc512fba5248b8ac2cbf008a9af257e894e60ca7dc74eb764612c86f013b954",
+        "fullFiles": 11,
+        "excerptFiles": 0,
+        "omittedFiles": 28,
+        "witnesses": [
+          {
+            "path": "src/lab-player-body.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/collider-debug.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body-movement.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/three-collider-overlays.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/duet-rig.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": [
+              7,
+              72,
+              197
+            ]
+          },
+          {
+            "path": "src/duet.mjs",
+            "kind": "omitted",
+            "met": false,
+            "ranges": []
+          }
+        ],
+        "covered": 6,
+        "withinBudget": true
+      },
+      {
+        "run": 2,
+        "mode": "full",
+        "wallMs": 979.77,
+        "jsonBytes": 63856,
+        "stdoutBytes": 63857,
+        "sha256": "4dc512fba5248b8ac2cbf008a9af257e894e60ca7dc74eb764612c86f013b954",
+        "fullFiles": 11,
+        "excerptFiles": 0,
+        "omittedFiles": 28,
+        "witnesses": [
+          {
+            "path": "src/lab-player-body.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/collider-debug.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body-movement.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/three-collider-overlays.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/duet-rig.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": [
+              7,
+              72,
+              197
+            ]
+          },
+          {
+            "path": "src/duet.mjs",
+            "kind": "omitted",
+            "met": false,
+            "ranges": []
+          }
+        ],
+        "covered": 6,
+        "withinBudget": true
+      },
+      {
+        "run": 3,
+        "mode": "full",
+        "wallMs": 871.25,
+        "jsonBytes": 63856,
+        "stdoutBytes": 63857,
+        "sha256": "4dc512fba5248b8ac2cbf008a9af257e894e60ca7dc74eb764612c86f013b954",
+        "fullFiles": 11,
+        "excerptFiles": 0,
+        "omittedFiles": 28,
+        "witnesses": [
+          {
+            "path": "src/lab-player-body.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/collider-debug.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body-movement.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/three-collider-overlays.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/duet-rig.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": [
+              7,
+              72,
+              197
+            ]
+          },
+          {
+            "path": "src/duet.mjs",
+            "kind": "omitted",
+            "met": false,
+            "ranges": []
+          }
+        ],
+        "covered": 6,
+        "withinBudget": true
+      }
+    ],
+    "symbol": [
+      {
+        "run": 1,
+        "mode": "symbol",
+        "wallMs": 997.2,
+        "jsonBytes": 63712,
+        "stdoutBytes": 63713,
+        "sha256": "074dd71a01ba920a2ec4aff2139bb123040604bd7ffd707a37e0a25ffd6c59c5",
+        "fullFiles": 15,
+        "excerptFiles": 5,
+        "omittedFiles": 19,
+        "witnesses": [
+          {
+            "path": "src/lab-player-body.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/collider-debug.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body-movement.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/three-collider-overlays.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/duet-rig.mjs",
+            "kind": "excerpt",
+            "met": true,
+            "ranges": [
+              7,
+              72,
+              197
+            ]
+          },
+          {
+            "path": "src/duet.mjs",
+            "kind": "excerpt",
+            "met": true,
+            "ranges": [
+              5,
+              46,
+              47,
+              48
+            ]
+          }
+        ],
+        "covered": 7,
+        "withinBudget": true
+      },
+      {
+        "run": 2,
+        "mode": "symbol",
+        "wallMs": 958.02,
+        "jsonBytes": 63712,
+        "stdoutBytes": 63713,
+        "sha256": "074dd71a01ba920a2ec4aff2139bb123040604bd7ffd707a37e0a25ffd6c59c5",
+        "fullFiles": 15,
+        "excerptFiles": 5,
+        "omittedFiles": 19,
+        "witnesses": [
+          {
+            "path": "src/lab-player-body.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/collider-debug.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body-movement.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/three-collider-overlays.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/duet-rig.mjs",
+            "kind": "excerpt",
+            "met": true,
+            "ranges": [
+              7,
+              72,
+              197
+            ]
+          },
+          {
+            "path": "src/duet.mjs",
+            "kind": "excerpt",
+            "met": true,
+            "ranges": [
+              5,
+              46,
+              47,
+              48
+            ]
+          }
+        ],
+        "covered": 7,
+        "withinBudget": true
+      },
+      {
+        "run": 3,
+        "mode": "symbol",
+        "wallMs": 1047.37,
+        "jsonBytes": 63712,
+        "stdoutBytes": 63713,
+        "sha256": "074dd71a01ba920a2ec4aff2139bb123040604bd7ffd707a37e0a25ffd6c59c5",
+        "fullFiles": 15,
+        "excerptFiles": 5,
+        "omittedFiles": 19,
+        "witnesses": [
+          {
+            "path": "src/lab-player-body.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/collider-debug.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/player-body-movement.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "tests/three-collider-overlays.test.mjs",
+            "kind": "full",
+            "met": true,
+            "ranges": []
+          },
+          {
+            "path": "src/duet-rig.mjs",
+            "kind": "excerpt",
+            "met": true,
+            "ranges": [
+              7,
+              72,
+              197
+            ]
+          },
+          {
+            "path": "src/duet.mjs",
+            "kind": "excerpt",
+            "met": true,
+            "ranges": [
+              5,
+              46,
+              47,
+              48
+            ]
+          }
+        ],
+        "covered": 7,
+        "withinBudget": true
+      }
+    ]
+  },
+  "milestone": "M3",
+  "ticket": "ARCH-19",
+  "seedRevision": "427d28d3c13da2c833cc9811c87f0a0a8ca1ec62",
+  "implementationLocalRevision": "0bdbb468f7694a002f7f333722eea1cc1a321f66",
+  "implementationTree": "18594e786fb588d1b4256bc85a4efdd36396e50a",
+  "recordedAtUtc": "2026-12-28T22:28:49.095116+00:00",
+  "compilerVersion": "6.0.3",
+  "verification": [
+    {
+      "command": "deno task test",
+      "elapsedMs": 510.34,
+      "exit": 0,
+      "tail": [
+        "ok | 8 passed | 0 failed (401ms)",
+        "",
+        "Task test deno task check && deno test --no-lock --no-npm --no-remote --allow-read --allow-write --allow-run=git,deno tests/graph.test.ts tests/integration.test.ts tests/render.test.ts",
+        "Task check deno check --no-lock --no-npm --no-remote mod.ts bin/architecture.ts tests/graph.test.ts tests/integration.test.ts tests/render.test.ts tools/build_pages.ts"
+      ]
+    },
+    {
+      "command": "deno task semantic:test",
+      "elapsedMs": 373.22,
+      "exit": 0,
+      "tail": [
+        "",
+        "ok | 10 passed | 0 failed (103ms)",
+        "",
+        "Task semantic:test deno test --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read tests/semantic.test.ts"
+      ]
+    },
+    {
+      "command": "deno test --no-npm --no-remote tools/probe_lint_positions_test.ts",
+      "elapsedMs": 73.21,
+      "exit": 0,
+      "tail": [
+        "----- output end -----",
+        "Deno lint AST positions for JS and TS imports and calls ... ok (3ms)",
+        "",
+        "ok | 1 passed | 0 failed (6ms)"
+      ]
+    },
+    {
+      "command": "deno check --cached-only --lock=semantic.lock --frozen-lockfile --no-remote bin/semantic.ts tools/measure_symbols.ts",
+      "elapsedMs": 724.38,
+      "exit": 0,
+      "tail": [
+        "Check bin/semantic.ts",
+        "Check tools/measure_symbols.ts"
+      ]
+    },
+    {
+      "command": "deno task pages:build",
+      "elapsedMs": 697.74,
+      "exit": 0,
+      "tail": [
+        "Task semantic:demo deno task semantic generate --project . --config fixtures/typescript/config.json --out dist/semantic-demo",
+        "Task semantic deno run --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read --allow-write --allow-run=git bin/semantic.ts 'generate' '--project' '.' '--config' 'fixtures/typescript/config.json' '--out' 'dist/semantic-demo'",
+        "Task architecture:own deno task semantic generate --project . --config architecture.config.json --out dist/own-architecture",
+        "Task semantic deno run --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read --allow-write --allow-run=git bin/semantic.ts 'generate' '--project' '.' '--config' 'architecture.config.json' '--out' 'dist/own-architecture'"
+      ]
+    }
+  ],
+  "evaluatorTypecheckReworkAttempts": 1,
+  "ci": {
+    "runId": 52399345695,
+    "testedHead": "9d48ff4894f313fe9dff40519efac742a25ef6ca",
+    "conclusion": "success",
+    "checkedAtUtc": "2026-12-28T22:31:39.003332+00:00"
+  },
+  "summary": {
+    "full": {
+      "coverage": 6,
+      "jsonBytes": 63856,
+      "stdoutBytes": 63857,
+      "medianWallMs": 871.25,
+      "wallRangeMs": [
+        802.35,
+        979.77
+      ],
+      "threeHashesEqual": true,
+      "fullFiles": 11,
+      "excerptFiles": 0,
+      "omittedFiles": 28
+    },
+    "symbol": {
+      "coverage": 7,
+      "jsonBytes": 63712,
+      "stdoutBytes": 63713,
+      "medianWallMs": 997.2,
+      "wallRangeMs": [
+        958.02,
+        1047.37
+      ],
+      "threeHashesEqual": true,
+      "fullFiles": 15,
+      "excerptFiles": 5,
+      "omittedFiles": 19
+    }
+  }
+}

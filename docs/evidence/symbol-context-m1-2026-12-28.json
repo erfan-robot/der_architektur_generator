@@ -1,0 +1,21 @@
+{
+  "milestone": "M1",
+  "ticket": "ARCH-17",
+  "baselineRevision": "78349e7e9057bb17621757f02efd019f18b539d3",
+  "seedRevision": "427d28d3c13da2c833cc9811c87f0a0a8ca1ec62",
+  "implementationStartedUtc": "2026-12-28T21:58:41.848Z",
+  "verificationCompletedUtc": "2026-12-28T21:59:29.608712+00:00",
+  "denoVersion": "2.9.10",
+  "compilerVersion": "6.0.3",
+  "semanticTests": {
+    "passed": 8,
+    "failed": 0,
+    "firstCheckErrors": 0,
+    "reworkAttempts": 0
+  },
+  "coreTestWallMs": 1999.01,
+  "coreResult": "ok | 8 passed | 0 failed (258ms)",
+  "legacyGraphEqualityTestPassed": true,
+  "scope": "Optional symbol metadata only. Named imports with compiler-resolved canonical declarations and alias identity; exact start/end line, owner; shadowing fixture, multiline calls, type-only refs, barrel aliases and unresolved named refs. Namespace/default forms explicit unsupported. No snippets exposed in default graph. Context mode/payload measurement deferred M2/M3.",
+  "timingNote": "Milestone start/end wall timestamps include intervening user question; not active inference time."
+}

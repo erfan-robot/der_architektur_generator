@@ -1,0 +1,186 @@
+{
+  "milestone": "M0",
+  "ticket": "ARCH-16",
+  "seedRevision": "427d28d3c13da2c833cc9811c87f0a0a8ca1ec62",
+  "recordedAtUtc": "2026-12-28T21:55:38.351661+00:00",
+  "targetRevision": "2a4bb49153a48eae1e1fcdc09647be19a374a719",
+  "controlGenerator": "3b268d2601c5b1f806533f3f70f958e1258c11a9",
+  "controlCodeVerifiedIdenticalToSeed": true,
+  "denoVersion": "2.9.10",
+  "compilerVersion": "6.0.3",
+  "budget": 64000,
+  "seeds": [
+    "src/lab-player-body.mjs",
+    "src/collider-debug.mjs",
+    "tests/player-body.test.mjs",
+    "tests/player-body-movement.test.mjs",
+    "tests/three-collider-overlays.test.mjs"
+  ],
+  "expectedContent": [
+    {
+      "path": "src/lab-player-body.mjs",
+      "requirement": "full source"
+    },
+    {
+      "path": "src/collider-debug.mjs",
+      "requirement": "full source"
+    },
+    {
+      "path": "tests/player-body.test.mjs",
+      "requirement": "full source"
+    },
+    {
+      "path": "tests/player-body-movement.test.mjs",
+      "requirement": "full source"
+    },
+    {
+      "path": "tests/three-collider-overlays.test.mjs",
+      "requirement": "full source"
+    },
+    {
+      "path": "src/duet-rig.mjs",
+      "requirement": "resolved LabPlayerBody / resolvePlayerBodyMovementPair import and use"
+    },
+    {
+      "path": "src/duet.mjs",
+      "requirement": "createColliderDebug import line 5 and makeDebug call plus subsequent sync lines 46\u201348"
+    }
+  ],
+  "baselineRuns": [
+    {
+      "run": 1,
+      "wallMs": 1381.26,
+      "wireBytes": 63856,
+      "stdoutBytesIncludingNewline": 63857,
+      "sha256": "4dc512fba5248b8ac2cbf008a9af257e894e60ca7dc74eb764612c86f013b954",
+      "files": 11,
+      "omitted": 28,
+      "covered": [
+        "src/lab-player-body.mjs",
+        "src/collider-debug.mjs",
+        "tests/player-body.test.mjs",
+        "tests/player-body-movement.test.mjs",
+        "tests/three-collider-overlays.test.mjs",
+        "src/duet-rig.mjs"
+      ],
+      "missing": [
+        "src/duet.mjs"
+      ]
+    },
+    {
+      "run": 2,
+      "wallMs": 1084.15,
+      "wireBytes": 63856,
+      "stdoutBytesIncludingNewline": 63857,
+      "sha256": "4dc512fba5248b8ac2cbf008a9af257e894e60ca7dc74eb764612c86f013b954",
+      "files": 11,
+      "omitted": 28,
+      "covered": [
+        "src/lab-player-body.mjs",
+        "src/collider-debug.mjs",
+        "tests/player-body.test.mjs",
+        "tests/player-body-movement.test.mjs",
+        "tests/three-collider-overlays.test.mjs",
+        "src/duet-rig.mjs"
+      ],
+      "missing": [
+        "src/duet.mjs"
+      ]
+    },
+    {
+      "run": 3,
+      "wallMs": 1151.18,
+      "wireBytes": 63856,
+      "stdoutBytesIncludingNewline": 63857,
+      "sha256": "4dc512fba5248b8ac2cbf008a9af257e894e60ca7dc74eb764612c86f013b954",
+      "files": 11,
+      "omitted": 28,
+      "covered": [
+        "src/lab-player-body.mjs",
+        "src/collider-debug.mjs",
+        "tests/player-body.test.mjs",
+        "tests/player-body-movement.test.mjs",
+        "tests/three-collider-overlays.test.mjs",
+        "src/duet-rig.mjs"
+      ],
+      "missing": [
+        "src/duet.mjs"
+      ]
+    }
+  ],
+  "baselineRepeatHashesIdentical": true,
+  "baselineMedianWallMs": 1151.18,
+  "scopeSetupExcluded": true,
+  "lintProbe": [
+    {
+      "file": "probe.mjs",
+      "elapsedMs": 1.691264000000018,
+      "nodes": [
+        {
+          "kind": "import",
+          "range": [
+            8,
+            23
+          ],
+          "excerpt": "create as alias"
+        },
+        {
+          "kind": "call",
+          "range": [
+            67,
+            86
+          ],
+          "excerpt": "alias(\n    x, 2\n  )"
+        },
+        {
+          "kind": "call",
+          "range": [
+            114,
+            121
+          ],
+          "excerpt": "alias()"
+        }
+      ],
+      "diagnostics": 0
+    },
+    {
+      "file": "probe.ts",
+      "elapsedMs": 0.29402899999999477,
+      "nodes": [
+        {
+          "kind": "import",
+          "range": [
+            8,
+            23
+          ],
+          "excerpt": "create as alias"
+        },
+        {
+          "kind": "call",
+          "range": [
+            75,
+            94
+          ],
+          "excerpt": "alias(\n    x, 2\n  )"
+        },
+        {
+          "kind": "call",
+          "range": [
+            130,
+            137
+          ],
+          "excerpt": "alias()"
+        }
+      ],
+      "diagnostics": 0
+    }
+  ],
+  "lintProbeDecision": "Deno.lint.runPlugin returned correct ImportSpecifier/CallExpression ranges for .mjs/.ts, including multiline call and shadowed same-spelling call. The syntax visitor does not resolve identity in this probe; reuse existing TypeScript checker and offline host rather than introducing a second analysis path. Experimental API remains probe only.",
+  "verification": {
+    "semanticTestsPassed": 7,
+    "lintProbeTestsPassed": 1,
+    "planValidatePassed": true,
+    "planCheckWarnings": 0
+  },
+  "measurementNote": "Walltime measures process elapsed including waits, not inference. Payload length excludes CLI trailing newline; stdout bytes include newline. No token telemetry. No implementation change before baseline."
+}

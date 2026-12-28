@@ -1,6 +1,7 @@
 import { parseConfig } from "../mod.ts";
 import { analyzeTypeScript } from "../src/typescript/analyze.ts";
 import { buildContext } from "../src/context.ts";
+import { buildSymbolContext } from "../src/symbol-context.ts";
 const config = parseConfig({
   schemaVersion: 1,
   name: "Fixture",
@@ -302,5 +303,209 @@ Deno.test("limited context prioritizes direct callers over large transitive depe
   assert(
     pack.omitted.includes("src/huge.ts"),
     "transitive budget omission unreported",
+  );
+});
+
+Deno.test("optional symbol sites resolve alias identity, multiline calls and shadowed names", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Sites",
+    roots: [{ path: "src", mode: "module", module: "core" }],
+  });
+  const inputs = [
+    {
+      path: "src/target.ts",
+      text:
+        "export function run(n:number){return n;}\nexport interface Shape {x:number}",
+    },
+    {
+      path: "src/barrel.ts",
+      text: 'export {run, type Shape} from "./target.ts";',
+    },
+    {
+      path: "src/caller.mjs",
+      text:
+        'import {run as alias} from "./barrel.ts";\nfunction outer(){\n alias(\n  1\n );\n function shadow(alias){ alias(2); }\n const f=alias;\n}\nconst aliasString="alias";',
+    },
+    {
+      path: "src/types.ts",
+      text:
+        'import {type Shape as S} from "./target.ts";\nconst data:S={x:1};\nimport {missing} from "npm:nope";',
+    },
+  ];
+  const regular = analyzeTypeScript(inputs, conf);
+  const captured = analyzeTypeScript(inputs, conf, undefined, {
+    symbolSites: true,
+  });
+  const { symbolSites, unresolvedSymbolSites, ...old } = captured;
+  assert(
+    JSON.stringify(regular) === JSON.stringify(old),
+    "legacy graph changed",
+  );
+  const sites = symbolSites?.filter((s) => s.path === "src/caller.mjs") ?? [];
+  assert(
+    sites.length === 3,
+    "shadow or missing real use: " + JSON.stringify(sites),
+  );
+  assert(
+    sites.every((s) =>
+      s.targetPath === "src/target.ts" && s.viaPath === "src/barrel.ts" &&
+      s.symbol === "run" && s.local === "alias"
+    ),
+    "alias target",
+  );
+  assert(
+    sites.some((s) =>
+      s.kind === "call" && s.startLine === 3 && s.endLine === 5 &&
+      s.owner.includes("#outer@")
+    ),
+    "multiline call range",
+  );
+  assert(
+    sites.some((s) => s.kind === "reference" && s.startLine === 7),
+    "reference range",
+  );
+  assert(
+    symbolSites?.some((s) =>
+      s.path === "src/types.ts" && s.typeOnly && s.kind === "reference" &&
+      s.startLine === 2
+    ),
+    "type site",
+  );
+  assert(
+    unresolvedSymbolSites?.some((s) =>
+      s.path === "src/types.ts" && s.reason === "unresolved-named-import"
+    ),
+    "unresolved explicit",
+  );
+  assert(
+    JSON.stringify(captured) ===
+      JSON.stringify(
+        analyzeTypeScript([...inputs].reverse(), conf, undefined, {
+          symbolSites: true,
+        }),
+      ),
+    "not deterministic",
+  );
+});
+
+Deno.test("symbol context is byte bounded, prioritizes direct callers and merges full multiline ranges", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Context sites",
+    roots: [{ path: "src", mode: "module", module: "core" }],
+  });
+  const inputs = [
+    {
+      path: "src/seed.ts",
+      text: 'export function run(n:number){return n;}\nexport const tag="ä";',
+    },
+    {
+      path: "src/caller.mjs",
+      text:
+        'import {run as alias,tag} from "./seed.ts";\nfunction use(){\n alias(\n  1\n );\n console.log(tag);\n}\n' +
+        "// irrelevant ä stuff\n".repeat(900),
+    },
+    {
+      path: "src/dependency.ts",
+      text: "export const unnecessary=1;\n" + "// long\n".repeat(500),
+    },
+    { path: "src/unrelated.ts", text: "export const unrelated=1;" },
+  ];
+  const graph = analyzeTypeScript(inputs, conf, undefined, {
+    symbolSites: true,
+  });
+  const make = (input: typeof inputs, budget: number) =>
+    buildSymbolContext(
+      analyzeTypeScript(input, conf, undefined, { symbolSites: true }),
+      input,
+      ["src/seed.ts"],
+      "a".repeat(40),
+      budget,
+    );
+  const p = make(inputs, 3500);
+  assert(
+    new TextEncoder().encode(JSON.stringify(p)).length <= 3500,
+    "budget incl Unicode",
+  );
+  assert(
+    p.files.some((f) => f.path === "src/seed.ts" && f.text === inputs[0].text),
+    "seed missing",
+  );
+  const caller = p.excerpts.find((f) => f.path === "src/caller.mjs");
+  assert(caller?.sections.length === 1, "overlap not merged");
+  assert(
+    caller?.sections[0].text.includes("alias(\n  1\n )") &&
+      caller.sections[0].text.includes("import {run as alias,tag}"),
+    "call or import missing",
+  );
+  assert(
+    caller?.sections[0].references.some((s) => s.kind === "call") &&
+      caller.omittedSections === 0,
+    "reference metadata",
+  );
+  assert(p.unrelated.includes("src/unrelated.ts"), "unrelated mislabel");
+  assert(
+    JSON.stringify(p) === JSON.stringify(make([...inputs].reverse(), 3500)),
+    "nondeterministic",
+  );
+  let rejected = false;
+  try {
+    make(inputs, 900);
+  } catch {
+    rejected = true;
+  }
+  assert(rejected, "tiny budget");
+  const low = make(inputs, 1024);
+  assert(
+    new TextEncoder().encode(JSON.stringify(low)).length <= 1024,
+    "low budget",
+  );
+  assert(
+    low.omitted.some((x) => x.path === "src/caller.mjs") ||
+      low.excerpts.some((x) => x.path === "src/caller.mjs"),
+    "missing material not marked",
+  );
+  assert(graph.symbolSites?.length, "no sites");
+});
+
+Deno.test("symbol context explicitly omits oversized call sections without truncating them", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Partial",
+    roots: [{ path: "src", mode: "module", module: "core" }],
+  });
+  const inputs = [
+    {
+      path: "src/seed.ts",
+      text: "export function use(...n:number[]){return n.length;}",
+    },
+    {
+      path: "src/caller.ts",
+      text: 'import {use as call} from "./seed.ts";\n' + "\n".repeat(12) +
+        "call(\n" + "  1, // ä long argument\n".repeat(500) + ");",
+    },
+  ];
+  const p = buildSymbolContext(
+    analyzeTypeScript(inputs, conf, undefined, { symbolSites: true }),
+    inputs,
+    ["src/seed.ts"],
+    "b".repeat(40),
+    2200,
+  );
+  const c = p.excerpts.find((x) => x.path === "src/caller.ts");
+  assert(
+    c?.sections.length === 1 && c.omittedSections === 1 &&
+      c.reason === "section-budget",
+    "oversize not declared",
+  );
+  assert(
+    c?.sections[0].references.some((s) => s.kind === "import") &&
+      !c.sections[0].references.some((s) => s.kind === "call"),
+    "truncated multiline call",
+  );
+  assert(
+    new TextEncoder().encode(JSON.stringify(p)).length <= 2200,
+    "over budget",
   );
 });

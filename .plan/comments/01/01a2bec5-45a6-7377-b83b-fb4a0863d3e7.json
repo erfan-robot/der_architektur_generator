@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bec5-45a6-7377-b83b-fb4a0863d3e7",
+  "ticketId": "01a2bea5-b54b-7acf-a2cd-8cfe2c84fea0",
+  "body": "Local frozen comparison passes: full 6/7 at 63856 bytes, symbol 7/7 at 63712 bytes incl exact import/call/sync witnesses; 3 identical hashes per mode, median 871.25 vs 997.2 ms. 19 local tests, check and Pages build passed. Independent PR CI pending, no coding-speed claim.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T22:28:49.190Z"
+}

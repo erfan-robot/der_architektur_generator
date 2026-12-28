@@ -1,0 +1,21 @@
+{
+  "milestone": "M2",
+  "ticket": "ARCH-18",
+  "seedRevision": "427d28d3c13da2c833cc9811c87f0a0a8ca1ec62",
+  "parentRevision": "a42aee1b0a1d78c9aff6a5b12b7192ead85f4e71",
+  "implementationStartedUtc": "2026-12-28T22:25:30.308Z",
+  "verificationCompletedUtc": "2026-12-28T22:28:20.831801+00:00",
+  "denoVersion": "2.9.10",
+  "compilerVersion": "6.0.3",
+  "verification": {
+    "semanticTestsPassed": 10,
+    "firstTypecheckErrors": 1,
+    "reworkAttempts": 1,
+    "semanticCLITypecheckPassed": true,
+    "unicodeBudgetPassed": true,
+    "oversizeCallOmittedWithoutTruncation": true,
+    "defaultPackageSHA256MatchesM0": true
+  },
+  "decision": "Optional symbol schema: full seeds, fair round-robin direct sites, merge ranges with two surrounding lines, explicit partial/omitted, direct type imports/tests before transitives, count full JSON UTF-8 bytes. Excerpts do not establish exhaustive dynamic references. Legacy full-file default exactly unchanged.",
+  "timingNote": "Actual wall span includes interactive/other task work, not active inference. M3 repeats recorded separately."
+}

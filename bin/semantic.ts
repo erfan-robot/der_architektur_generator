@@ -10,8 +10,9 @@ import {
   compilerVersion,
 } from "../src/typescript/analyze.ts";
 import { buildContext } from "../src/context.ts";
+import { buildSymbolContext } from "../src/symbol-context.ts";
 const usage =
-  "Usage: semantic generate|check|context --project PATH --config FILE [--ref HEAD] [--out DIR] [--seed PATH ... --budget BYTES]";
+  "Usage: semantic generate|check|context --project PATH --config FILE [--ref HEAD] [--out DIR] [--seed PATH ... --budget BYTES --mode full|symbol]";
 if (import.meta.main) {
   try {
     const [command, ...args] = Deno.args;
@@ -38,7 +39,7 @@ if (import.meta.main) {
           ...(command === "generate"
             ? ["--out"]
             : command === "context"
-            ? ["--budget"]
+            ? ["--budget", "--mode"]
             : []),
         ].includes(k) || flags.has(k)
       ) throw Error("Invalid or repeated flag");
@@ -53,11 +54,17 @@ if (import.meta.main) {
       config,
       "typescript",
     );
-    const graph = analyzeTypeScript(sources, config, denoConfig);
+    const mode = flags.get("--mode") ?? "full";
+    if (mode !== "full" && mode !== "symbol") {
+      throw Error("Invalid context mode");
+    }
+    const graph = analyzeTypeScript(sources, config, denoConfig, {
+      symbolSites: command === "context" && mode === "symbol",
+    });
     if (command === "context") {
       console.log(
         JSON.stringify(
-          buildContext(
+          (mode === "symbol" ? buildSymbolContext : buildContext)(
             graph,
             sources,
             seeds,
