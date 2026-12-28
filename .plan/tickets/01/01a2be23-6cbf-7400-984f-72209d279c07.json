@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be23-6cbf-7400-984f-72209d279c07",
+  "number": 11,
+  "title": "Adopt pinned generator in Mimico and Factory",
+  "kind": "task",
+  "description": "Evaluate source layout for each repo and use the pinned tool in separate reviewed changes.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Reuse the same analyzer without duplicating code.",
+  "acceptance": [
+    {
+      "text": "Each project gets explicit safe scope and version pin",
+      "met": false
+    },
+    {
+      "text": "Verify each graph",
+      "met": false
+    },
+    {
+      "text": "Do not merge unrelated drafts",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:32:02.366Z",
+  "updatedAt": "2026-12-28T19:32:02.366Z"
+}

@@ -6,9 +6,7 @@ TypeScript**, no required AI, Node.js, database, Java, or hosted renderer.
 The first adapter analyses **Godot GDScript, scenes and resources**. It discovers
 static class and literal `res://` references, groups them using explicit
 feature folders, derives the module dependency graph and transitive closure,
-and optionally checks architectural rules. A TypeScript-semantic adapter is
-planned separately; this release does not claim semantic TypeScript or runtime
-call-graph coverage.
+and optionally checks architectural rules. The optional TypeScript adapter uses the pinned official TypeScript compiler API. It maps internal explicit imports, reexports, declarations and statically resolved calls, and offers bounded local context packs. Neither adapter claims a complete runtime call graph.
 
 [Public roadmap](https://erfan-robot.github.io/der_architektur_generator/) ·
 [Interactive synthetic example](https://erfan-robot.github.io/der_architektur_generator/example/architecture.html)
@@ -73,6 +71,36 @@ GitHub repository URL creates source links; it is not contacted.
 
 For a concrete example see [synthetic fixture config](fixtures/demo/config.json)
 and [Cheetah feature layout](fixtures/cheetah-feature-layout.json).
+
+## Optional TypeScript semantic graph
+
+No Node runtime or project node_modules is required. Install the optional compiler
+once into the Deno cache (4.52 MB compressed, about 24 MiB extracted, no
+transitive packages; pinned by `semantic.lock`):
+
+```sh
+deno task semantic:setup
+deno task semantic:test
+deno task semantic generate --project . --config fixtures/typescript/config.json --out dist/semantic-demo
+deno task semantic context --project . --config fixtures/typescript/config.json --seed fixtures/typescript/actor/player.ts --budget 64000
+```
+
+The semantic commands run offline after setup. JSON includes revision-local
+symbol identities, names, locations, signatures, file dependencies and resolved
+call relationships; dynamic or unresolvable links are marked. The in-memory
+compiler host only receives selected committed `.ts/.tsx/.mts/.cts` blobs. It
+does not load target configs, external packages, standard library declarations,
+plugins or execute project code. Explicit relative paths are supported; import
+maps, extension aliases and runtime dispatch are not fully resolved. Use the
+project's own Deno check and tests for actual correctness. The compiler's
+initialization requires read-only access to limited TypeScript/Node debugging
+environment keys. Context stdout contains raw selected code: keep it local.
+It includes seeds, transitive dependencies, direct reverse references and
+their dependencies subject to an exact compact JSON byte budget. Missing
+candidate files and unrelated files are listed; do not mistake omission for
+proof of irrelevance. Symbols are revision-local, not stable across edits.
+
+[Initial Plantool context measurement](docs/TYPE-SCRIPT-ANALYSIS.md).
 
 ## Outputs
 

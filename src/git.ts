@@ -1,4 +1,8 @@
-import { type ArchitectureConfig, scopedGodotPath } from "./config.ts";
+import {
+  type ArchitectureConfig,
+  scopedGodotPath,
+  scopedTypeScriptPath,
+} from "./config.ts";
 import type { Source } from "./graph.ts";
 
 // Read only immutable, explicitly scoped blobs. No worktree loads, no
@@ -46,6 +50,7 @@ export async function readGitSources(
   project: string,
   ref: string,
   config: ArchitectureConfig,
+  language: "godot" | "typescript" = "godot",
 ): Promise<{ revision: string; sources: Source[] }> {
   if (!ref || ref.startsWith("-") || /[\u0000-\u001f]/.test(ref)) {
     throw Error("Invalid Git ref");
@@ -81,8 +86,16 @@ export async function readGitSources(
     const match = /^(\d+) (\w+) ([a-f0-9]{40})\t(.*)$/s.exec(entry);
     if (!match) throw Error("Invalid Git tree entry");
     const [, mode, type, oid, file] = match;
-    if (!/\.(?:gd|tscn|tres)$/.test(file)) continue;
-    if (!scopedGodotPath(file, config)) {
+    if (
+      !(language === "godot" ? /\.(?:gd|tscn|tres)$/ : /\.(?:ts|tsx|mts|cts)$/)
+        .test(file)
+    ) continue;
+    if (
+      !(language === "godot" ? scopedGodotPath : scopedTypeScriptPath)(
+        file,
+        config,
+      )
+    ) {
       throw Error("Unsupported scoped source path: " + file);
     }
     if (type !== "blob" || !["100644", "100755"].includes(mode)) {

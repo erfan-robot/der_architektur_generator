@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be1e-32b3-70c2-861d-5a10798b1f43",
+  "number": 8,
+  "title": "Generate bounded technical context from TypeScript graph",
+  "kind": "task",
+  "description": "Select Git-snapshot source files from static forward dependencies and direct reverse references with byte budget.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "acceptance": [
+    {
+      "text": "Context from seed files includes transitive dependencies and direct callers",
+      "met": true
+    },
+    {
+      "text": "Byte budget and omitted file list are explicit",
+      "met": true
+    },
+    {
+      "text": "No source outside selected Git revision and scope",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:26:19.826Z",
+  "updatedAt": "2026-12-28T19:32:01.850Z",
+  "why": "Avoid sending unrelated code and make incomplete context explicit.",
+  "assignee": null,
+  "outcome": {
+    "summary": "Bounded snapshot context verified against fixture, direct callers and transitive dependencies; unknown/omitted listed.",
+    "verifiedBy": "deno task semantic:test; semantic context"
+  },
+  "completedAt": "2026-12-28T19:32:01.850Z"
+}

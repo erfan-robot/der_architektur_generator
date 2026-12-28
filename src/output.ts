@@ -34,8 +34,9 @@ export function generateArtifacts(
       graph,
       topology,
       diagnostics,
-      limits:
-        "Lexical static Godot references only; dynamic/engine/vendor dependencies not resolved.",
+      limits: graph.language === "typescript"
+        ? "Scoped TypeScript compiler analysis; external modules, nonliteral dynamic imports and runtime dispatch are incomplete. Not a complete typecheck."
+        : "Lexical static Godot references only; dynamic/engine/vendor dependencies not resolved.",
     },
     null,
     2,

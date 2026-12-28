@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be23-6ac3-7a1b-becd-72551b4cdf51",
+  "ticketId": "01a2be1e-32b3-70c2-861d-5a10798b1f43",
+  "body": "Bounded snapshot context verified against fixture, direct callers and transitive dependencies; unknown/omitted listed.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:32:01.859Z"
+}

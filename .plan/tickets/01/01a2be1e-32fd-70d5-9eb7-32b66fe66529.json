@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be1e-32fd-70d5-9eb7-32b66fe66529",
+  "number": 9,
+  "title": "Measure architecture context on real project tasks",
+  "kind": "task",
+  "description": "Predeclare relevant source files for real project questions and compare source size and retrieval.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "acceptance": [
+    {
+      "text": "Compare against full scoped source on predeclared task targets",
+      "met": true
+    },
+    {
+      "text": "Record retrieval timing and coverage without claiming coding productivity",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:26:19.901Z",
+  "updatedAt": "2026-12-28T19:32:02.197Z",
+  "why": "Measure context utility separately from coding speed.",
+  "assignee": null,
+  "outcome": {
+    "summary": "64KB 13/13 predeclared references, 24KB 5/13; 96.3% smaller payload, not measured coding speed.",
+    "verifiedBy": "deno task semantic:measure; evidence in docs"
+  },
+  "completedAt": "2026-12-28T19:32:02.197Z"
+}

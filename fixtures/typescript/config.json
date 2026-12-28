@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "name": "TypeScript fixture",
+  "roots": [{ "path": "fixtures/typescript", "mode": "children" }],
+  "requireAcyclic": true
+}

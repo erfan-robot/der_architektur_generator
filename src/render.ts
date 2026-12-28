@@ -18,6 +18,11 @@ const kindLabel: Record<Edge["kind"], string> = {
   extends: "Vererbung",
   symbol: "Klassenreferenz",
   resource: "Ressourcenreferenz",
+  import: "Import",
+  "type-import": "Typimport",
+  reexport: "Reexport",
+  "dynamic-import": "Dynamischer Literalimport",
+  call: "Statisch aufgelöster Aufruf",
 };
 
 export function renderHtml(
@@ -45,6 +50,7 @@ export function renderHtml(
         path.split("/").map(encodeURIComponent).join("/")
       }">${esc(caption)}</a>`
       : `<code>${esc(caption)}</code>`;
+  const symbols = graph.symbols ?? [];
   const networkRows = [...cross.entries()].sort(([a], [b]) => order(a, b)).map(
     ([key, edges]) => {
       const [a, b] = key.split("/");
@@ -108,9 +114,32 @@ export function renderHtml(
   }</p><h2>Moduldiagramm</h2><p>Die Pfeile zeigen die statischen Referenzen von abhängigen zu benötigten Modulen. Türkise Knoten sind Leaves. Tippe auf einen Knoten, um zu den Dateien zu springen.</p><div class="diagram">${
     renderModuleSvg(graph, topology)
   }</div><p><a href="./architecture.svg" download>SVG herunterladen</a> · <a href="./modules.puml" download>PlantUML Module</a> · <a href="./files.puml" download>PlantUML Dateien/Klassen</a></p>
-<h2>Module und Zuständigkeiten</h2><p>Die Kacheln entsprechen den fachlichen Ordnern. Mitkopieren zeigt die transitive Abhängigkeitsmenge innerhalb dieses Projekts. Godot, Add-ons und weitere Laufzeitvoraussetzungen bleiben zusätzlich nötig.</p><div class="grid">${cards}</div>
+<h2>Module und Zuständigkeiten</h2><p>Die Kacheln entsprechen den fachlichen Ordnern. Mitkopieren zeigt die transitive Abhängigkeitsmenge innerhalb dieses Projekts. Externe Bibliotheken und weitere Laufzeitvoraussetzungen bleiben zusätzlich nötig.</p><div class="grid">${cards}</div>
+${
+    graph.language === "typescript"
+      ? `<h2>Symbole und Signaturen</h2><p>${symbols.length} Symbole · ${
+        graph.calls?.length ?? 0
+      } aufgelöste Aufrufe · ${
+        graph.unresolved?.length ?? 0
+      } nicht aufgelöste Referenzen</p><ul>${
+        symbols.map((n) =>
+          `<li>${sourceLink(n.path, n.name)} · ${
+            esc(n.kind)
+          } · Zeile ${n.line}<br><code>${esc(n.signature)}</code></li>`
+        ).join("")
+      }</ul><h3>Statisch aufgelöste Aufrufe</h3><ul>${
+        (graph.calls ?? []).map((c) =>
+          `<li>${esc(c.from)} → ${esc(c.to)} · Zeile ${c.line}</li>`
+        ).join("")
+      }</ul>`
+      : ""
+  }
 <h2>Abhängigkeiten zwischen Modulen</h2><p>Ein Pfeil A → B bedeutet: Dateien in A verweisen statisch auf Dateien in B. Jeder Eintrag enthält die beobachteten Quell- und Zieldateien.</p>${
     networkRows || "<p>Keine auflösbaren modulübergreifenden Referenzen.</p>"
   }
-<footer>Scope: Git-Commit, explizit konfigurierte GDScript-, Szenen- und Resource-Ordner. Optional konfigurierte Modulrichtungen werden geprüft. Ein Leaf hat keine erfasste Projektmodul-Abhängigkeit, ist aber keine Garantie für eigenständigen Betrieb. Klassennamen werden lexikalisch abgeglichen; Vererbung und literale res://-Verweise werden aufgelöst. Dies ist kein vollständiger Callgraph: dynamische Lookups, Signale, externe Godot/Add-on-APIs und Laufzeitpfade fehlen. Keine Rohquelltexte, Testlogs oder nicht ausgewählte Projektdateien werden exportiert. Zuständigkeitsbeschreibungen sind redaktionelle Orientierung.</footer></main></body></html>\n`;
+<footer>${
+    graph.language === "typescript"
+      ? "Scope: Git-Commit, eingeschränkter TypeScript-Compiler-Graph. Nur relative interne Imports und statisch aufgelöste Aufrufe; dynamische Auflösung, externe Bibliotheken sowie projektweite Compiler-Konfiguration fehlen. Kein vollständiger Callgraph oder Typecheck."
+      : "Scope: Git-Commit, explizit konfigurierte GDScript-, Szenen- und Resource-Ordner. Optional konfigurierte Modulrichtungen werden geprüft. Ein Leaf hat keine erfasste Projektmodul-Abhängigkeit, ist aber keine Garantie für eigenständigen Betrieb. Klassennamen werden lexikalisch abgeglichen; Vererbung und literale res://-Verweise werden aufgelöst. Dies ist kein vollständiger Callgraph: dynamische Lookups, Signale, externe Godot/Add-on-APIs und Laufzeitpfade fehlen. Keine Rohquelltexte, Testlogs oder nicht ausgewählte Projektdateien werden exportiert. Zuständigkeitsbeschreibungen sind redaktionelle Orientierung."
+  }</footer></main></body></html>\n`;
 }

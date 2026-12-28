@@ -18,6 +18,8 @@ jobs:
         with:
           deno-version: v2.9.10
       - run: deno task test
+      - run: deno task semantic:setup
+      - run: deno task semantic:test
       - run: deno task plan validate
       - run: deno task pages:build
       - run: deno task pages:build

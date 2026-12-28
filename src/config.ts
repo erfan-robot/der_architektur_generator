@@ -168,3 +168,12 @@ export function scopedGodotPath(
     path,
   ) && moduleForPath(path, config) !== null;
 }
+
+export function scopedTypeScriptPath(
+  path: string,
+  config: ArchitectureConfig,
+): boolean {
+  return /^(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_.-]+\.(?:ts|tsx|mts|cts)$/.test(
+    path,
+  ) && moduleForPath(path, config) !== null;
+}

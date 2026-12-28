@@ -1,0 +1,37 @@
+{
+  "revision": "4ac2ea89aabee55b75926a46009ba4ba6f8c1c71",
+  "tasks": [
+    {
+      "question": "Change next-batch budgeting without changing the context contract.",
+      "seed": "src/next-batch.ts",
+      "required": [
+        "src/next-batch.ts",
+        "src/agent-context.ts",
+        "src/planning-types.ts",
+        "src/project-config.ts"
+      ]
+    },
+    {
+      "question": "Change project configuration validation and retain persistence behavior.",
+      "seed": "src/project-config.ts",
+      "required": [
+        "src/project-config.ts",
+        "src/errors.ts",
+        "src/record-storage.ts",
+        "src/storage-primitives.ts",
+        "deno-tests/project-config-check.ts"
+      ]
+    },
+    {
+      "question": "Change graph projection validation and preserve dependency semantics.",
+      "seed": "src/graph-projections.ts",
+      "required": [
+        "src/graph-projections.ts",
+        "src/work-graph.ts",
+        "src/planning-types.ts",
+        "deno-tests/graph-projections-check.ts"
+      ]
+    }
+  ],
+  "budgets": [24000, 64000, 128000]
+}

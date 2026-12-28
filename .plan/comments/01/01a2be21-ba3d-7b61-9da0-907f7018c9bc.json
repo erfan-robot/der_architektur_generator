@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be21-ba3d-7b61-9da0-907f7018c9bc",
+  "ticketId": "01a2be0d-cc8e-7dbb-aaf2-5f3f4d984f6b",
+  "body": "Deno info/doc fixture compared to optional compiler API 6.0.3; internal calls resolved; 4.52MB package, 24MiB expanded, zero transitive dependencies; Godot remains npm-free.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:30:11.133Z"
+}

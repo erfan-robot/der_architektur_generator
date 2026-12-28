@@ -5,7 +5,7 @@
   "title": "Evaluate TypeScript Compiler API analyzer adapter separately",
   "kind": "task",
   "description": "Future optional TypeScript analyzer experiment. Keep compiler dependency out of initial Godot adapter.",
-  "status": "todo",
+  "status": "done",
   "priority": "low",
   "labels": [],
   "properties": {},
@@ -14,15 +14,21 @@
   "acceptance": [
     {
       "text": "Prototype on a fixed TypeScript fixture",
-      "met": false
+      "met": true
     },
     {
       "text": "Measure reference completeness and dependency cost before adding mandatory dependencies",
-      "met": false
+      "met": true
     }
   ],
   "size": "m",
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:08:25.102Z",
-  "updatedAt": "2026-12-28T19:08:49.991Z"
+  "updatedAt": "2026-12-28T19:30:11.127Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Deno info/doc fixture compared to optional compiler API 6.0.3; internal calls resolved; 4.52MB package, 24MiB expanded, zero transitive dependencies; Godot remains npm-free.",
+    "verifiedBy": "deno task test; deno task semantic:test; semantic generate fixture"
+  },
+  "completedAt": "2026-12-28T19:30:11.127Z"
 }

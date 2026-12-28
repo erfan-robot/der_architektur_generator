@@ -1,0 +1,133 @@
+{
+  "revision": "4ac2ea89aabee55b75926a46009ba4ba6f8c1c71",
+  "compilerVersion": "6.0.3",
+  "files": 218,
+  "fullBytes": 1727146,
+  "edges": 1633,
+  "symbols": 2431,
+  "calls": 7095,
+  "unresolved": 14145,
+  "readMs": 30.94,
+  "graphMs": 1757.72,
+  "runs": [
+    {
+      "seed": "src/next-batch.ts",
+      "budget": 24000,
+      "wireBytes": 23908,
+      "selectedFiles": 4,
+      "required": 4,
+      "covered": 1,
+      "missing": [
+        "src/agent-context.ts",
+        "src/planning-types.ts",
+        "src/project-config.ts"
+      ],
+      "omitted": 52,
+      "unrelated": 162,
+      "contextMs": 3.46
+    },
+    {
+      "seed": "src/next-batch.ts",
+      "budget": 64000,
+      "wireBytes": 63323,
+      "selectedFiles": 10,
+      "required": 4,
+      "covered": 4,
+      "missing": [],
+      "omitted": 46,
+      "unrelated": 162,
+      "contextMs": 22.17
+    },
+    {
+      "seed": "src/next-batch.ts",
+      "budget": 128000,
+      "wireBytes": 127640,
+      "selectedFiles": 12,
+      "required": 4,
+      "covered": 4,
+      "missing": [],
+      "omitted": 44,
+      "unrelated": 162,
+      "contextMs": 65.58
+    },
+    {
+      "seed": "src/project-config.ts",
+      "budget": 24000,
+      "wireBytes": 23992,
+      "selectedFiles": 5,
+      "required": 5,
+      "covered": 2,
+      "missing": [
+        "src/record-storage.ts",
+        "src/storage-primitives.ts",
+        "deno-tests/project-config-check.ts"
+      ],
+      "omitted": 146,
+      "unrelated": 67,
+      "contextMs": 20.98
+    },
+    {
+      "seed": "src/project-config.ts",
+      "budget": 64000,
+      "wireBytes": 63830,
+      "selectedFiles": 13,
+      "required": 5,
+      "covered": 5,
+      "missing": [],
+      "omitted": 138,
+      "unrelated": 67,
+      "contextMs": 49.1
+    },
+    {
+      "seed": "src/project-config.ts",
+      "budget": 128000,
+      "wireBytes": 127729,
+      "selectedFiles": 15,
+      "required": 5,
+      "covered": 5,
+      "missing": [],
+      "omitted": 136,
+      "unrelated": 67,
+      "contextMs": 76.8
+    },
+    {
+      "seed": "src/graph-projections.ts",
+      "budget": 24000,
+      "wireBytes": 23421,
+      "selectedFiles": 4,
+      "required": 4,
+      "covered": 2,
+      "missing": [
+        "src/work-graph.ts",
+        "src/planning-types.ts"
+      ],
+      "omitted": 82,
+      "unrelated": 132,
+      "contextMs": 4.03
+    },
+    {
+      "seed": "src/graph-projections.ts",
+      "budget": 64000,
+      "wireBytes": 63948,
+      "selectedFiles": 10,
+      "required": 4,
+      "covered": 4,
+      "missing": [],
+      "omitted": 76,
+      "unrelated": 132,
+      "contextMs": 7.1
+    },
+    {
+      "seed": "src/graph-projections.ts",
+      "budget": 128000,
+      "wireBytes": 127488,
+      "selectedFiles": 15,
+      "required": 4,
+      "covered": 4,
+      "missing": [],
+      "omitted": 71,
+      "unrelated": 132,
+      "contextMs": 23.68
+    }
+  ]
+}

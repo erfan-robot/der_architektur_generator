@@ -256,6 +256,8 @@ export function renderFilePuml(graph: Graph, revision: string): string {
         ? "GDScript"
         : f.path.endsWith(".tscn")
         ? "Scene"
+        : /\.(?:ts|tsx|mts|cts)$/.test(f.path)
+        ? "TypeScript"
         : "Resource";
       const label = umlLabel(f.className ?? f.path.split("/").at(-1)!);
       lines.push(

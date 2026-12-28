@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be23-6c1d-7bef-96fd-d75a4aa42eee",
+  "ticketId": "01a2be1e-32fd-70d5-9eb7-32b66fe66529",
+  "body": "64KB 13/13 predeclared references, 24KB 5/13; 96.3% smaller payload, not measured coding speed.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:32:02.205Z"
+}

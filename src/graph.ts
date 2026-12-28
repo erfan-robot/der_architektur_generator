@@ -13,9 +13,40 @@ export type FileNode = {
 export type Edge = {
   from: string;
   to: string;
-  kind: "extends" | "symbol" | "resource";
+  kind:
+    | "extends"
+    | "symbol"
+    | "resource"
+    | "import"
+    | "type-import"
+    | "reexport"
+    | "dynamic-import"
+    | "call";
+};
+export type SymbolNode = {
+  id: string;
+  path: string;
+  name: string;
+  kind: string;
+  line: number;
+  signature: string;
+};
+export type SymbolCall = {
+  from: string;
+  to: string;
+  path: string;
+  line: number;
 };
 export type Graph = {
+  language?: "typescript";
+  symbols?: SymbolNode[];
+  calls?: SymbolCall[];
+  unresolved?: {
+    path: string;
+    line: number;
+    kind: string;
+    specifier?: string;
+  }[];
   files: FileNode[];
   edges: Edge[];
   missingScopedReferences: { from: string; to: string }[];
@@ -165,10 +196,14 @@ export function validateGraph(
 ): string[] {
   const topology = moduleTopology(graph), errors: string[] = [];
   if (!graph.files.length) {
-    errors.push("No Godot source files in configured roots");
+    errors.push("No source files in configured roots");
   }
   for (const ref of graph.missingScopedReferences) {
-    errors.push("Unresolved scoped resource: " + ref.from + " -> " + ref.to);
+    errors.push(
+      (graph.language === "typescript"
+        ? "Unresolved scoped reference: "
+        : "Unresolved scoped resource: ") + ref.from + " -> " + ref.to,
+    );
   }
   if (config.policy) {
     const expected = Object.keys(config.policy).sort(order);

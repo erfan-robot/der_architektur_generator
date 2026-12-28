@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be23-6c6b-7d3a-84eb-9ea6ffa19bd0",
+  "number": 10,
+  "title": "Adopt pinned generator in Plantool",
+  "kind": "task",
+  "description": "Add an explicit offline local command using pinned generator without recursive submodule cycles; verify actual CLI.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Use on real tickets.",
+  "acceptance": [
+    {
+      "text": "Pin a tested generator revision",
+      "met": false
+    },
+    {
+      "text": "Verify graph generation",
+      "met": false
+    },
+    {
+      "text": "No production workflow change without review",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:32:02.283Z",
+  "updatedAt": "2026-12-28T19:32:02.283Z"
+}
