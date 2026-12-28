@@ -66,7 +66,7 @@ export function parseConfig(value: unknown): ArchitectureConfig {
     if (
       typeof r.path !== "string" ||
       !(r.mode === "file"
-        ? /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:ts|tsx|mts|cts|gd|tscn|tres)$/
+        ? /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:ts|tsx|mts|cts|js|jsx|mjs|cjs|gd|tscn|tres)$/
           .test(r.path)
         : safePath.test(r.path))
     ) {
@@ -183,7 +183,8 @@ export function scopedTypeScriptPath(
   path: string,
   config: ArchitectureConfig,
 ): boolean {
-  return /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ts|tsx|mts|cts)$/.test(
-    path,
-  ) && moduleForPath(path, config) !== null;
+  return /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ts|tsx|mts|cts|js|jsx|mjs|cjs)$/
+    .test(
+      path,
+    ) && moduleForPath(path, config) !== null;
 }

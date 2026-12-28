@@ -3,14 +3,20 @@
 Deterministic, Git-native architecture analysis and diagrams. **Deno + strict
 TypeScript**, no required AI, Node.js, database, Java, or hosted renderer.
 
-The first adapter analyses **Godot GDScript, scenes and resources**. It discovers
-static class and literal `res://` references, groups them using explicit
-feature folders, derives the module dependency graph and transitive closure,
-and optionally checks architectural rules. The optional TypeScript adapter uses the pinned official TypeScript compiler API. It maps internal explicit imports, reexports, declarations and statically resolved calls, and offers bounded local context packs. Neither adapter claims a complete runtime call graph.
+The first adapter analyses **Godot GDScript, scenes and resources**. It
+discovers static class and literal `res://` references, groups them using
+explicit feature folders, derives the module dependency graph and transitive
+closure, and optionally checks architectural rules. The optional
+TypeScript/JavaScript adapter uses the pinned official TypeScript compiler API.
+It maps internal explicit imports, reexports, declarations and statically
+resolved calls, and offers bounded local context packs. Neither adapter claims a
+complete runtime call graph.
 
 [Public roadmap](https://erfan-robot.github.io/der_architektur_generator/) ·
-[Live self-architecture](https://erfan-robot.github.io/der_architektur_generator/architecture/architecture.html) ·
-[Godot example](https://erfan-robot.github.io/der_architektur_generator/example/architecture.html) ·
+[Live self-architecture](https://erfan-robot.github.io/der_architektur_generator/architecture/architecture.html)
+·
+[Godot example](https://erfan-robot.github.io/der_architektur_generator/example/architecture.html)
+·
 [TypeScript example](https://erfan-robot.github.io/der_architektur_generator/typescript/architecture.html)
 
 ## Use
@@ -55,30 +61,31 @@ permission. A local install points to your chosen checked-out source.
   "schemaVersion": 1,
   "name": "My project",
   "roots": [
-    {"path":"modules","mode":"children"},
-    {"path":"lab","mode":"module","module":"lab"}
+    { "path": "modules", "mode": "children" },
+    { "path": "lab", "mode": "module", "module": "lab" }
   ],
-  "descriptions":{"lab":"Composition","player":"Player feature"},
-  "policy":{"lab":["player"],"player":["interaction"],"interaction":[]},
-  "requireAcyclic":true,
-  "repositoryUrl":"https://github.com/example/example"
+  "descriptions": { "lab": "Composition", "player": "Player feature" },
+  "policy": { "lab": ["player"], "player": ["interaction"], "interaction": [] },
+  "requireAcyclic": true,
+  "repositoryUrl": "https://github.com/example/example"
 }
 ```
 
-Roots are explicit non-overlapping project-relative folders or individually named source files (`mode: "file"`). Mode
-`children` groups by the next directory (e.g. `modules/player`), while
-`module` assigns a fixed feature name. A boundary policy is optional; when
-present, it declares the full module set and allowed directions. The optional
-GitHub repository URL creates source links; it is not contacted.
+Roots are explicit non-overlapping project-relative folders or individually
+named source files (`mode: "file"`). Mode `children` groups by the next
+directory (e.g. `modules/player`), while `module` assigns a fixed feature name.
+A boundary policy is optional; when present, it declares the full module set and
+allowed directions. The optional GitHub repository URL creates source links; it
+is not contacted.
 
 For a concrete example see [synthetic fixture config](fixtures/demo/config.json)
 and [Cheetah feature layout](fixtures/cheetah-feature-layout.json).
 
-## Optional TypeScript semantic graph
+## Optional TypeScript/JavaScript semantic graph
 
-No Node runtime or project node_modules is required. Install the optional compiler
-once into the Deno cache (4.52 MB compressed, about 24 MiB extracted, no
-transitive packages; pinned by `semantic.lock`):
+No Node runtime or project node_modules is required. Install the optional
+compiler once into the Deno cache (4.52 MB compressed, about 24 MiB extracted,
+no transitive packages; pinned by `semantic.lock`):
 
 ```sh
 deno task semantic:setup
@@ -91,61 +98,67 @@ The semantic commands run offline after setup. JSON includes revision-local
 symbol identities, names, locations, signatures, file dependencies and resolved
 call relationships; dynamic or unresolvable links are marked. The in-memory
 compiler host only receives selected committed `.ts/.tsx/.mts/.cts` blobs. It
-does not load target configs, external packages, standard library declarations,
-plugins or execute project code. Explicit relative paths are supported; import
-maps, extension aliases and runtime dispatch are not fully resolved. Use the
-project's own Deno check and tests for actual correctness. The compiler's
-initialization requires read-only access to limited TypeScript/Node debugging
-environment keys. Context stdout contains raw selected code: keep it local.
-It includes seeds, transitive dependencies, direct reverse references and
-their dependencies subject to an exact compact JSON byte budget. Missing
-candidate files and unrelated files are listed; do not mistake omission for
-proof of irrelevance. Symbols are revision-local, not stable across edits.
+does not load external packages, standard library declarations, plugins or
+execute project code. It reads only the committed root `deno.json` /
+`deno.jsonc` for inline imports and local scopes: exact and prefix aliases
+resolve to regular scoped Git source files, including `.js`, `.mjs`, `.cjs`,
+`.jsx`, `.ts`, `.mts`, `.cts`, `.tsx`. No target import map file, workspace
+config, remote module, HTML script reference, or arbitrary runtime resolution is
+loaded. External map references are explicitly marked incomplete; unresolved
+calls remain unknown. Use the project's own Deno check and tests for actual
+correctness. The compiler's initialization requires read-only access to limited
+TypeScript/Node debugging environment keys. Context stdout contains raw selected
+code: keep it local. It includes seeds, immediate dependencies and direct
+reverse references first, then transitive dependencies subject to an exact
+compact JSON byte budget. Missing candidate files and unrelated files are
+listed; do not mistake omission for proof of irrelevance. Symbols are
+revision-local, not stable across edits.
 
 [Initial Plantool context measurement](docs/TYPE-SCRIPT-ANALYSIS.md).
 
 ## Outputs
 
-| File | Content |
-|---|---|
-| architecture.html | interactive module diagram, cards, dependency evidence and diagnostics |
+| File              | Content                                                                 |
+| ----------------- | ----------------------------------------------------------------------- |
+| architecture.html | interactive module diagram, cards, dependency evidence and diagnostics  |
 | architecture.json | versioned source graph, revision, topology and diagnostics, no raw code |
-| architecture.svg | self-contained SVG module diagram |
-| modules.puml | PlantUML component/reference view |
-| files.puml | PlantUML file/class reference view |
+| architecture.svg  | self-contained SVG module diagram                                       |
+| modules.puml      | PlantUML component/reference view                                       |
+| files.puml        | PlantUML file/class reference view                                      |
 
 The SVG uses a layered layout for DAGs and marks cyclic groups in a circular
 view. For more than 50 groups, use the evidence table or full PlantUML files
 instead. PlantUML is optional, not part of the application runtime. All outputs
-are deterministic for identical config, source commit and generator version.
-The generator refuses to overwrite an unrelated directory or manually edited
+are deterministic for identical config, source commit and generator version. The
+generator refuses to overwrite an unrelated directory or manually edited
 generated file. A checksum marker records the previous generated files.
 
 ## Source and trust boundaries
 
-Only regular, tracked `.gd`, `.tscn` and `.tres` blobs under explicit roots
-at the selected Git commit are read. Untracked and working-tree-only content
-does not participate. Symlink blobs are rejected. The Git adapter is read-only,
-does not fetch, and bounds source count and bytes. Config uses safe simple
-ASCII project paths and module IDs. This release caps 5,000 source files,
-1 MiB per file, 32 MiB total, and 256 modules.
+Only regular, tracked `.gd`, `.tscn` and `.tres` blobs under explicit roots at
+the selected Git commit are read. Untracked and working-tree-only content does
+not participate. Symlink blobs are rejected. The Git adapter is read-only, does
+not fetch, and bounds source count and bytes. Config uses safe simple ASCII
+project paths and module IDs. This release caps 5,000 source files, 1 MiB per
+file, 32 MiB total, and 256 modules.
 
-The graph is intentionally lexical: it resolves internal class names and
-literal scoped resource paths; comments and quoted class-name mentions are
-excluded. It does **not** resolve arbitrary dynamic calls, signals, reflective
-lookups, external engine/add-on APIs, or non-Godot assets. A feature's
-transitive project-module set is a useful copying hint, not proof it runs in
-isolation. Review meaningful architectural changes with actual project tests.
+The graph is intentionally lexical: it resolves internal class names and literal
+scoped resource paths; comments and quoted class-name mentions are excluded. It
+does **not** resolve arbitrary dynamic calls, signals, reflective lookups,
+external engine/add-on APIs, or non-Godot assets. A feature's transitive
+project-module set is a useful copying hint, not proof it runs in isolation.
+Review meaningful architectural changes with actual project tests.
 
-No source or graph is sent to an AI, cloud renderer or external service.
-The only automatic publication in this repository is the explicitly tracked
-synthetic examples, this public repository's scoped self-architecture and sanitized project roadmap; never another project's
-graph. Review generated metadata before publishing it for a private codebase.
+No source or graph is sent to an AI, cloud renderer or external service. The
+only automatic publication in this repository is the explicitly tracked
+synthetic examples, this public repository's scoped self-architecture and
+sanitized project roadmap; never another project's graph. Review generated
+metadata before publishing it for a private codebase.
 
 ## Development planning
 
-Plantool is pinned as a Git submodule (tested Next Batch revision).
-With a non-recursive clone:
+Plantool is pinned as a Git submodule (tested Next Batch revision). With a
+non-recursive clone:
 
 ```sh
 deno task plan:setup
@@ -158,5 +171,14 @@ deno task pages:build
 Thanks to Milad for the original Plantool and the ongoing shared development.
 
 This independent repository was extracted from the tested Cheetah architecture
-generator. The Cheetah integration remains separately versioned; do not
-silently replace its current branch or merge incompatible physics changes.
+generator. The Cheetah integration remains separately versioned; do not silently
+replace its current branch or merge incompatible physics changes.
+
+### Regression trial: mixed Ragdoll sources
+
+`deno task semantic:measure:mixed /path/to/mimico_active_ragdoll` evaluates the
+fixed, documented Git revision and 18 predeclared references. See
+[real before/after comparison](docs/evidence/ragdoll-mixed-context-comparison-2026-12-28.json)
+and [explicit mixed scope](fixtures/ragdoll-mixed-layout.json). The old graph
+found 0/18 witnesses; the new analyzer on the old scope found 10/18 and with the
+expanded scope 18/18. These are retrieval measurements, not a coding speedup.

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be6b-972d-73f7-bdb1-cb1c965c2ca6",
+  "ticketId": "01a2be66-e174-7ecb-9c19-853fe099df52",
+  "body": "Same Ragdoll ref 9a3633b: 27 files/9 edges and 0/18 witnesses before; updated analyzer same scope 75 files and 10/18; explicit mixed scope 100 files/440 edges and 18/18. Context 8/18 at 24KB, 14/18 at 64KB and 18/18 at 128KB. 101-file RAG97 candidate check also clean. Full evidence recorded; no claim of coding speed improvement.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T20:50:51.821Z"
+}

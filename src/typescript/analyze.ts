@@ -6,11 +6,12 @@ import {
   scopedTypeScriptPath,
 } from "../config.ts";
 import type { Edge, Graph, Source, SymbolCall, SymbolNode } from "../graph.ts";
+import type { DenoConfigSnapshot } from "../git.ts";
+import { createLocalResolver, snapshotRoot as root } from "./imports.ts";
 
 const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 const prefixes = (path: string) =>
   path.split("/").slice(0, -1).map((_, i, a) => a.slice(0, i + 1).join("/"));
-const root = "/snapshot/";
 export const compilerVersion = ts.version;
 
 // The compiler host has no filesystem or network access: only the Git blobs
@@ -18,6 +19,7 @@ export const compilerVersion = ts.version;
 export function analyzeTypeScript(
   inputs: Source[],
   config: ArchitectureConfig,
+  denoConfig?: DenoConfigSnapshot,
 ): Graph {
   const sources = inputs.filter((s) => scopedTypeScriptPath(s.path, config))
     .sort((a, b) => compare(a.path, b.path));
@@ -33,14 +35,15 @@ export function analyzeTypeScript(
     noLib: true,
     types: [],
     strict: true,
+    allowJs: true,
+    checkJs: false,
+    maxNodeModuleJsDepth: 0,
   };
-  const real = (p: string) => table.has(p) ? p : undefined;
+  const resolver = createLocalResolver(denoConfig);
+  const candidate = (from: string, spec: string) => resolver.path(from, spec);
   const resolve = (from: string, spec: string) => {
-    if (!spec.startsWith("./") && !spec.startsWith("../")) return undefined;
-    // URL handles dot segments, but encoded or noncanonical paths are refused.
-    if (!/^[.A-Za-z0-9_/-]+$/.test(spec)) return undefined;
-    const candidate = new URL(spec, "file://" + from).pathname;
-    return real(candidate);
+    const file = candidate(from, spec);
+    return file && table.has(file) ? file : undefined;
   };
   const host: ts.CompilerHost = {
     getSourceFile(name, languageVersion) {
@@ -71,6 +74,14 @@ export function analyzeTypeScript(
           ? ts.Extension.Mts
           : file.endsWith(".cts")
           ? ts.Extension.Cts
+          : file.endsWith(".jsx")
+          ? ts.Extension.Jsx
+          : file.endsWith(".mjs")
+          ? ts.Extension.Mjs
+          : file.endsWith(".cjs")
+          ? ts.Extension.Cjs
+          : file.endsWith(".js")
+          ? ts.Extension.Js
           : ts.Extension.Ts;
         return {
           resolvedFileName: file,
@@ -185,19 +196,15 @@ export function analyzeTypeScript(
         return;
       }
       unresolved.push({ path, line, kind: "unresolved-" + kind });
-      if (spec.text.startsWith("./") || spec.text.startsWith("../")) {
-        if (/^[.A-Za-z0-9_/-]+$/.test(spec.text)) {
-          const to = new URL(spec.text, "file://" + sf.fileName).pathname;
-          if (
-            to.startsWith(root) &&
-            scopedTypeScriptPath(to.slice(root.length), config)
-          ) {
-            missing.set(path + "\0" + to, {
-              from: path,
-              to: to.slice(root.length),
-            });
-          }
-        }
+      const to = candidate(sf.fileName, spec.text);
+      if (
+        to && to.startsWith(root) &&
+        scopedTypeScriptPath(to.slice(root.length), config)
+      ) {
+        missing.set(path + "\0" + to, {
+          from: path,
+          to: to.slice(root.length),
+        });
       }
     };
     const visit = (node: ts.Node, owner: string) => {
@@ -264,6 +271,7 @@ export function analyzeTypeScript(
   }));
   return {
     language: "typescript",
+    moduleResolution: resolver.info,
     files,
     edges: [...edges.values()].sort((a, b) => compare(key(a), key(b))),
     missingScopedReferences: [...missing.values()].sort((a, b) =>

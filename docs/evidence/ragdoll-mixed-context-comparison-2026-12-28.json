@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "ticket": "ARCH-14",
+  "legacyGeneratorPin": "a254c1b9cbd0c9f173306898fb5d1524b11282bd",
+  "comparison": {
+    "old": {
+      "files": 27,
+      "edges": 9,
+      "calls": 306,
+      "unresolved": 1720,
+      "witnessesCovered": 0,
+      "actorAliasWitnessesCovered": 0,
+      "missingScopedReferences": 0
+    },
+    "updatedSameScope": {
+      "files": 75,
+      "edges": 137,
+      "calls": 852,
+      "unresolved": 6301,
+      "witnessesCovered": 10,
+      "actorAliasWitnessesCovered": 10,
+      "missingScopedReferences": 0
+    },
+    "updatedExpandedScope": {
+      "files": 100,
+      "edges": 440,
+      "calls": 2528,
+      "unresolved": 6786,
+      "witnessesCovered": 18,
+      "actorAliasWitnessesCovered": 10,
+      "missingScopedReferences": 0
+    }
+  },
+  "newMeasurement": {
+    "revision": "9a3633b64e9fc5a6af59ed86039b81be745e6928",
+    "compilerVersion": "6.0.3",
+    "files": 100,
+    "edges": 440,
+    "calls": 2528,
+    "unresolved": 6786,
+    "missingScopedReferences": 0,
+    "resolution": {
+      "config": "deno.json",
+      "inlineEntries": 16,
+      "localScopes": 0,
+      "ignoredExternalMap": false,
+      "ignoredScopes": 0
+    },
+    "diagnostics": [],
+    "witnesses": {
+      "required": 18,
+      "covered": 18,
+      "missing": []
+    },
+    "fullSourceWireBytes": 545770,
+    "readMs": 22.91,
+    "graphMs": 1016.9,
+    "contexts": [
+      {
+        "seed": "src/actor-status.mjs",
+        "budget": 24000,
+        "wireBytes": 23974,
+        "selectedFiles": 5,
+        "required": 3,
+        "covered": 2,
+        "missing": [
+          "src/duet.mjs"
+        ],
+        "omitted": 30,
+        "contextMs": 1.88
+      },
+      {
+        "seed": "src/actor-status.mjs",
+        "budget": 64000,
+        "wireBytes": 63777,
+        "selectedFiles": 13,
+        "required": 3,
+        "covered": 3,
+        "missing": [],
+        "omitted": 22,
+        "contextMs": 13.06
+      },
+      {
+        "seed": "src/actor-status.mjs",
+        "budget": 128000,
+        "wireBytes": 127419,
+        "selectedFiles": 21,
+        "required": 3,
+        "covered": 3,
+        "missing": [],
+        "omitted": 14,
+        "contextMs": 30.18
+      },
+      {
+        "seed": "src/lab-startup.mjs",
+        "budget": 24000,
+        "wireBytes": 23922,
+        "selectedFiles": 7,
+        "required": 4,
+        "covered": 2,
+        "missing": [
+          "src/main.mjs",
+          "src/duet.mjs"
+        ],
+        "omitted": 29,
+        "contextMs": 3.52
+      },
+      {
+        "seed": "src/lab-startup.mjs",
+        "budget": 64000,
+        "wireBytes": 63651,
+        "selectedFiles": 15,
+        "required": 4,
+        "covered": 3,
+        "missing": [
+          "src/main.mjs"
+        ],
+        "omitted": 21,
+        "contextMs": 18.85
+      },
+      {
+        "seed": "src/lab-startup.mjs",
+        "budget": 128000,
+        "wireBytes": 127966,
+        "selectedFiles": 16,
+        "required": 4,
+        "covered": 4,
+        "missing": [],
+        "omitted": 20,
+        "contextMs": 46.67
+      },
+      {
+        "seed": "src/actor/expressive-visual-ragdoll.ts",
+        "budget": 24000,
+        "wireBytes": 23684,
+        "selectedFiles": 9,
+        "required": 11,
+        "covered": 4,
+        "missing": [
+          "src/actor/visual-native-resources.ts",
+          "src/actor/rotation-catalog.ts",
+          "src/actor/active-visual-ragdoll.ts",
+          "src/actor/visual-geometry.ts",
+          "src/actor/visual-hit-impulse.ts",
+          "src/actor/visual-hit-animation.ts",
+          "src/actor/visual-hit-cue.ts"
+        ],
+        "omitted": 23,
+        "contextMs": 2.49
+      },
+      {
+        "seed": "src/actor/expressive-visual-ragdoll.ts",
+        "budget": 64000,
+        "wireBytes": 63984,
+        "selectedFiles": 10,
+        "required": 11,
+        "covered": 8,
+        "missing": [
+          "src/actor/visual-hit-impulse.ts",
+          "src/actor/visual-hit-animation.ts",
+          "src/actor/visual-hit-cue.ts"
+        ],
+        "omitted": 22,
+        "contextMs": 9.73
+      },
+      {
+        "seed": "src/actor/expressive-visual-ragdoll.ts",
+        "budget": 128000,
+        "wireBytes": 127924,
+        "selectedFiles": 16,
+        "required": 11,
+        "covered": 11,
+        "missing": [],
+        "omitted": 16,
+        "contextMs": 17.49
+      }
+    ]
+  },
+  "migrationCandidateCheck": {
+    "sourceRevision": "8a663da352a9de1f02672588099d9aaf036c6a35",
+    "files": 101,
+    "diagnostics": []
+  },
+  "method": "Same public Ragdoll base revision; old shipped config and generator, updated generator with same config, then updated generator plus explicit mixed-source Ragdoll fixture. Witnesses listed separately before measuring. No external runtime execution.",
+  "limitations": [
+    "18 selected import/reexport witnesses, not exhaustive recall. Correctly avoids external Babylon and unknown calls; unresolved count increases as the analyzed scope expands.",
+    "Context totals are per task, not unique files or model tokens: 8/18 at 24KB, 14/18 at 64KB, 18/18 at 128KB. Whole-file packets may require larger budgets. HTML and external maps/libraries are not analyzed.",
+    "Graph construction and context selection only; no proven coding speedup or acceptance-test improvement."
+  ]
+}

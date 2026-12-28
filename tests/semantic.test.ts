@@ -136,3 +136,171 @@ Deno.test("explicit file roots resolve top-level barrel and scoped imports", () 
     "barrel not resolved",
   );
 });
+
+Deno.test("mixed JS/TS resolves Deno exact, prefix and scoped aliases before physical paths", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Mixed",
+    roots: [{ path: "src", mode: "module", module: "lab" }, {
+      path: "tests",
+      mode: "module",
+      module: "tests",
+    }],
+  });
+  const mixed = [
+    {
+      path: "src/main.mjs",
+      text:
+        'import { step } from "./actor/step.mjs"; import { math } from "@lib/math.js"; export function run(){return step()+math();}',
+    },
+    {
+      path: "src/actor/step.ts",
+      text: "export function step(): number { return 1; }",
+    },
+    {
+      path: "src/actor/step.mjs",
+      text: "export function step(){ return 99; }",
+    },
+    { path: "src/lib/math.js", text: "export function math(){return 2;}" },
+    {
+      path: "tests/run.mjs",
+      text:
+        'import { run } from "../src/main.mjs"; import { math } from "@lib/math.js"; run(); math();',
+    },
+    { path: "tests/math.js", text: "export function math(){return 3;}" },
+    {
+      path: "src/external.mjs",
+      text:
+        'import "@remote"; import "@missing"; import "@private"; import "@invalid/../private.ts"; import "./missing.js";',
+    },
+    { path: "private.ts", text: 'export const secret = "MUST_NOT_READ";' },
+  ];
+  const configSnapshot = {
+    path: "deno.jsonc" as const,
+    text: `{ // comments are supported
+    "imports": {"./src/actor/step.mjs":"./src/actor/step.ts","@lib/":"./src/lib/", "@remote":"npm:private-package", "@missing":"./src/missing.ts", "@private":"./private.ts", "@invalid/":"./src/lib/",},
+    "scopes": {"./tests/":{"@lib/":"./tests/"}},
+  }`,
+  };
+  const graph = analyzeTypeScript(mixed, conf, configSnapshot);
+  const edge = (from: string, to: string, kind: string) =>
+    graph.edges.some((e) => e.from === from && e.to === to && e.kind === kind);
+  assert(graph.files.length === 7, "incorrect mixed source scope");
+  assert(
+    edge("src/main.mjs", "src/actor/step.ts", "import"),
+    "Deno exact alias missing",
+  );
+  assert(
+    !edge("src/main.mjs", "src/actor/step.mjs", "import"),
+    "physical module incorrectly overrides alias",
+  );
+  assert(
+    edge("src/main.mjs", "src/actor/step.ts", "call"),
+    "cross-language call missing",
+  );
+  assert(
+    edge("src/main.mjs", "src/lib/math.js", "import"),
+    "bare prefix missing",
+  );
+  assert(
+    edge("tests/run.mjs", "tests/math.js", "import"),
+    "scoped prefix missing",
+  );
+  assert(edge("tests/run.mjs", "src/main.mjs", "call"), "JS caller missing");
+  assert(
+    graph.missingScopedReferences.some((e) => e.to === "src/missing.ts"),
+    "missing alias target not reported",
+  );
+  assert(
+    !graph.files.some((f) => f.path === "private.ts") &&
+      !JSON.stringify(graph).includes("private-package") &&
+      !JSON.stringify(graph).includes("MUST_NOT_READ"),
+    "private/external material leaked",
+  );
+  assert(
+    graph.unresolved?.some((r) =>
+      r.path === "src/external.mjs" && r.kind === "unresolved-import"
+    ),
+    "unresolved target hidden",
+  );
+  assert(
+    JSON.stringify(graph) ===
+      JSON.stringify(
+        analyzeTypeScript([...mixed].reverse(), conf, configSnapshot),
+      ),
+    "mixed graph nondeterministic",
+  );
+  const pack = buildContext(
+    graph,
+    mixed,
+    ["src/actor/step.ts"],
+    "b".repeat(40),
+    64000,
+  );
+  assert(
+    pack.files.some((f) => f.path === "src/main.mjs"),
+    "reverse JS caller missing from context",
+  );
+});
+
+Deno.test("external import map configuration is explicitly incomplete, not read or guessed", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Unknown map",
+    roots: [{ path: "src", mode: "module", module: "src" }],
+  });
+  const graph = analyzeTypeScript(
+    [{ path: "src/a.js", text: 'import {b} from "./b.ts"; b();' }, {
+      path: "src/b.ts",
+      text: "export function b(){}",
+    }],
+    conf,
+    { path: "deno.json", text: '{"importMap":"./do-not-load.json"}' },
+  );
+  assert(
+    graph.moduleResolution?.ignoredExternalMap === true,
+    "external map not marked",
+  );
+  assert(graph.edges.length === 0, "guessed external map resolution");
+  assert(
+    !JSON.stringify(graph).includes("do-not-load"),
+    "external config name leaked",
+  );
+});
+
+Deno.test("limited context prioritizes direct callers over large transitive dependencies", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Priority",
+    roots: [{ path: "src", mode: "module", module: "src" }],
+  });
+  const mixed = [{
+    path: "src/seed.ts",
+    text: 'import {d} from "./a.ts"; export function seed(){d();}',
+  }, {
+    path: "src/a.ts",
+    text: 'import {b} from "./huge.ts"; export function d(){b();}',
+  }, {
+    path: "src/huge.ts",
+    text: "export function b(){} // " + "x".repeat(1500),
+  }, {
+    path: "src/z-caller.mjs",
+    text: 'import { seed } from "./seed.ts"; seed();',
+  }];
+  const graph = analyzeTypeScript(mixed, conf);
+  const pack = buildContext(
+    graph,
+    mixed,
+    ["src/seed.ts"],
+    "c".repeat(40),
+    2000,
+  );
+  assert(
+    pack.files.some((f) => f.path === "src/z-caller.mjs"),
+    "direct caller omitted in favor of large dependency",
+  );
+  assert(
+    pack.omitted.includes("src/huge.ts"),
+    "transitive budget omission unreported",
+  );
+});

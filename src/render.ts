@@ -139,7 +139,7 @@ ${
   }
 <footer>${
     graph.language === "typescript"
-      ? "Scope: Git-Commit, eingeschränkter TypeScript-Compiler-Graph. Nur relative interne Imports und statisch aufgelöste Aufrufe; dynamische Auflösung, externe Bibliotheken sowie projektweite Compiler-Konfiguration fehlen. Kein vollständiger Callgraph oder Typecheck."
+      ? "Scope: Git-Commit, eingeschränkter TypeScript-/JavaScript-Compiler-Graph. Relative interne Imports und lokale Deno-Aliase aus der eingecheckten Root-Konfiguration. HTML-Referenzen, dynamische Auflösung, externe Bibliotheken und externe Import-Maps bleiben unvollständig. Kein vollständiger Callgraph oder Typecheck."
       : "Scope: Git-Commit, explizit konfigurierte GDScript-, Szenen- und Resource-Ordner. Optional konfigurierte Modulrichtungen werden geprüft. Ein Leaf hat keine erfasste Projektmodul-Abhängigkeit, ist aber keine Garantie für eigenständigen Betrieb. Klassennamen werden lexikalisch abgeglichen; Vererbung und literale res://-Verweise werden aufgelöst. Dies ist kein vollständiger Callgraph: dynamische Lookups, Signale, externe Godot/Add-on-APIs und Laufzeitpfade fehlen. Keine Rohquelltexte, Testlogs oder nicht ausgewählte Projektdateien werden exportiert. Zuständigkeitsbeschreibungen sind redaktionelle Orientierung."
   }</footer></main></body></html>\n`;
 }

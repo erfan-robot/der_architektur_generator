@@ -35,7 +35,7 @@ export function generateArtifacts(
       topology,
       diagnostics,
       limits: graph.language === "typescript"
-        ? "Scoped TypeScript compiler analysis; external modules, nonliteral dynamic imports and runtime dispatch are incomplete. Not a complete typecheck."
+        ? "Scoped TypeScript/JavaScript compiler analysis; committed inline local Deno maps only. HTML references, external modules/maps, nonliteral dynamic imports and runtime dispatch are incomplete. Not a complete typecheck."
         : "Lexical static Godot references only; dynamic/engine/vendor dependencies not resolved.",
     },
     null,

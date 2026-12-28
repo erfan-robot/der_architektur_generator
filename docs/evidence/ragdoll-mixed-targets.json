@@ -1,0 +1,117 @@
+{
+  "revision": "9a3633b64e9fc5a6af59ed86039b81be745e6928",
+  "witnesses": [
+    {
+      "from": "src/actor/expressive-visual-ragdoll.ts",
+      "to": "src/actor/rig-math.ts"
+    },
+    {
+      "from": "src/actor/expressive-visual-ragdoll.ts",
+      "to": "src/actor/rig-profile.ts"
+    },
+    {
+      "from": "src/actor/expressive-visual-ragdoll.ts",
+      "to": "src/actor/visual-native-resources.ts"
+    },
+    {
+      "from": "src/actor/expressive-visual-ragdoll.ts",
+      "to": "src/actor/rotation-catalog.ts"
+    },
+    {
+      "from": "src/actor/expressive-visual-ragdoll.ts",
+      "to": "src/actor/active-visual-ragdoll.ts"
+    },
+    {
+      "from": "src/actor/expressive-visual-ragdoll.ts",
+      "to": "src/actor/visual-geometry.ts"
+    },
+    {
+      "from": "src/actor/expressive-visual-ragdoll.ts",
+      "to": "src/actor/visual-hit-impulse.ts"
+    },
+    {
+      "from": "src/actor/expressive-visual-ragdoll.ts",
+      "to": "src/actor/visual-hit-animation.ts"
+    },
+    {
+      "from": "src/actor/expressive-visual-ragdoll.ts",
+      "to": "src/actor/head-clearance-profile.ts"
+    },
+    {
+      "from": "src/actor/expressive-visual-ragdoll.ts",
+      "to": "src/actor/visual-hit-cue.ts"
+    },
+    {
+      "from": "src/duet.mjs",
+      "to": "src/actor-status.mjs"
+    },
+    {
+      "from": "tests/actor-status.test.mjs",
+      "to": "src/actor-status.mjs"
+    },
+    {
+      "from": "src/duet.mjs",
+      "to": "src/lab-startup.mjs"
+    },
+    {
+      "from": "src/main.mjs",
+      "to": "src/lab-startup.mjs"
+    },
+    {
+      "from": "tests/lab-startup.test.mjs",
+      "to": "src/lab-startup.mjs"
+    },
+    {
+      "from": "tests/web-export.test.ts",
+      "to": "src/build-stamp.mjs"
+    },
+    {
+      "from": "src/actor-pose.mjs",
+      "to": "src/actor/host-pose.ts"
+    },
+    {
+      "from": "src/combat-clips.mjs",
+      "to": "src/actor/rotation-catalog.ts"
+    }
+  ],
+  "contextTasks": [
+    {
+      "seed": "src/actor-status.mjs",
+      "required": [
+        "src/actor-status.mjs",
+        "src/duet.mjs",
+        "tests/actor-status.test.mjs"
+      ]
+    },
+    {
+      "seed": "src/lab-startup.mjs",
+      "required": [
+        "src/lab-startup.mjs",
+        "src/main.mjs",
+        "src/duet.mjs",
+        "tests/lab-startup.test.mjs"
+      ]
+    },
+    {
+      "seed": "src/actor/expressive-visual-ragdoll.ts",
+      "required": [
+        "src/actor/expressive-visual-ragdoll.ts",
+        "src/actor/rig-math.ts",
+        "src/actor/rig-profile.ts",
+        "src/actor/visual-native-resources.ts",
+        "src/actor/rotation-catalog.ts",
+        "src/actor/active-visual-ragdoll.ts",
+        "src/actor/visual-geometry.ts",
+        "src/actor/visual-hit-impulse.ts",
+        "src/actor/visual-hit-animation.ts",
+        "src/actor/head-clearance-profile.ts",
+        "src/actor/visual-hit-cue.ts"
+      ]
+    }
+  ],
+  "budgets": [
+    24000,
+    64000,
+    128000
+  ]
+}

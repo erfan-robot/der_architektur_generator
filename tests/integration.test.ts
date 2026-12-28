@@ -190,3 +190,57 @@ Deno.test("scoped symbolic Git links are rejected rather than reading external f
     await Deno.remove(path, { recursive: true });
   }
 });
+
+Deno.test("mixed source snapshot reads only committed root Deno JSON(C), never dirty or symlink config", async () => {
+  const project = await Deno.makeTempDir({ prefix: "arch-deno-config-" });
+  try {
+    await git(project, "init", "-q");
+    await git(project, "config", "user.name", "Test");
+    await git(project, "config", "user.email", "test@example.invalid");
+    await Deno.mkdir(project + "/src");
+    await Deno.writeTextFile(
+      project + "/src/main.mjs",
+      'import "./module.mjs";',
+    );
+    await Deno.writeTextFile(
+      project + "/src/module.ts",
+      "export const value=1;",
+    );
+    await Deno.writeTextFile(
+      project + "/deno.jsonc",
+      '{/* committed */"imports":{"./src/module.mjs":"./src/module.ts"}}',
+    );
+    await git(project, "add", ".");
+    await git(project, "commit", "-qm", "snapshot");
+    const conf = parseConfig({
+      schemaVersion: 1,
+      name: "Mixed",
+      roots: [{ path: "src", mode: "module", module: "src" }],
+    });
+    const first = await readGitSources(project, "HEAD", conf, "typescript");
+    equal(first.sources.map((s) => s.path), ["src/main.mjs", "src/module.ts"]);
+    equal(first.denoConfig?.path, "deno.jsonc");
+    await Deno.writeTextFile(
+      project + "/deno.jsonc",
+      '{"imports":{"./src/module.mjs":"./outside.ts"}}',
+    );
+    const second = await readGitSources(
+      project,
+      first.revision,
+      conf,
+      "typescript",
+    );
+    equal(second, first);
+    await Deno.remove(project + "/deno.jsonc");
+    await Deno.symlink("src/module.ts", project + "/deno.jsonc");
+    await git(project, "add", "deno.jsonc");
+    await git(project, "commit", "-qm", "symlink");
+    await rejects(() => readGitSources(project, "HEAD", conf, "typescript"));
+    equal(
+      await readGitSources(project, first.revision, conf, "typescript"),
+      first,
+    );
+  } finally {
+    await Deno.remove(project, { recursive: true });
+  }
+});
