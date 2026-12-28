@@ -17,14 +17,14 @@ const conf = parseConfig(
   ),
 );
 const start = performance.now();
-const { revision, sources } = await readGitSources(
+const { revision, sources, denoConfig } = await readGitSources(
   "tools/plantool",
   targets.revision,
   conf,
   "typescript",
 );
 const readMs = performance.now() - start, t = performance.now();
-const graph = analyzeTypeScript(sources, conf);
+const graph = analyzeTypeScript(sources, conf, denoConfig);
 const graphMs = performance.now() - t;
 const bytes = (s: string) => new TextEncoder().encode(s).length;
 const fullBytes = bytes(JSON.stringify(sources));

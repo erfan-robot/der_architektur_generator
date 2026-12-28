@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be66-e174-7ecb-9c19-853fe099df52",
+  "number": 14,
+  "title": "Resolve mixed JavaScript and TypeScript dependencies with committed Deno import maps",
+  "kind": "bug",
+  "description": "Extend compiler-scoped graph to JS/MJS/CJS/JSX sources; resolve exact local and prefix Deno inline imports from tracked root deno.json/deno.jsonc at selected revision, prioritize direct callers in bounded context; preserve no external reads or execution. Compare before/after on the same Ragdoll commit.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "RAG-97 could not resolve legacy .mjs seeds or Deno alias imports, requiring manual lookup.",
+  "acceptance": [
+    {
+      "text": "Mixed sources, aliases and context tests",
+      "met": true
+    },
+    {
+      "text": "Tracked config only, unsupported targets unresolved and private config not published",
+      "met": true
+    },
+    {
+      "text": "Same-revision real Ragdoll dependency recall measured",
+      "met": true
+    },
+    {
+      "text": "All core, semantic and Pages build checks pass",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T20:45:43.156Z",
+  "updatedAt": "2026-12-28T20:51:14.531Z",
+  "repro": {
+    "steps": [
+      "Run semantic context on src/actor-status.mjs in Ragdoll base 9a3633b",
+      "Inspect imports in src/actor/expressive-visual-ragdoll.ts and committed deno.json"
+    ],
+    "expected": "Legacy seed and local aliases resolve within the declared source scope.",
+    "actual": "Legacy seed refused; typed source returned only itself because .mjs aliases were unresolved."
+  },
+  "assignee": null
+}

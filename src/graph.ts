@@ -39,6 +39,13 @@ export type SymbolCall = {
 };
 export type Graph = {
   language?: "typescript";
+  moduleResolution?: {
+    config: string | null;
+    inlineEntries: number;
+    localScopes: number;
+    ignoredExternalMap: boolean;
+    ignoredScopes: number;
+  };
   symbols?: SymbolNode[];
   calls?: SymbolCall[];
   unresolved?: {

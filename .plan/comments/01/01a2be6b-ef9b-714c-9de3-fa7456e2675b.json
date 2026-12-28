@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be6b-ef9b-714c-9de3-fa7456e2675b",
+  "ticketId": "01a2be66-e174-7ecb-9c19-853fe099df52",
+  "body": "Local core 8/8 and semantic 7/7 checks, measured context fixture, strict measurement tool check, frozen compiler setup and two Pages builds pass. Pending independent GitHub CI and pin adoption; do not close yet.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T20:51:14.459Z"
+}

@@ -47,13 +47,13 @@ if (import.meta.main) {
     const project = flags.get("--project"), file = flags.get("--config");
     if (!project || !file) throw Error("Project and config required");
     const config = parseConfig(JSON.parse(await Deno.readTextFile(file)));
-    const { revision, sources } = await readGitSources(
+    const { revision, sources, denoConfig } = await readGitSources(
       project,
       flags.get("--ref") ?? "HEAD",
       config,
       "typescript",
     );
-    const graph = analyzeTypeScript(sources, config);
+    const graph = analyzeTypeScript(sources, config, denoConfig);
     if (command === "context") {
       console.log(
         JSON.stringify(

@@ -47,14 +47,18 @@ export function buildContext(
     }
   };
   append(seedList);
-  expand(0);
-  const before = candidates.length;
+  // Immediate callers and dependencies are the most useful next files. Do
+  // not let a broad transitive dependency closure consume their budget first.
   append(
-    [...new Set(seedList.flatMap((p) => [...(callers.get(p) ?? [])]))].sort(
-      order,
-    ),
+    [
+      ...new Set(
+        seedList.flatMap((
+          p,
+        ) => [...(callers.get(p) ?? []), ...(dependencies.get(p) ?? [])]),
+      ),
+    ].sort(order),
   );
-  expand(before);
+  expand(0);
   const included: { path: string; text: string }[] = [];
   const omitted = [...candidates];
   const unrelated = [...known].filter((p) => !selected.has(p)).sort(order);

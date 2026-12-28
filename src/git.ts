@@ -46,12 +46,56 @@ async function git(
   return r.stdout;
 }
 
+export type DenoConfigSnapshot = {
+  path: "deno.json" | "deno.jsonc";
+  text: string;
+};
+
+async function readDenoConfig(
+  project: string,
+  revision: string,
+): Promise<DenoConfigSnapshot | undefined> {
+  const tree = decoder.decode(
+    await git(project, [
+      "ls-tree",
+      "-z",
+      revision,
+      "--",
+      "deno.json",
+      "deno.jsonc",
+    ]),
+  );
+  const entries = tree.split("\0").filter(Boolean);
+  if (!entries.length) return undefined;
+  if (entries.length !== 1) {
+    throw Error("Ambiguous committed root Deno configuration");
+  }
+  const match = /^(100644|100755) blob ([a-f0-9]{40})\t(deno\.jsonc?)$/.exec(
+    entries[0],
+  );
+  if (!match) throw Error("Non-regular root Deno configuration");
+  const size = Number(
+    decoder.decode(await git(project, ["cat-file", "-s", match[2]])).trim(),
+  );
+  if (!Number.isSafeInteger(size) || size < 0 || size > maxFile) {
+    throw Error("Oversized root Deno configuration");
+  }
+  const data = await git(project, ["cat-file", "blob", match[2]]);
+  if (data.length !== size) throw Error("Deno configuration blob mismatch");
+  return {
+    path: match[3] as DenoConfigSnapshot["path"],
+    text: decoder.decode(data),
+  };
+}
+
 export async function readGitSources(
   project: string,
   ref: string,
   config: ArchitectureConfig,
   language: "godot" | "typescript" = "godot",
-): Promise<{ revision: string; sources: Source[] }> {
+): Promise<
+  { revision: string; sources: Source[]; denoConfig?: DenoConfigSnapshot }
+> {
   if (!ref || ref.startsWith("-") || /[\u0000-\u001f]/.test(ref)) {
     throw Error("Invalid Git ref");
   }
@@ -71,6 +115,9 @@ export async function readGitSources(
   if (!/^[a-f0-9]{40}$/.test(revision)) {
     throw Error("Only SHA-1 Git commit IDs are supported in this release");
   }
+  const denoConfig = language === "typescript"
+    ? await readDenoConfig(path, revision)
+    : undefined;
   const tree = decoder.decode(
     await git(path, [
       "ls-tree",
@@ -87,7 +134,9 @@ export async function readGitSources(
     if (!match) throw Error("Invalid Git tree entry");
     const [, mode, type, oid, file] = match;
     if (
-      !(language === "godot" ? /\.(?:gd|tscn|tres)$/ : /\.(?:ts|tsx|mts|cts)$/)
+      !(language === "godot"
+        ? /\.(?:gd|tscn|tres)$/
+        : /\.(?:ts|tsx|mts|cts|js|jsx|mjs|cjs)$/)
         .test(file)
     ) continue;
     if (
@@ -105,7 +154,9 @@ export async function readGitSources(
   }
   records.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
   if (records.length > 5000) throw Error("Scope exceeds 5000 source files");
-  if (records.length === 0) return { revision, sources: [] };
+  if (records.length === 0) {
+    return { revision, sources: [], ...(denoConfig ? { denoConfig } : {}) };
+  }
   const query = records.map((r) => r.oid).join("\n") + "\n";
   const sizes = decoder.decode(
     await git(path, [
@@ -150,5 +201,5 @@ export async function readGitSources(
     offset = end + 1;
   }
   if (offset !== data.length) throw Error("Unexpected Git blob output");
-  return { revision, sources };
+  return { revision, sources, ...(denoConfig ? { denoConfig } : {}) };
 }

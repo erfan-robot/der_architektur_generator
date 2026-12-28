@@ -14,6 +14,7 @@
     "semantic:test": "deno test --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read tests/semantic.test.ts",
     "semantic:measure": "deno run --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read --allow-run=git tools/measure_context.ts",
     "semantic:demo": "deno task semantic generate --project . --config fixtures/typescript/config.json --out dist/semantic-demo",
-    "architecture:own": "deno task semantic generate --project . --config architecture.config.json --out dist/own-architecture"
+    "architecture:own": "deno task semantic generate --project . --config architecture.config.json --out dist/own-architecture",
+    "semantic:measure:mixed": "deno run --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read --allow-run=git tools/measure_mixed.ts"
   }
 }
