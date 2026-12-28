@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bed4-47f4-7e5f-8eaf-67ebfcc5e5db",
+  "number": 23,
+  "title": "Add read-only impact query with reverse graph and test-candidate witnesses",
+  "kind": "task",
+  "description": "ARCH23 seed: exact path/ID, direct/transitive callers/reverse dependency paths, cycle-safe distance, capped output, test candidates with evidence, mark unknown/dynamic; no execution or code changes.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2bed4-4754-7208-b265-b60e5fb40bd0",
+  "why": "Know which callers and tests to read without traversing unrelated modules.",
+  "acceptance": [
+    {
+      "text": "Direct/transitive/cyclic/unknown cases validated",
+      "met": false
+    },
+    {
+      "text": "test candidates link to evidence",
+      "met": false
+    },
+    {
+      "text": "bounded and byte-reproducible.",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T22:45:12.820Z",
+  "updatedAt": "2026-12-28T22:45:12.820Z"
+}

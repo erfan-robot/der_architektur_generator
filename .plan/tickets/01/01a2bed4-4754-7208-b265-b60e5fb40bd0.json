@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bed4-4754-7208-b265-b60e5fb40bd0",
+  "number": 21,
+  "title": "Deterministic navigation and impact queries for agent context",
+  "kind": "feature",
+  "description": "Seed docs/SEMANTIC-NAVIGATION-SEED.md. Small offline query helpers built on existing graph; no new dependencies or persistence.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Reduce manual path discovery and cross-module/test search.",
+  "acceptance": [
+    {
+      "text": "Symbol and impact CLI queries, frozen witnesses and measured evidence",
+      "met": false
+    },
+    {
+      "text": "existing commands compatible.",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T22:45:12.660Z",
+  "updatedAt": "2026-12-28T22:45:12.660Z"
+}
