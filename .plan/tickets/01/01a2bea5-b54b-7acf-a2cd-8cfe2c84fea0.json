@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bea5-b54b-7acf-a2cd-8cfe2c84fea0",
+  "number": 19,
+  "title": "Compare symbol and original modes against frozen RAG100 witness checklist",
+  "kind": "task",
+  "description": "M3: 7 independently evaluated inputs at <=64000 UTF-8 bytes, including duet import plus call, sync; 3 repeat runs each, hashes, byte sizes, times, documented limits; tests and Pages build; draft PR.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2bea5-b3ba-70b6-8698-d007dcc420dd",
+  "why": "Only useful content at equal budget is a gain; no unproven coding speedups.",
+  "acceptance": [
+    {
+      "text": "Report all seven witnesses, actual bytes, timing medians/ranges and tests",
+      "met": false
+    },
+    {
+      "text": "explicitly report failure if gate unmet.",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T21:54:20.619Z",
+  "updatedAt": "2026-12-28T21:54:20.619Z"
+}

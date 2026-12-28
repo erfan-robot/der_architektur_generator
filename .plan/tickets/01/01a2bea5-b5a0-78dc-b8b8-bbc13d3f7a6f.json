@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bea5-b5a0-78dc-b8b8-bbc13d3f7a6f",
+  "number": 20,
+  "title": "Evaluate three context modes on matched coding tasks",
+  "kind": "task",
+  "description": "M4 separate follow-up of ARCH15; after successful prototype gate design blinded fresh-agent matched real tasks with Git search, graph full and graph slices; frozen requirements, equal model/time and independent validation. No duplicate data in Plantool Lab.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Retrieval improvements are not yet coding-efficiency evidence.",
+  "acceptance": [
+    {
+      "text": "Same task quality and resource controls, actual measured results and deviations.",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T21:54:20.703Z",
+  "updatedAt": "2026-12-28T21:54:20.703Z"
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bea5-b3ba-70b6-8698-d007dcc420dd",
+  "number": 15,
+  "title": "Symbol-aware context prototype with frozen byte-budget and milestone measurements",
+  "kind": "feature",
+  "description": "Optional symbol mode; see docs/SYMBOL-CONTEXT-SEED.md. Keep control and frozen target unchanged.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Large direct callers are omitted by the full-file budget.",
+  "acceptance": [
+    {
+      "text": "M0–M3 verified",
+      "met": false
+    },
+    {
+      "text": "raw metrics and exact source revisions retained",
+      "met": false
+    },
+    {
+      "text": "draft PR only.",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T21:54:20.218Z",
+  "updatedAt": "2026-12-28T21:54:20.218Z"
+}

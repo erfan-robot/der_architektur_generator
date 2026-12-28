@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bea5-b4e7-7ec2-82b8-0ee9284f2eb3",
+  "number": 18,
+  "title": "Implement optional deterministic symbol context mode with strict byte budget",
+  "kind": "task",
+  "description": "M2: default whole-file mode preserved; full seeds then direct reference slices and priority contracts/tests; merge overlaps, preserve multiline calls, byte-limit all JSON metadata; stable ordering; explicit omissions; CLI option and tests.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2bea5-b3ba-70b6-8698-d007dcc420dd",
+  "why": "Useful direct references must not be crowded out by large transitive files.",
+  "acceptance": [
+    {
+      "text": "Unicode and too-small budget tests",
+      "met": false
+    },
+    {
+      "text": "overlap and three-run deterministic comparisons",
+      "met": false
+    },
+    {
+      "text": "old CLI unchanged.",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T21:54:20.519Z",
+  "updatedAt": "2026-12-28T21:54:20.519Z"
+}
