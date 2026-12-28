@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bec4-d764-7c6d-9f0f-9b1c7113d1d4",
+  "ticketId": "01a2bea5-b4e7-7ec2-82b8-0ee9284f2eb3",
+  "body": "Optional --mode symbol with full seeds, fair direct-site excerpts, deterministic merged line spans and explicit budget omissions; default legacy output byte-identical on RAG100. Typecheck corrected once for metadata rank shape; all ten semantic tests green.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T22:28:20.964Z"
+}

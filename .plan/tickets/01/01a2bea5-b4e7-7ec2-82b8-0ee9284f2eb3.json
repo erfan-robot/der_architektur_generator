@@ -5,7 +5,7 @@
   "title": "Implement optional deterministic symbol context mode with strict byte budget",
   "kind": "task",
   "description": "M2: default whole-file mode preserved; full seeds then direct reference slices and priority contracts/tests; merge overlaps, preserve multiline calls, byte-limit all JSON metadata; stable ordering; explicit omissions; CLI option and tests.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -27,5 +27,11 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T21:54:20.519Z",
-  "updatedAt": "2026-12-28T21:54:20.519Z"
+  "updatedAt": "2026-12-28T22:28:20.951Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Optional --mode symbol with full seeds, fair direct-site excerpts, deterministic merged line spans and explicit budget omissions; default legacy output byte-identical on RAG100. Typecheck corrected once for metadata rank shape; all ten semantic tests green.",
+    "verifiedBy": "Mixed alias/shadow, Unicode byte budget, too-small/oversize and repeatability tests; semantic CLI checked."
+  },
+  "completedAt": "2026-12-28T22:28:20.951Z"
 }
