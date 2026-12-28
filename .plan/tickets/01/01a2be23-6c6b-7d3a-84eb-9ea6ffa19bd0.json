@@ -5,7 +5,7 @@
   "title": "Adopt pinned generator in Plantool",
   "kind": "task",
   "description": "Add an explicit offline local command using pinned generator without recursive submodule cycles; verify actual CLI.",
-  "status": "todo",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -27,6 +27,11 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:32:02.283Z",
-  "updatedAt": "2026-12-28T19:41:10.522Z",
-  "assignee": null
+  "updatedAt": "2026-12-28T19:46:28.362Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Plantool PR #83 owner-approved and merged after green CI. Live graph verified at merge revision; PLAN-209 closed.",
+    "verifiedBy": "Green PR checks; public graph HTTP 200 on source revision 46e2a5d"
+  },
+  "completedAt": "2026-12-28T19:46:28.362Z"
 }

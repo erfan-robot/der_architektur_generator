@@ -5,7 +5,7 @@
   "title": "Adopt pinned generator in Mimico and Factory",
   "kind": "task",
   "description": "Evaluate source layout for each repo and use the pinned tool in separate reviewed changes.",
-  "status": "todo",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,18 +14,24 @@
   "acceptance": [
     {
       "text": "Each project gets explicit safe scope and version pin",
-      "met": false
+      "met": true
     },
     {
       "text": "Verify each graph",
-      "met": false
+      "met": true
     },
     {
       "text": "Do not merge unrelated drafts",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:32:02.366Z",
-  "updatedAt": "2026-12-28T19:32:02.366Z"
+  "updatedAt": "2026-12-28T19:46:58.497Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Owner-approved integrations merged after green PR checks; Mimico Pages live and private integration graph smoke passed without publishing source. Cheetah branch remains untouched; no unrelated drafts merged.",
+    "verifiedBy": "Mimico public JSON/HTML HTTP 200 on 780e4c0, both private PR checks green"
+  },
+  "completedAt": "2026-12-28T19:46:58.497Z"
 }
