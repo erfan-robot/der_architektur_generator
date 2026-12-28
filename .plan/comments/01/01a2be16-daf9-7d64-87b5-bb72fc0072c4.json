@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be16-daf9-7d64-87b5-bb72fc0072c4",
+  "ticketId": "01a2be0d-cb47-7b4b-9c33-9901f14e99db",
+  "body": "Independent pure source/config/graph API, diagram projections and exact committed Git adapter tested. Seven tests passed; actual Cheetah feature branch read as immutable Git commit, 19 files, 31 refs, 5 modules, 6 module directions, no diagnostics.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:18:18.617Z"
+}

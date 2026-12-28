@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be0d-cc8e-7dbb-aaf2-5f3f4d984f6b",
+  "number": 5,
+  "title": "Evaluate TypeScript Compiler API analyzer adapter separately",
+  "kind": "task",
+  "description": "Future optional TypeScript analyzer experiment. Keep compiler dependency out of initial Godot adapter.",
+  "status": "todo",
+  "priority": "low",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Extend to Deno-first software without conflating lexical GDScript references with semantic TS resolution.",
+  "acceptance": [
+    {
+      "text": "Prototype on a fixed TypeScript fixture",
+      "met": false
+    },
+    {
+      "text": "Measure reference completeness and dependency cost before adding mandatory dependencies",
+      "met": false
+    }
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:08:25.102Z",
+  "updatedAt": "2026-12-28T19:08:49.991Z"
+}

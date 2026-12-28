@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be0f-d716-78b1-ba2f-2544317305ab",
+  "number": 7,
+  "title": "Publish read-only roadmap and synthetic demo via GitHub Pages",
+  "kind": "feature",
+  "description": "Automatic main-push Pages build; use the pinned Plantool sanitized export and an explicitly tracked synthetic Godot fixture only. Do not copy raw repository source or other project graphs, private config/logs. Link roadmap to generated example and exact source revision.",
+  "status": "in_progress",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Erfan enabled GitHub Pages and wants to inspect the generator and its plan.",
+  "acceptance": [
+    {
+      "text": "Deterministic example generated from exact commit and public scope only",
+      "met": true
+    },
+    {
+      "text": "Artifact exact allowlist with roadmap, example architecture HTML/SVG/JSON and two PlantUML sources",
+      "met": true
+    },
+    {
+      "text": "GitHub Pages workflow green and URL verified",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:10:38.870Z",
+  "updatedAt": "2026-12-28T19:18:50.260Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-28T19:18:20.015Z",
+    "expiresAt": "2026-12-28T21:18:20.015Z"
+  }
+}

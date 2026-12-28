@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be0d-cb47-7b4b-9c33-9901f14e99db",
+  "number": 1,
+  "title": "Extract reusable deterministic Godot scanner and module graph",
+  "kind": "task",
+  "description": "Extract pure Godot lexical scanner, root configuration, dependency graph and boundary checks into independent modules. Do not claim semantic call graph.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Architectural metadata must come from actual source and be independent of Cheetah, UI and AI.",
+  "acceptance": [
+    {
+      "text": "Configurable feature roots, exact tracked source scanning, static reference graph and dependency closure",
+      "met": true
+    },
+    {
+      "text": "Guard invalid config, missing scoped references and optional policy",
+      "met": true
+    },
+    {
+      "text": "Pure tests cover deterministic output and documented lexical limits",
+      "met": true
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:08:24.775Z",
+  "updatedAt": "2026-12-28T19:18:18.606Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Independent pure source/config/graph API, diagram projections and exact committed Git adapter tested. Seven tests passed; actual Cheetah feature branch read as immutable Git commit, 19 files, 31 refs, 5 modules, 6 module directions, no diagnostics.",
+    "verifiedBy": "deno task test PASS; external project CLI generate/check on fc76e5f3beed7765ee33450042079a644746ba4a; no working-tree or symlink leakage."
+  },
+  "completedAt": "2026-12-28T19:18:18.606Z"
+}

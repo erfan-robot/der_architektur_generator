@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be0d-cb88-72e7-a75f-ac34b92eb69a",
+  "number": 2,
+  "title": "Extract generic architecture HTML SVG and PlantUML views",
+  "kind": "task",
+  "description": "Build generic HTML, SVG module graph and PlantUML file/module source views from the graph; no required rendering service.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Provide readable visual and machine-consumable views without external renderer.",
+  "acceptance": [
+    {
+      "text": "Module DAG and file/class exports, HTML with clickable references and transitive closure",
+      "met": true
+    },
+    {
+      "text": "Deterministic same-revision output and safe escaping",
+      "met": true
+    },
+    {
+      "text": "No Cheetah-specific hardcoded paths, no private raw source in output",
+      "met": true
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:08:24.840Z",
+  "updatedAt": "2026-12-28T19:18:19.133Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Independent pure source/config/graph API, diagram projections and exact committed Git adapter tested. Seven tests passed; actual Cheetah feature branch read as immutable Git commit, 19 files, 31 refs, 5 modules, 6 module directions, no diagnostics.",
+    "verifiedBy": "deno task test PASS; external project CLI generate/check on fc76e5f3beed7765ee33450042079a644746ba4a; no working-tree or symlink leakage."
+  },
+  "completedAt": "2026-12-28T19:18:19.133Z"
+}

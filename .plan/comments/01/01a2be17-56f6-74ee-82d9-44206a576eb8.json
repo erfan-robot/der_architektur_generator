@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be17-56f6-74ee-82d9-44206a576eb8",
+  "ticketId": "01a2be0f-d716-78b1-ba2f-2544317305ab",
+  "body": "Synthetic 6-file example has 4 modules, 6 scoped file references and 3 module arrows, no diagnostics. Repeated examples byte-identical; exact 7 public files (roadmap, nojekyll, 5 example projections). Await Pages CI and live URL.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:18:50.358Z"
+}

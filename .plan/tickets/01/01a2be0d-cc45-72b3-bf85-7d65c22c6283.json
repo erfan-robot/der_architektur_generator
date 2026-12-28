@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be0d-cc45-72b3-bf85-7d65c22c6283",
+  "number": 4,
+  "title": "Document setup and add CI reproducibility checks",
+  "kind": "task",
+  "description": "Add user-facing setup/readme, pinned Plantool and independent Deno CI, publish tested initial main.",
+  "status": "in_progress",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Repeatable Deno install and testing with a pinned Plantool plan.",
+  "acceptance": [
+    {
+      "text": "Deno-only tasks and README with examples and limitations",
+      "met": true
+    },
+    {
+      "text": "CI checks code, tests and Plantool state",
+      "met": false
+    },
+    {
+      "text": "Release checkpoint with verified initial main",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:08:25.029Z",
+  "updatedAt": "2026-12-28T19:18:20.153Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-28T19:18:19.811Z",
+    "expiresAt": "2026-12-28T21:18:19.811Z"
+  }
+}

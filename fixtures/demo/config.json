@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "name": "Architektur-Generator · Beispielprojekt",
+  "roots": [
+    { "path": "fixtures/demo/lab", "mode": "module", "module": "lab" },
+    { "path": "fixtures/demo/modules", "mode": "children" }
+  ],
+  "descriptions": {
+    "lab": "Komposition der Beispielszene",
+    "actor": "Actor-Skript und Szene",
+    "input": "Wiederverwendbare Eingabe",
+    "interaction": "Wiederverwendbare Schaltaktion"
+  },
+  "policy": {
+    "lab": ["actor"],
+    "actor": ["input", "interaction"],
+    "input": [],
+    "interaction": []
+  },
+  "requireAcyclic": true,
+  "repositoryUrl": "https://github.com/erfan-robot/der_architektur_generator"
+}

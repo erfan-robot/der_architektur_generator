@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be0d-ccde-7872-9701-a88a4a63b1bb",
+  "number": 6,
+  "title": "Integrate pinned generator into Cheetah without branching conflicts",
+  "kind": "task",
+  "description": "Future integration after Cheetah draft adoption. Replace project-local tool with verified version of standalone generator.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Avoid maintaining duplicated generator code once module draft is accepted.",
+  "acceptance": [
+    {
+      "text": "Agree on Cheetah branch adoption order",
+      "met": false
+    },
+    {
+      "text": "Pin verified generator version",
+      "met": false
+    },
+    {
+      "text": "Architecture and Pages match source with no unexpected files",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:08:25.182Z",
+  "updatedAt": "2026-12-28T19:08:50.114Z"
+}

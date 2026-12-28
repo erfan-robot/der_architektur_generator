@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "projectId": "01a2be0d-caf8-76e9-8834-59e28ac3cdb7",
+  "name": "Der Architektur-Generator",
+  "key": "ARCH",
+  "statuses": [
+    "todo",
+    "in_planning",
+    "in_progress",
+    "done",
+    "cancelled"
+  ],
+  "properties": {},
+  "createdAt": "2026-12-28T19:08:24.697Z",
+  "checks": {
+    "quick": "deno task test && deno task plan validate",
+    "full": "deno task test && deno task pages:build"
+  }
+}
