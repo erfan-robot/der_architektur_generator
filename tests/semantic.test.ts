@@ -108,3 +108,31 @@ Deno.test("never resolve external package or unscoped file, flag missing scoped 
   );
   assert(graph.unresolved?.length === 3, "unknown references unreported");
 });
+
+Deno.test("explicit file roots resolve top-level barrel and scoped imports", () => {
+  const config = parseConfig({
+    schemaVersion: 1,
+    name: "Root files",
+    roots: [{ path: "mod.ts", mode: "file", module: "core" }, {
+      path: "src",
+      mode: "module",
+      module: "core",
+    }, { path: "bin", mode: "module", module: "cli" }],
+  });
+  const graph = analyzeTypeScript([
+    { path: "mod.ts", text: 'export { greet } from "./src/greet.ts";' },
+    {
+      path: "src/greet.ts",
+      text: 'export function greet():string { return "hello"; }',
+    },
+    { path: "bin/main.ts", text: 'import {greet} from "../mod.ts"; greet();' },
+    { path: "excluded.ts", text: "export const secret = 1;" },
+  ], config);
+  assert(graph.files.length === 3, "incorrect scope");
+  assert(
+    graph.edges.some((e) =>
+      e.from === "bin/main.ts" && e.to === "src/greet.ts" && e.kind === "call"
+    ),
+    "barrel not resolved",
+  );
+});

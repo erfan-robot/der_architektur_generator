@@ -1,5 +1,5 @@
 export type RootSpec =
-  | { path: string; mode: "module"; module: string }
+  | { path: string; mode: "module" | "file"; module: string }
   | { path: string; mode: "children" };
 
 export type ArchitectureConfig = {
@@ -63,13 +63,19 @@ export function parseConfig(value: unknown): ArchitectureConfig {
   const roots: RootSpec[] = raw.roots.map<RootSpec>((item, i) => {
     const r = record(item, "root " + i);
     onlyKeys(r, ["path", "mode", "module"], "root");
-    if (typeof r.path !== "string" || !safePath.test(r.path)) {
+    if (
+      typeof r.path !== "string" ||
+      !(r.mode === "file"
+        ? /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:ts|tsx|mts|cts|gd|tscn|tres)$/
+          .test(r.path)
+        : safePath.test(r.path))
+    ) {
       throw new Error("Root must be a safe project-relative folder");
     }
-    if (r.mode === "module") {
+    if (r.mode === "module" || r.mode === "file") {
       return {
         path: r.path,
-        mode: "module",
+        mode: r.mode,
         module: name(r.module, "module name"),
       };
     }
@@ -149,6 +155,10 @@ export function moduleForPath(
   config: ArchitectureConfig,
 ): string | null {
   for (const root of config.roots) {
+    if (root.mode === "file") {
+      if (path === root.path) return root.module;
+      continue;
+    }
     if (!path.startsWith(root.path + "/")) continue;
     const rest = path.slice(root.path.length + 1);
     if (root.mode === "module") return root.module;
@@ -164,7 +174,7 @@ export function scopedGodotPath(
   path: string,
   config: ArchitectureConfig,
 ): boolean {
-  return /^(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_.-]+\.(?:gd|tscn|tres)$/.test(
+  return /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:gd|tscn|tres)$/.test(
     path,
   ) && moduleForPath(path, config) !== null;
 }
@@ -173,7 +183,7 @@ export function scopedTypeScriptPath(
   path: string,
   config: ArchitectureConfig,
 ): boolean {
-  return /^(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_.-]+\.(?:ts|tsx|mts|cts)$/.test(
+  return /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ts|tsx|mts|cts)$/.test(
     path,
   ) && moduleForPath(path, config) !== null;
 }

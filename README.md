@@ -9,6 +9,7 @@ feature folders, derives the module dependency graph and transitive closure,
 and optionally checks architectural rules. The optional TypeScript adapter uses the pinned official TypeScript compiler API. It maps internal explicit imports, reexports, declarations and statically resolved calls, and offers bounded local context packs. Neither adapter claims a complete runtime call graph.
 
 [Public roadmap](https://erfan-robot.github.io/der_architektur_generator/) ·
+[Live self-architecture](https://erfan-robot.github.io/der_architektur_generator/architecture/architecture.html) ·
 [Interactive synthetic example](https://erfan-robot.github.io/der_architektur_generator/example/architecture.html)
 
 ## Use
@@ -63,7 +64,7 @@ permission. A local install points to your chosen checked-out source.
 }
 ```
 
-Roots are explicit non-overlapping project-relative folders. Mode
+Roots are explicit non-overlapping project-relative folders or individually named source files (`mode: "file"`). Mode
 `children` groups by the next directory (e.g. `modules/player`), while
 `module` assigns a fixed feature name. A boundary policy is optional; when
 present, it declares the full module set and allowed directions. The optional
@@ -137,7 +138,7 @@ isolation. Review meaningful architectural changes with actual project tests.
 
 No source or graph is sent to an AI, cloud renderer or external service.
 The only automatic publication in this repository is the explicitly tracked
-synthetic example and sanitized project roadmap; never another project's
+synthetic examples, this public repository's scoped self-architecture and sanitized project roadmap; never another project's
 graph. Review generated metadata before publishing it for a private codebase.
 
 ## Development planning

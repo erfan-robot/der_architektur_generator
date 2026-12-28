@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Der Architektur-Generator",
+  "roots": [
+    { "path": "mod.ts", "mode": "file", "module": "core" },
+    { "path": "src", "mode": "module", "module": "core" },
+    { "path": "bin", "mode": "module", "module": "cli" },
+    { "path": "tools", "mode": "module", "module": "tools" },
+    { "path": "tests", "mode": "module", "module": "tests" }
+  ],
+  "descriptions": {
+    "core": "Source snapshots, Godot and TypeScript graph analysis, context selection and rendering.",
+    "cli": "Command-line entrypoints.",
+    "tools": "Build and measurement utilities.",
+    "tests": "Deterministic and integration tests."
+  },
+  "repositoryUrl": "https://github.com/erfan-robot/der_architektur_generator"
+}

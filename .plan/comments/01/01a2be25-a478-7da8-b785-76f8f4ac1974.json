@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be25-a478-7da8-b785-76f8f4ac1974",
+  "ticketId": "01a2be25-7f0c-7215-badc-a5e42159a851",
+  "body": "Local Pages build verified: own graph 17 files, 68 file edges, 84 symbols, 313 call sites, zero validation diagnostics; only scoped generated graph and fixture assets. Pending remote Pages verification.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:34:27.704Z"
+}

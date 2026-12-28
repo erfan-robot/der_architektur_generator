@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be25-7f0c-7215-badc-a5e42159a851",
+  "number": 12,
+  "title": "Publish the generator's own code architecture",
+  "kind": "task",
+  "description": "Generate the real public project's graph alongside the small synthetic examples.",
+  "status": "in_progress",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Let the owner inspect actual architecture and generated symbols at each commit.",
+  "acceptance": [
+    {
+      "text": "Explicit file roots included",
+      "met": true
+    },
+    {
+      "text": "Own graph links from roadmap",
+      "met": true
+    },
+    {
+      "text": "Published site contains only configured metadata and example graphs",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:34:18.124Z",
+  "updatedAt": "2026-12-28T19:34:27.606Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-28T19:34:18.186Z",
+    "expiresAt": "2026-12-28T20:34:18.186Z"
+  }
+}
