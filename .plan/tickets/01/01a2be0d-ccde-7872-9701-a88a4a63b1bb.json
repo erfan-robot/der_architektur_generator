@@ -5,7 +5,7 @@
   "title": "Integrate pinned generator into Cheetah without branching conflicts",
   "kind": "task",
   "description": "Future integration after Cheetah draft adoption. Replace project-local tool with verified version of standalone generator.",
-  "status": "todo",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,19 +14,25 @@
   "acceptance": [
     {
       "text": "Agree on Cheetah branch adoption order",
-      "met": false
+      "met": true
     },
     {
       "text": "Pin verified generator version",
-      "met": false
+      "met": true
     },
     {
       "text": "Architecture and Pages match source with no unexpected files",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:08:25.182Z",
-  "updatedAt": "2026-12-28T19:08:50.114Z"
+  "updatedAt": "2026-12-28T19:57:18.656Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Owner-approved Cheetah #2 then #3 merged with ancestry retained, green PR and main CI. Pinned external analyzer now exports published architecture; graph HTTP 200 on ec73b42, 19 files/31 refs and zero diagnostics. Existing internal checks remain as cross-check pending later cleanup.",
+    "verifiedBy": "Green Deno/Pages checks; actual public JSON verified. Physics retested separately."
+  },
+  "completedAt": "2026-12-28T19:57:18.656Z"
 }

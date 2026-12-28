@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be3a-8fcb-71c1-bc8f-0db7022baf00",
+  "ticketId": "01a2be0d-ccde-7872-9701-a88a4a63b1bb",
+  "body": "Owner-approved Cheetah #2 then #3 merged with ancestry retained, green PR and main CI. Pinned external analyzer now exports published architecture; graph HTTP 200 on ec73b42, 19 files/31 refs and zero diagnostics. Existing internal checks remain as cross-check pending later cleanup.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:57:18.667Z"
+}
