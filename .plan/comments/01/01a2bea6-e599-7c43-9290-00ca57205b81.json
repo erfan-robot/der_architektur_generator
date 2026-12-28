@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bea6-e599-7c43-9290-00ca57205b81",
+  "ticketId": "01a2bea5-b41c-7ca9-ae96-7dfb4096f324",
+  "body": "Frozen seed 427d28d, code identical to old control; 3 byte-identical full-mode outputs, 63856 JSON bytes (63857 stdout), 6/7 full files, duet omitted; median 1151.18 ms. JS/TS lint range probe passes but syntax-only cannot establish symbol identity. Use existing TypeScript checker.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T21:55:38.521Z"
+}

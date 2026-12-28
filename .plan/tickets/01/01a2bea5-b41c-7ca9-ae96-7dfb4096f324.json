@@ -5,7 +5,7 @@
   "title": "Freeze RAG100 seed, measure full-file baseline and probe Deno AST",
   "kind": "task",
   "description": "M0: reproduce three old-mode runs for five frozen seeds at 64000 bytes; separate seven witnesses; test Deno lint positions in JS and TS and existing compiler/launcher; record immutable tool/target/version/hash/time.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -19,5 +19,11 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T21:54:20.316Z",
-  "updatedAt": "2026-12-28T21:54:20.316Z"
+  "updatedAt": "2026-12-28T21:55:38.506Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Frozen seed 427d28d, code identical to old control; 3 byte-identical full-mode outputs, 63856 JSON bytes (63857 stdout), 6/7 full files, duet omitted; median 1151.18 ms. JS/TS lint range probe passes but syntax-only cannot establish symbol identity. Use existing TypeScript checker.",
+    "verifiedBy": "7 semantic tests, one Deno lint probe, Plantool validate/check. Evidence docs/evidence/symbol-context-m0-2026-12-28.json."
+  },
+  "completedAt": "2026-12-28T21:55:38.506Z"
 }
