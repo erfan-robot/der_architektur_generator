@@ -2,6 +2,7 @@ import { parseConfig } from "../mod.ts";
 import { analyzeTypeScript } from "../src/typescript/analyze.ts";
 import { buildContext } from "../src/context.ts";
 import { buildSymbolContext } from "../src/symbol-context.ts";
+import { navigateSymbols } from "../src/navigation.ts";
 const config = parseConfig({
   schemaVersion: 1,
   name: "Fixture",
@@ -507,5 +508,228 @@ Deno.test("symbol context explicitly omits oversized call sections without trunc
   assert(
     new TextEncoder().encode(JSON.stringify(p)).length <= 2200,
     "over budget",
+  );
+});
+
+Deno.test("navigation exact IDs and qualified names resolve aliases without guessing duplicates", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Navigation",
+    roots: [{ path: "src", mode: "module", module: "src" }],
+  });
+  const inputs = [
+    {
+      path: "src/a.ts",
+      text:
+        "export function run(n:number){return n;}\nexport interface Shape {x:number}",
+    },
+    {
+      path: "src/b.ts",
+      text:
+        "export function run(){return 2;}\nexport function Run(){return 3;}",
+    },
+    { path: "src/barrel.ts", text: 'export {run, type Shape} from "./a.ts";' },
+    {
+      path: "src/caller.mjs",
+      text:
+        'import { run as alias } from "./barrel.ts";\nexport function caller(){alias(1);const f=alias;function shadow(alias){alias(2);}}',
+    },
+    {
+      path: "src/use.ts",
+      text:
+        'import {type Shape as S} from "./a.ts";\nconst x:S={x:1};\nconst file="./a.ts";import(file);',
+    },
+  ];
+  const query = (
+    name: string,
+    command: "inspect" | "find" = "inspect",
+    match: "exact" | "contains" = "exact",
+    reverse = false,
+  ) =>
+    navigateSymbols(
+      analyzeTypeScript(
+        reverse ? [...inputs].reverse() : inputs,
+        conf,
+        undefined,
+        { symbolSites: true },
+      ),
+      {
+        command,
+        query: name,
+        match,
+        revision: "a".repeat(40),
+        budget: 24000,
+        limit: 50,
+      },
+    );
+  const ambiguous = query("run");
+  assert(
+    ambiguous.status === "ambiguous" && ambiguous.matches.length === 2,
+    "same-name ambiguity lost",
+  );
+  assert(
+    ambiguous.sites.length === 0 && ambiguous.calls.length === 0,
+    "arbitrary target",
+  );
+  const a = query("src/a.ts#run");
+  assert(
+    a.status === "matched" && a.matches.length === 1,
+    "qualified resolution",
+  );
+  assert(
+    a.matches[0].path === "src/a.ts" && a.matches[0].line === 1 &&
+      a.matches[0].kind === "function" &&
+      a.matches[0].signature.includes("n: number"),
+    "declaration metadata missing",
+  );
+  assert(
+    JSON.stringify(a.calls) === JSON.stringify(query(a.matches[0].id).calls),
+    "ID mismatch",
+  );
+  assert(
+    a.calls.some((c) =>
+      c.path === "src/caller.mjs" && c.to === a.matches[0].id
+    ),
+    "alias call missing",
+  );
+  assert(
+    a.sites.length === 3 &&
+      a.sites.every((s) =>
+        s.local === "alias" && s.viaPath === "src/barrel.ts"
+      ),
+    "alias or shadow sites wrong",
+  );
+  assert(query("src/b.ts#run").sites.length === 0, "unrelated name attributed");
+  assert(
+    query("Run").matches.length === 1 && query("RUN").status === "not-found",
+    "case insensitive",
+  );
+  assert(
+    query("ru", "find").status === "not-found",
+    "implicit substring search",
+  );
+  assert(
+    query("ru", "find", "contains").matches.length === 2,
+    "explicit substring",
+  );
+  const type = query("Shape");
+  assert(
+    type.sites.some((s) => s.typeOnly && s.kind === "reference"),
+    "type use missing",
+  );
+  assert(a.unresolved.graph > 0, "unknown references hidden");
+  assert(
+    JSON.stringify(a) ===
+      JSON.stringify(query("src/a.ts#run", "inspect", "exact", true)),
+    "nondeterministic",
+  );
+});
+
+Deno.test("navigation bounds Unicode and admits no partial or arbitrary results", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Unicode",
+    roots: [{ path: "src", mode: "module", module: "src" }],
+  });
+  const inputs = Array.from({ length: 22 }, (_, i) => ({
+    path: "src/file" + i + ".ts",
+    text: "export function prüfen(" + "ä".repeat(30) + ":number){}",
+  }));
+  const graph = analyzeTypeScript(inputs, conf, undefined, {
+    symbolSites: true,
+  });
+  const result = navigateSymbols(graph, {
+    command: "inspect",
+    query: "prüfen",
+    match: "exact",
+    revision: "a".repeat(40),
+    budget: 1200,
+    limit: 2,
+  });
+  assert(
+    result.status === "ambiguous" && result.counts.matches === 22,
+    "ambiguity not preserved under budget",
+  );
+  assert(
+    result.matches.length <= 2 &&
+      result.omitted.matches === 22 - result.matches.length,
+    "limit count",
+  );
+  assert(
+    new TextEncoder().encode(JSON.stringify(result) + "\n").length <= 1200,
+    "UTF-8 budget",
+  );
+  assert(
+    result.matches.every((s) => graph.symbols?.some((x) => x.id === s.id)),
+    "truncated entry",
+  );
+  const ample = navigateSymbols(graph, {
+    command: "find",
+    query: "prüfen",
+    match: "exact",
+    revision: "a".repeat(40),
+    budget: 24000,
+    limit: 2,
+  });
+  assert(
+    ample.matches.length === 2 && ample.omitted.matches === 20,
+    "explicit count limit",
+  );
+  let rejected = false;
+  try {
+    navigateSymbols(graph, {
+      command: "find",
+      query: "prüfen",
+      match: "exact",
+      revision: "a".repeat(40),
+      budget: 100,
+      limit: 2,
+    });
+  } catch {
+    rejected = true;
+  }
+  assert(rejected, "invalid budget accepted");
+});
+
+Deno.test("navigation never attributes ambiguous overload named sites to an exact declaration ID", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Overloads",
+    roots: [{ path: "src", mode: "module", module: "src" }],
+  });
+  const inputs = [
+    {
+      path: "src/a.ts",
+      text:
+        "export function run(x:number):number; export function run(x:string):string; export function run(x:number|string):number|string{return x;}",
+    },
+    { path: "src/b.ts", text: 'import {run} from "./a.ts";run(1);run("a");' },
+  ];
+  const graph = analyzeTypeScript(inputs, conf, undefined, {
+    symbolSites: true,
+  });
+  const opts = {
+    command: "inspect" as const,
+    match: "exact" as const,
+    revision: "a".repeat(40),
+    budget: 24000,
+    limit: 50,
+  };
+  const found = navigateSymbols(graph, { ...opts, query: "src/a.ts#run" });
+  assert(
+    found.status === "ambiguous" && found.matches.length === 3,
+    "overload ambiguity",
+  );
+  const exact = navigateSymbols(graph, { ...opts, query: found.matches[0].id });
+  assert(
+    exact.status === "matched" && exact.sites.length === 0 &&
+      exact.unresolved.ambiguousNamedSites > 0,
+    "ambiguous uses misattributed",
+  );
+  assert(
+    exact.calls.every((c) =>
+      c.from === found.matches[0].id || c.to === found.matches[0].id
+    ),
+    "unrelated calls",
   );
 });

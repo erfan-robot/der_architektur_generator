@@ -11,8 +11,9 @@ import {
 } from "../src/typescript/analyze.ts";
 import { buildContext } from "../src/context.ts";
 import { buildSymbolContext } from "../src/symbol-context.ts";
+import { navigateSymbols } from "../src/navigation.ts";
 const usage =
-  "Usage: semantic generate|check|context --project PATH --config FILE [--ref HEAD] [--out DIR] [--seed PATH ... --budget BYTES --mode full|symbol]";
+  "Usage: semantic generate|check|context|find|inspect --project PATH --config FILE [--ref HEAD] [--out DIR] [--seed PATH ... --budget BYTES --mode full|symbol] [--query ID_OR_NAME --match exact|contains --budget BYTES --limit N]";
 if (import.meta.main) {
   try {
     const [command, ...args] = Deno.args;
@@ -20,9 +21,12 @@ if (import.meta.main) {
       console.log(usage);
       Deno.exit(0);
     }
-    if (!["generate", "check", "context"].includes(command)) {
+    if (
+      !["generate", "check", "context", "find", "inspect"].includes(command)
+    ) {
       throw Error("Unknown command");
     }
+    const navigation = command === "find" || command === "inspect";
     const flags = new Map<string, string>(), seeds: string[] = [];
     for (let i = 0; i < args.length; i += 2) {
       const k = args[i], v = args[i + 1];
@@ -40,6 +44,13 @@ if (import.meta.main) {
             ? ["--out"]
             : command === "context"
             ? ["--budget", "--mode"]
+            : navigation
+            ? [
+              "--query",
+              "--budget",
+              "--limit",
+              ...(command === "find" ? ["--match"] : []),
+            ]
             : []),
         ].includes(k) || flags.has(k)
       ) throw Error("Invalid or repeated flag");
@@ -59,9 +70,22 @@ if (import.meta.main) {
       throw Error("Invalid context mode");
     }
     const graph = analyzeTypeScript(sources, config, denoConfig, {
-      symbolSites: command === "context" && mode === "symbol",
+      symbolSites: navigation || command === "context" && mode === "symbol",
     });
-    if (command === "context") {
+    if (command === "find" || command === "inspect") {
+      const match = flags.get("--match") ?? "exact";
+      if (match !== "exact" && match !== "contains") {
+        throw Error("Invalid match mode");
+      }
+      console.log(JSON.stringify(navigateSymbols(graph, {
+        command,
+        query: flags.get("--query") ?? "",
+        match,
+        revision,
+        limit: Number(flags.get("--limit") ?? 50),
+        budget: Number(flags.get("--budget") ?? 24000),
+      })));
+    } else if (command === "context") {
       console.log(
         JSON.stringify(
           (mode === "symbol" ? buildSymbolContext : buildContext)(

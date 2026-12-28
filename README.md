@@ -193,3 +193,24 @@ The context output is local and is not included in public graph artifacts.
 `deno task semantic:measure:symbol /path/to/mimico_active_ragdoll` runs the frozen
 RAG100 case three times per mode and independently checks seven exact source
 witnesses. See [seed and evaluation plan](docs/SYMBOL-CONTEXT-SEED.md).
+
+### Deterministic symbol navigation (experimental)
+
+```sh
+deno task semantic find --project . --config architecture.config.json --query buildSymbolContext
+deno task semantic find --project . --config architecture.config.json --query Context --match contains --limit 10
+deno task semantic inspect --project . --config architecture.config.json --query 'src/symbol-context.ts#buildSymbolContext' --budget 24000
+```
+
+Search is case-sensitive and exact by default. Fully qualified names use
+`path#name`; canonical IDs additionally include the revision-local character
+offset returned in `matches[].id`. Explicit `--match contains` ranks exact
+names first, then prefixes, then other substrings, with ID tie breaks.
+Inspection accepts only exact matches. Ambiguity returns a list without choosing
+a target, even under tight limits. A unique inspected declaration includes
+incoming/outgoing resolved calls and named-import uses where attributable.
+The separate JSON response reports counts and omissions; defaults are 50
+entries per list and 24,000 UTF-8 bytes including the final newline.
+Query results are static evidence, not exhaustive runtime dispatch; IDs must
+be used with the same revision. Named-import references and actual calls are
+different evidence types (notably conditional callees and overloads).
