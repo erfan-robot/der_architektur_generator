@@ -11,20 +11,20 @@
   "properties": {},
   "parentId": null,
   "createdAt": "2026-12-29T01:30:52.872Z",
-  "updatedAt": "2026-12-29T01:31:11.314Z",
+  "updatedAt": "2026-12-29T01:38:06.285Z",
   "why": "Owner wants a neutral early-warning overview of code quality, independent of agent throughput and without blocking unrelated PRs.",
   "acceptance": [
     {
       "text": "Shared typed findings and explicit language/coverage with no raw code or false completeness",
-      "met": false
+      "met": true
     },
     {
       "text": "TypeScript lint and branch/size hotspots and Godot graph rules on immutable commit, no dependency additions",
-      "met": false
+      "met": true
     },
     {
       "text": "HTML/JSON separately generated, linked on Pages, no change to default context graph or checks",
-      "met": false
+      "met": true
     },
     {
       "text": "Deterministic fixtures, real report comparison and CI green",
