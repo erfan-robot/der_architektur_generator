@@ -13,7 +13,8 @@ resolved calls, and offers bounded local context packs. Neither adapter claims a
 complete runtime call graph.
 
 [Public roadmap](https://erfan-robot.github.io/der_architektur_generator/) ·
-[Live self-architecture](https://erfan-robot.github.io/der_architektur_generator/architecture/architecture.html)
+[Live self-architecture](https://erfan-robot.github.io/der_architektur_generator/architecture/architecture.html) ·
+[Code quality](https://erfan-robot.github.io/der_architektur_generator/quality/quality.html)
 ·
 [Godot example](https://erfan-robot.github.io/der_architektur_generator/example/architecture.html)
 ·
@@ -137,6 +138,39 @@ runtime. All outputs are deterministic for identical config, source commit and
 generator version. The generator refuses to overwrite an unrelated directory or
 manually edited generated file. A checksum marker records the previous generated
 files.
+
+## Optional code quality report
+
+The separate `quality.html` and `quality.json` reports are advisory only, with
+no score, automated fixes, or finding-based exit failure. They neither expand
+the agent context nor modify graph output. For TypeScript/JavaScript run:
+
+```sh
+deno task semantic:setup
+deno task quality --language typescript --project . --config architecture.config.json --out dist/quality
+```
+
+For Godot the graph and script-file-span adapter runs without an npm cache or
+compiler dependency (GDScript lint and function complexity are explicitly
+unavailable):
+
+```sh
+deno task quality:godot --project . --config architecture.config.json --out dist/quality
+```
+
+Both commands read immutable scoped Git blobs (`--ref` selects a commit). The
+TypeScript adapter uses the pinned compiler's syntax tree for line spans and a
+branch estimate (not formal cyclomatic complexity), and Deno built-in lint
+through stdin with `--no-config --json`, never executing the project or loading
+its lint plugins. Source lint-ignore directives still apply. The report retains
+rule IDs and locations, not messages/code snippets or local paths. File span
+>400 physical lines, function span >80, branch estimate >12 and module fan-out
+>=5 are advisory review thresholds. Missing/dynamic/external references,
+unsupported checks, lint parse failures and the 500-file lint limit are marked
+as incomplete; no duplicate-code or unused-export guarantee. Report output is
+separately checksummed and refuses to overwrite user edits. Generated reports
+contain project metadata and source paths: publish only for authorized public
+projects; keep private projects' reports local.
 
 ## Source and trust boundaries
 

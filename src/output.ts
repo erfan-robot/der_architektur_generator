@@ -73,6 +73,23 @@ export async function writeArtifacts(
   out: string,
   artifacts: Artifacts,
 ): Promise<void> {
+  await writeCheckedArtifacts(out, artifacts, artifactNames, marker);
+}
+
+// Shared safe output mechanism. Callers provide only fixed tool-owned names.
+export async function writeCheckedArtifacts(
+  out: string,
+  artifacts: Readonly<Record<string, string>>,
+  names: readonly string[],
+  outputMarker: string,
+): Promise<void> {
+  if (
+    !names.every((n) => /^[a-z][a-z.-]+$/.test(n)) ||
+    !/^\.[a-z][a-z.-]+$/.test(outputMarker) ||
+    new Set(names).size !== names.length ||
+    Object.keys(artifacts).length !== names.length ||
+    names.some((n) => !Object.hasOwn(artifacts, n))
+  ) throw Error("Invalid artifact set");
   await Deno.mkdir(out, { recursive: true });
   const stat = await Deno.lstat(out);
   if (!stat.isDirectory || stat.isSymlink) {
@@ -82,25 +99,27 @@ export async function writeArtifacts(
   for await (const entry of Deno.readDir(out)) {
     if (
       !entry.isFile || entry.isSymlink ||
-      ![...artifactNames, marker].includes(entry.name)
+      ![...names, outputMarker].includes(entry.name)
     ) throw Error("Unexpected output item: " + entry.name);
     entries.push(entry.name);
   }
   if (entries.length) {
     if (
-      entries.length !== artifactNames.length + 1 || !entries.includes(marker)
+      entries.length !== names.length + 1 || !entries.includes(outputMarker)
     ) {
       throw Error(
         "Output directory is not a complete previous generator result",
       );
     }
-    const previous = JSON.parse(await Deno.readTextFile(out + "/" + marker));
+    const previous = JSON.parse(
+      await Deno.readTextFile(out + "/" + outputMarker),
+    );
     if (
       previous?.tool !== "der_architektur_generator" ||
       previous?.schemaVersion !== 1 || !previous.files ||
-      Object.keys(previous.files).length !== artifactNames.length
+      Object.keys(previous.files).length !== names.length
     ) throw Error("Invalid previous output marker");
-    for (const n of artifactNames) {
+    for (const n of names) {
       if (
         !Object.hasOwn(previous.files, n) ||
         !/^[a-f0-9]{64}$/.test(previous.files[n])
@@ -116,15 +135,15 @@ export async function writeArtifacts(
   }
   const checksums = Object.fromEntries(
     await Promise.all(
-      artifactNames.map(
+      names.map(
         async (n) => [n, await hash(encoder.encode(artifacts[n]))],
       ),
     ),
   );
-  for (const n of artifactNames) await atomicWrite(out, n, artifacts[n]);
+  for (const n of names) await atomicWrite(out, n, artifacts[n]);
   await atomicWrite(
     out,
-    marker,
+    outputMarker,
     JSON.stringify(
       { tool: "der_architektur_generator", schemaVersion: 1, files: checksums },
       null,

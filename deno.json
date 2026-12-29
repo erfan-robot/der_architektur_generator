@@ -8,14 +8,18 @@
     "generate": "deno run --no-lock --no-npm --no-remote --allow-read --allow-write --allow-run=git bin/architecture.ts",
     "demo": "deno task generate generate --project . --config fixtures/demo/config.json --out dist/demo-architecture",
     "plan:roadmap": "deno run --no-config --no-lock --no-npm --no-remote --allow-read --allow-write=dist --allow-env=GITHUB_SHA --allow-sys tools/plantool/tools/export-pages.ts",
-    "pages:build": "deno task plan:roadmap && deno task demo && deno task semantic:demo && deno task architecture:own && deno run --no-lock --no-npm --no-remote --allow-read=dist/plantool-pages,dist/demo-architecture,dist/semantic-demo,dist/own-architecture,dist/site --allow-write=dist/site tools/build_pages.ts",
-    "semantic:setup": "deno install --entrypoint --lock=semantic.lock --frozen-lockfile bin/semantic.ts tests/semantic.test.ts",
+    "pages:build": "deno task plan:roadmap && deno task demo && deno task semantic:demo && deno task architecture:own && deno task quality:own && deno task quality:godot-demo && deno run --no-lock --no-npm --no-remote --allow-read=dist/plantool-pages,dist/demo-architecture,dist/semantic-demo,dist/own-architecture,dist/quality-own,dist/quality-godot,dist/site --allow-write=dist/site tools/build_pages.ts",
+    "semantic:setup": "deno install --entrypoint --lock=semantic.lock --frozen-lockfile bin/semantic.ts tests/semantic.test.ts bin/quality.ts tests/quality.test.ts",
     "semantic": "deno run --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read --allow-write --allow-run=git bin/semantic.ts",
-    "semantic:test": "deno test --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read tests/semantic.test.ts",
+    "semantic:test": "deno test --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read tests/semantic.test.ts && deno check --cached-only --lock=semantic.lock --frozen-lockfile --no-remote bin/quality.ts tests/quality.test.ts && deno test --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=DENO_NO_UPDATE_CHECK,TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read --allow-write --allow-run=git,deno tests/quality.test.ts",
     "semantic:measure": "deno run --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read --allow-run=git tools/measure_context.ts",
     "semantic:demo": "deno task semantic generate --project . --config fixtures/typescript/config.json --out dist/semantic-demo",
     "architecture:own": "deno task semantic generate --project . --config architecture.config.json --out dist/own-architecture",
     "semantic:measure:symbol": "deno run --no-npm --no-remote --allow-read --allow-write --allow-run=git,deno tools/measure_symbols.ts",
-    "semantic:measure:mixed": "deno run --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read --allow-run=git tools/measure_mixed.ts"
+    "semantic:measure:mixed": "deno run --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read --allow-run=git tools/measure_mixed.ts",
+    "quality": "deno run --cached-only --lock=semantic.lock --frozen-lockfile --no-remote --allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV --allow-read --allow-write --allow-run=git,deno bin/quality.ts",
+    "quality:own": "deno task quality --language typescript --project . --config architecture.config.json --out dist/quality-own",
+    "quality:godot-demo": "deno task quality --language godot --project . --config fixtures/demo/config.json --out dist/quality-godot",
+    "quality:godot": "deno run --no-config --no-lock --no-npm --no-remote --allow-read --allow-write --allow-run=git bin/quality.ts --language godot"
   }
 }
