@@ -126,12 +126,17 @@ revision-local, not stable across edits.
 | modules.puml      | PlantUML component/reference view                                       |
 | files.puml        | PlantUML file/class reference view                                      |
 
-The SVG uses a layered layout for DAGs and marks cyclic groups in a circular
-view. For more than 50 groups, use the evidence table or full PlantUML files
-instead. PlantUML is optional, not part of the application runtime. All outputs
-are deterministic for identical config, source commit and generator version. The
-generator refuses to overwrite an unrelated directory or manually edited
-generated file. A checksum marker records the previous generated files.
+The SVG lays out dependencies from left to right, highlights leaves in
+turquoise, and groups strongly connected modules in orange without flattening
+unrelated branches into a cycle. Open `architecture.html` to zoom, fit the
+diagram, select a module and highlight its incoming and outgoing dependencies;
+the module detail link opens its evidence. The standalone SVG remains
+script-free and shareable. For more than 50 groups, use the evidence table or
+full PlantUML files instead. PlantUML is optional, not part of the application
+runtime. All outputs are deterministic for identical config, source commit and
+generator version. The generator refuses to overwrite an unrelated directory or
+manually edited generated file. A checksum marker records the previous generated
+files.
 
 ## Source and trust boundaries
 

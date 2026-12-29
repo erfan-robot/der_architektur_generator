@@ -5,7 +5,7 @@
   "title": "Readable deterministic SVG module layout and interactive architecture focus",
   "kind": "feature",
   "description": "Replace circular-all-on-cycle and compressed vertical SVG layout with a deterministic dependency-layered diagram, isolate strongly connected cycle groups and route arrows outside intervening nodes. Show readable module labels, leaves, and reference direction/count. Add lightweight HTML zoom, scroll and selection of immediate dependencies/dependents; static SVG remains portable script-free. Keep graph JSON, PlantUML, CLI, context and policy semantics unchanged; no new dependencies or persistence. Freeze baseline and compare actual self/Godot/TS examples and cycles/long names; real browser check desktop/mobile, accessibility keyboard and deterministic output. Consumer pins are separately reviewed after release.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "All module nodes/edges remain rendered under supported bound, leaf/cycle/direction accurate with deterministic layout and no label overflow",
-      "met": false
+      "met": true
     },
     {
       "text": "Interactive focus/zoom and module detail navigation work offline and on narrow screens while SVG remains script-free",
-      "met": false
+      "met": true
     },
     {
       "text": "Graph JSON, PlantUML and CLI/context output remain compatible and no new dependencies",
-      "met": false
+      "met": true
     },
     {
       "text": "Fixture tests and actual browser previews, exact CI and Draft PR review",
@@ -32,5 +32,10 @@
   "size": "m",
   "createdBy": "Dot",
   "createdAt": "2026-12-29T01:02:07.789Z",
-  "updatedAt": "2026-12-29T01:02:07.789Z"
+  "updatedAt": "2026-12-29T01:10:47.457Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T01:10:47.435Z",
+    "expiresAt": "2026-12-29T02:10:47.435Z"
+  }
 }
