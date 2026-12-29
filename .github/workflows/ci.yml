@@ -20,6 +20,8 @@ jobs:
       - run: deno task test
       - run: deno task semantic:setup
       - run: deno task semantic:test
+      - name: Advisory CLI smoke on bundled public fixture
+        run: deno task quality:delta:godot --project . --config fixtures/demo/config.json --base "$(git rev-parse HEAD)" --head "$(git rev-parse HEAD)" --godot-style editor-first-v1 --format markdown --limit 0
       - run: deno task plan validate
       - run: deno task pages:build
       - run: deno task pages:build

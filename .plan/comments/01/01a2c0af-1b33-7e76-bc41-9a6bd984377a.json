@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c0af-1b33-7e76-bc41-9a6bd984377a",
+  "ticketId": "01a2c02f-a84c-7964-a9df-e8ce5bd25c35",
+  "body": "Public Cheetah PR #4 and exact head control documented in docs/QUALITY-DELTA-PILOT.md: 0 new / 0 fixed / 1 unchanged, partial coverage; 3,857 byte JSON, local warm object-only CLI 0.066 s and 0.074 s. Narrow camera candidate credible, light creation excluded by whitelist. Recommendation: optional advisory check only. Acceptance 4 owner review pending; no consumer rollout. 38 tests, Plantool validation and double Pages build green on ARCH30 code.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T07:23:50.964Z"
+}

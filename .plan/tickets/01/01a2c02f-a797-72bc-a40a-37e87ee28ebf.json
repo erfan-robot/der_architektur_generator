@@ -5,7 +5,7 @@
   "title": "Expose concise PR delta CLI and safe CI output",
   "kind": "task",
   "description": "Read-only command for exact base/head Git refs and same versioned opt-in policy, bounded Markdown/JSON summary with counts, locations and rule IDs; detailed local output optional. Workflow example uses trusted tool revision, read-only permissions, no execution of untrusted project code or config plugins, no secrets and no auto-publication. Findings advisory by default; only runtime/invalid-input failures return errors. No auto-comment or gate without explicit consumer choice.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,23 +14,23 @@
   "acceptance": [
     {
       "text": "CLI outputs new/fixed/unchanged and coverage with exact refs",
-      "met": false
+      "met": true
     },
     {
       "text": "Real fixture PR pipeline verified",
-      "met": false
+      "met": true
     },
     {
       "text": "Default exit status advisory and existing quality CLI unchanged",
-      "met": false
+      "met": true
     },
     {
       "text": "Paths/messages sanitized, no private snippets/secrets or unbounded output",
-      "met": false
+      "met": true
     },
     {
       "text": "README usage example",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -42,5 +42,20 @@
     "README.md"
   ],
   "createdAt": "2026-12-29T05:04:38.295Z",
-  "updatedAt": "2026-12-29T05:04:38.295Z"
+  "updatedAt": "2026-12-29T07:22:04.080Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact-SHA advisory CLI with sanitized bounded JSON/Markdown summary, counts/locations/coverage and explicit omission counts. Godot and TypeScript actual task entrypoints verified on synthetic Git pairs, immutable dirty-worktree exclusion, invalid input exit 2, advisory exit 0. Read-only public manual workflow example; no consumer workflow, secret, gate, comment or publication.",
+    "verifiedBy": "deno task test (11); deno task semantic:test (27); deno task plan validate; bundled CLI counts-only smoke; existing single-revision report tests",
+    "changedFiles": [
+      "bin/quality-delta.ts",
+      "src/quality-summary.ts",
+      "deno.json",
+      "tests/quality.test.ts",
+      "docs/quality-delta-ci.md",
+      "README.md",
+      ".github/workflows/ci.yml"
+    ]
+  },
+  "completedAt": "2026-12-29T07:22:04.080Z"
 }

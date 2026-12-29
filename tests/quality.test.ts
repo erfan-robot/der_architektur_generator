@@ -178,3 +178,544 @@ Deno.test("Godot file-span smell excludes scene/resource files and does not pret
     "one long script, no function inference",
   );
 });
+
+Deno.test("immutable paired Git quality delta handles shifts, duplicate anchors, additions and resolutions", async () => {
+  const { compareGitQuality } = await import("../src/quality-delta.ts");
+  const { parseConfig } = await import("../src/config.ts");
+  const dir = await Deno.makeTempDir();
+  const git = async (...args: string[]) => {
+    const r = await new Deno.Command("git", { args: ["-C", dir, ...args] })
+      .output();
+    if (!r.success) throw Error(new TextDecoder().decode(r.stderr));
+    return new TextDecoder().decode(r.stdout).trim();
+  };
+  try {
+    await git("init");
+    await git("config", "user.name", "Delta fixture");
+    await git("config", "user.email", "fixture@example.invalid");
+    await Deno.mkdir(dir + "/src");
+    const file = dir + "/src/a.ts";
+    await Deno.writeTextFile(
+      file,
+      "export function f(x: any) { return x; }\nexport function g(x: any) { return x; }\nexport const x: any = 1;\nexport const y: any = 2;\n",
+    );
+    await Deno.writeTextFile(dir + "/src/old.ts", "export const q: any = 1;\n");
+    await git("add", ".");
+    await git("commit", "-m", "base");
+    const base = await git("rev-parse", "HEAD");
+    await Deno.writeTextFile(
+      file,
+      "// inserted\nexport function g(x: any) { return x; }\nexport function f(x: any) { return x; }\nexport const x: any = 1;\nexport const z: any = 3;\n",
+    );
+    await git("mv", "src/old.ts", "src/new.ts");
+    await git("add", ".");
+    await git("commit", "-m", "head");
+    const head = await git("rev-parse", "HEAD");
+    // Dirty worktree must have no effect.
+    await Deno.writeTextFile(file, "invalid syntax!");
+    const config = parseConfig({
+      schemaVersion: 1,
+      name: "Fixture",
+      roots: [{ path: "src", mode: "module", module: "src" }],
+    });
+    const delta = await compareGitQuality(
+      dir,
+      base,
+      head,
+      config,
+      "typescript",
+    );
+    ok(
+      delta.base.revision === base && delta.head.revision === head &&
+        /^[a-f0-9]{64}$/.test(delta.policyIdentity),
+      "revision and policy identity",
+    );
+    ok(delta.status === "complete", JSON.stringify(delta.partialReasons));
+    const { added, fixed, existing } = delta.observed;
+    ok(
+      existing.filter((p) => p.head.rule === "no-explicit-any").length === 3,
+      "three shifted/moved findings matched",
+    );
+    ok(
+      added.filter((f) => f.rule === "no-explicit-any").length === 2,
+      "new line and renamed file",
+    );
+    ok(
+      fixed.filter((f) => f.rule === "no-explicit-any").length === 2,
+      "removed line and old file",
+    );
+    ok(
+      !JSON.stringify(delta).includes("export const"),
+      "source contents not exposed",
+    );
+    ok(
+      JSON.stringify(delta) ===
+        JSON.stringify(
+          await compareGitQuality(dir, base, head, config, "typescript"),
+        ),
+      "deterministic delta",
+    );
+    const configFile = dir + "/config.json";
+    await Deno.writeTextFile(configFile, JSON.stringify(config));
+    const cli = await new Deno.Command(Deno.execPath(), {
+      args: [
+        "task",
+        "quality:delta",
+        "--language",
+        "typescript",
+        "--project",
+        dir,
+        "--config",
+        configFile,
+        "--base",
+        base,
+        "--head",
+        head,
+      ],
+    }).output();
+    ok(cli.success, new TextDecoder().decode(cli.stderr));
+    const summary = JSON.parse(new TextDecoder().decode(cli.stdout));
+    ok(
+      summary.status === "complete" &&
+        summary.observedCounts.new === added.length &&
+        summary.observedCounts.fixed === fixed.length &&
+        summary.observedCounts.unchanged === existing.length,
+      "TypeScript task exact delta counts",
+    );
+  } finally {
+    await Deno.remove(dir, { recursive: true });
+  }
+});
+
+Deno.test("delta matches duplicate anchors as a multiset and flags truncated or unsupported coverage", async () => {
+  const { compareQualitySnapshots } = await import("../src/quality-delta.ts");
+  const { parseConfig } = await import("../src/config.ts");
+  const config = parseConfig({
+    schemaVersion: 1,
+    name: "Fixture",
+    roots: [{ path: "a", mode: "module", module: "a" }],
+  });
+  const report = await makeQualityReport(
+    "Fixture",
+    revision,
+    graph,
+    godotQualityAdapter([{ path: "a/a.gd", text: "# fixture" }]),
+  );
+  const finding = (line: number) => ({
+    rule: "fixture-rule",
+    category: "lint" as const,
+    location: { path: "a/a.gd", line },
+  });
+  const a = {
+    report: {
+      ...report,
+      omittedFindings: 1,
+      findings: [finding(1), finding(2)],
+    },
+    sources: [{ path: "a/a.gd", text: "same\nsame\n" }],
+  };
+  const b = {
+    report: { ...report, revision: "b".repeat(40), findings: [finding(3)] },
+    sources: [{ path: "a/a.gd", text: "new\n\nsame\n" }],
+  };
+  const delta = await compareQualitySnapshots(a, b, config);
+  ok(
+    delta.observed.existing.length === 1 && delta.observed.fixed.length === 1,
+    "duplicate counts",
+  );
+  ok(
+    delta.status === "partial" &&
+      delta.partialReasons.some((r) => r.includes("truncated")) &&
+      delta.partialReasons.some((r) => r.includes("not-supported")),
+    "partial not clean",
+  );
+});
+
+Deno.test("opt-in Godot style is advisory, scoped, deterministic and leaves default quality unchanged", async () => {
+  const { godotStyleQualityAdapter } = await import("../src/godot-style.ts");
+  const { buildGraph } = await import("../src/graph.ts");
+  const { parseConfig } = await import("../src/config.ts");
+  const config = parseConfig({
+    schemaVersion: 1,
+    name: "Fixture",
+    roots: [
+      { path: "actor", mode: "module", module: "actor" },
+      { path: "ui", mode: "module", module: "ui" },
+      { path: "addons", mode: "module", module: "vendor" },
+    ],
+    policy: { actor: [], ui: [], vendor: [] },
+  });
+  const scripts = [
+    {
+      path: "actor/BadName.gd",
+      text: [
+        "extends Node",
+        "# func imaginary():",
+        'var text = """',
+        "func fake():",
+        "var fake = Node.new()",
+        "add_child(fake)",
+        '"""',
+        "func missing_return():",
+        "\tpass ",
+        "func typed() -> void:",
+        "\tpass",
+        "func multiline(",
+        "\tx: int",
+        ") -> void:",
+        "\tpass",
+        "func _ready() -> void:",
+        "\tvar visual = Node3D.new()",
+        "\tadd_child(visual)",
+        "\t# architecture: runtime-node generated network actor",
+        "\tvar runtime_actor := Node.new()",
+        "\tadd_child(runtime_actor)",
+        "\tvar packed := scene.instantiate()",
+        "\tadd_child(packed)",
+        "\tif enabled:",
+        "\t\tvar dynamic := Node.new()",
+        "\t\tadd_child(dynamic)",
+        "func spawn() -> void:",
+        "\tvar runtime := Node.new()",
+        "\tadd_child(runtime)",
+      ].join("\n"),
+    },
+    {
+      path: "actor/clean.gd",
+      text: "extends Node\nfunc move() -> void:\n\tpass\n",
+    },
+    { path: "addons/Vendor.gd", text: "func bad():\n\tpass " },
+    { path: "actor/generated/Bad.gd", text: "func bad():\n\tpass " },
+    {
+      path: "actor/scene.tscn",
+      text:
+        '[gd_scene format=3]\n[ext_resource type="Script" path="res://ui/controller.gd" id="1"]\n[ext_resource type="PackedScene" path="res://actor/missing.tscn" id="2"]\n[ext_resource type="PackedScene" uid="uid://uncertain" path="res://actor/old.tscn" id="3"]\n',
+    },
+    { path: "ui/controller.gd", text: "extends Node\n" },
+    {
+      path: "ui/clean.tscn",
+      text: '[gd_scene format=3]\n[node name="Clean" type="Node"]\n',
+    },
+  ];
+  const graph = buildGraph(scripts, config);
+  const a = await makeQualityReport(
+    "Fixture",
+    revision,
+    graph,
+    godotQualityAdapter(scripts),
+  );
+  const b = await makeQualityReport(
+    "Fixture",
+    revision,
+    graph,
+    godotStyleQualityAdapter(scripts, graph, config),
+  );
+  const rules = b.findings.filter((f) => f.rule.startsWith("gd-"));
+  const count = (rule: string) => rules.filter((f) => f.rule === rule).length;
+  ok(a.findings.every((f) => !f.rule.startsWith("gd-")), "default unchanged");
+  ok(
+    count("gd-filename-snake-case") === 1 && count("gd-final-newline") === 1 &&
+      count("gd-trailing-whitespace") === 1,
+    "objective formatting only",
+  );
+  ok(
+    count("gd-explicit-return-hint") === 1,
+    "only supported missing signature",
+  );
+  ok(count("gd-editor-first-candidate") === 1, "only direct static candidate");
+  ok(
+    count("gd-module-boundary") === 1 &&
+      count("gd-missing-scoped-resource") === 1,
+    "concrete scoped evidence",
+  );
+  ok(
+    b.coverage.filter((c) => c.check.startsWith("Godot editor-first")).every((
+      c,
+    ) => c.status === "partial"),
+    "uncertainty explicit",
+  );
+  ok(
+    JSON.stringify(b) ===
+      JSON.stringify(
+        await makeQualityReport(
+          "Fixture",
+          revision,
+          graph,
+          godotStyleQualityAdapter([...scripts].reverse(), graph, config),
+        ),
+      ),
+    "deterministic order",
+  );
+  ok(
+    !JSON.stringify(b).includes("generated network actor"),
+    "exception rationale not published",
+  );
+});
+
+Deno.test("Godot quality CLI opt-in on committed content; default output still compatible and partial delta policy stable", async () => {
+  const { compareGitQuality } = await import("../src/quality-delta.ts");
+  const { parseConfig } = await import("../src/config.ts");
+  const dir = await Deno.makeTempDir();
+  const git = async (...args: string[]) => {
+    const r = await new Deno.Command("git", { args: ["-C", dir, ...args] })
+      .output();
+    if (!r.success) throw Error(new TextDecoder().decode(r.stderr));
+    return new TextDecoder().decode(r.stdout).trim();
+  };
+  try {
+    await git("init");
+    await git("config", "user.name", "Quality fixture");
+    await git("config", "user.email", "fixture@example.invalid");
+    await Deno.mkdir(dir + "/scene");
+    const file = dir + "/scene/Bad.gd";
+    await Deno.writeTextFile(
+      file,
+      "extends Node\nfunc _ready() -> void:\n\tvar item = Node.new()\n\tadd_child(item)\n",
+    );
+    await git("add", ".");
+    await git("commit", "-m", "base");
+    const base = await git("rev-parse", "HEAD");
+    await Deno.writeTextFile(
+      file,
+      "extends Node\n# shifted\nfunc _ready() -> void:\n\tvar item = Node.new()\n\tadd_child(item)\n",
+    );
+    await git("add", ".");
+    await git("commit", "-m", "head");
+    const head = await git("rev-parse", "HEAD");
+    const config = parseConfig({
+      schemaVersion: 1,
+      name: "Fixture",
+      roots: [{ path: "scene", mode: "module", module: "scene" }],
+    });
+    await Deno.writeTextFile(dir + "/config.json", JSON.stringify(config));
+    // Dirty tracked change must not alter requested immutable analysis.
+    await Deno.writeTextFile(file, "extends Node\n");
+    for (
+      const [out, flags] of [["base", []], ["style", [
+        "--godot-style",
+        "editor-first-v1",
+      ]]] as const
+    ) {
+      const result = await new Deno.Command(Deno.execPath(), {
+        args: [
+          "run",
+          "--no-config",
+          "--no-lock",
+          "--no-npm",
+          "--no-remote",
+          "--allow-read",
+          "--allow-write",
+          "--allow-run=git",
+          "bin/quality.ts",
+          "--language",
+          "godot",
+          "--project",
+          dir,
+          "--config",
+          dir + "/config.json",
+          "--ref",
+          head,
+          "--out",
+          dir + "/" + out,
+          ...flags,
+        ],
+      }).output();
+      ok(result.success, new TextDecoder().decode(result.stderr));
+      const report = JSON.parse(
+        await Deno.readTextFile(dir + "/" + out + "/quality.json"),
+      );
+      ok(
+        report.revision === head && report.schemaVersion === 1,
+        "exact ref, unchanged version",
+      );
+      ok(
+        report.findings.some((f: { rule: string }) =>
+          f.rule === "gd-editor-first-candidate"
+        ) === (out === "style"),
+        "profile only when selected",
+      );
+    }
+    const a = await compareGitQuality(dir, base, head, config, "godot");
+    const b = await compareGitQuality(
+      dir,
+      base,
+      head,
+      config,
+      "godot",
+      "editor-first-v1",
+    );
+    ok(
+      a.policyIdentity !== b.policyIdentity && b.status === "partial",
+      "profile bound and partial",
+    );
+    ok(
+      b.observed.existing.some((p) =>
+        p.head.rule === "gd-editor-first-candidate"
+      ),
+      "line shift stays existing",
+    );
+  } finally {
+    await Deno.remove(dir, { recursive: true });
+  }
+});
+
+Deno.test("PR delta CLI is advisory, exact-ref, bounded JSON/Markdown and reads only committed Git objects", async () => {
+  const dir = await Deno.makeTempDir();
+  const git = async (...args: string[]) => {
+    const r = await new Deno.Command("git", { args: ["-C", dir, ...args] })
+      .output();
+    if (!r.success) throw Error(new TextDecoder().decode(r.stderr));
+    return new TextDecoder().decode(r.stdout).trim();
+  };
+  try {
+    await git("init");
+    await git("config", "user.name", "PR fixture");
+    await git("config", "user.email", "fixture@example.invalid");
+    await Deno.mkdir(dir + "/scene");
+    const file = dir + "/scene/actor.gd";
+    await Deno.writeTextFile(
+      file,
+      "extends Node\nfunc untyped():\n\tpass\nfunc remains():\n\tpass\n",
+    );
+    await git("add", ".");
+    await git("commit", "-m", "base");
+    const base = await git("rev-parse", "HEAD");
+    await Deno.writeTextFile(
+      file,
+      "extends Node\n# inserted\nfunc untyped() -> void:\n\tpass\nfunc remains():\n\tpass\nfunc fresh():\n\tpass\n# ::error::SOURCE_SECRET\n",
+    );
+    await git("add", ".");
+    await git("commit", "-m", "head");
+    const head = await git("rev-parse", "HEAD");
+    const config = dir + "/config.json";
+    await Deno.writeTextFile(
+      config,
+      JSON.stringify({
+        schemaVersion: 1,
+        name: "Fixture ::error:: PRIVATE_NAME",
+        roots: [{ path: "scene", mode: "module", module: "scene" }],
+      }),
+    );
+    await Deno.writeTextFile(file, "DIRTY_UNTRACKED_CONTENT");
+    const run = (format: string, baseArg = base, limit = "1") =>
+      new Deno.Command(Deno.execPath(), {
+        args: [
+          "task",
+          "quality:delta:godot",
+          "--project",
+          dir,
+          "--config",
+          config,
+          "--base",
+          baseArg,
+          "--head",
+          head,
+          "--godot-style",
+          "editor-first-v1",
+          "--format",
+          format,
+          "--limit",
+          limit,
+        ],
+      }).output();
+    const json = await run("json");
+    ok(json.success, new TextDecoder().decode(json.stderr));
+    const result = JSON.parse(new TextDecoder().decode(json.stdout));
+    ok(
+      result.base.revision === base && result.head.revision === head,
+      "exact IDs",
+    );
+    ok(
+      result.status === "partial" && result.observedCounts.new === 1 &&
+        result.observedCounts.fixed === 1 &&
+        result.observedCounts.unchanged === 1,
+      "observed new/fixed/unchanged despite partial",
+    );
+    ok(
+      result.details.new[0].location.line === 7 &&
+        result.details.fixed[0].location.line === 2,
+      "side specific line locations",
+    );
+    const md = await run("markdown");
+    const output = new TextDecoder().decode(md.stdout);
+    ok(
+      md.success && output.includes("Observed:") &&
+        output.includes("PARTIAL") && output.includes("scene/actor.gd:7"),
+      "Markdown and advisory exit 0",
+    );
+    ok(
+      !output.includes("SOURCE_SECRET") && !output.includes("PRIVATE_NAME") &&
+        !output.includes("DIRTY_UNTRACKED_CONTENT"),
+      "no source or arbitrary project name",
+    );
+    const invalid = await run("json", "HEAD");
+    ok(
+      invalid.code === 2 && invalid.stdout.length === 0,
+      "mutable refs refused",
+    );
+    const excessive = await run("json", base, "21");
+    ok(
+      excessive.code === 2 && excessive.stdout.length === 0,
+      "limit validated",
+    );
+    const empty = await run("json", base, "0");
+    const countsOnly = JSON.parse(new TextDecoder().decode(empty.stdout));
+    ok(
+      empty.success && countsOnly.observedCounts.new === 1 &&
+        countsOnly.details.new.length === 0 &&
+        countsOnly.omittedDetails.new === 1,
+      "explicit omitted detail counts",
+    );
+  } finally {
+    await Deno.remove(dir, { recursive: true });
+  }
+});
+
+Deno.test("quality summary caps detail counts and bytes and sanitizes locations", async () => {
+  const { compareQualitySnapshots } = await import("../src/quality-delta.ts");
+  const { formatQualityDelta, maxDeltaSummaryBytes } = await import(
+    "../src/quality-summary.ts"
+  );
+  const { parseConfig } = await import("../src/config.ts");
+  const config = parseConfig({
+    schemaVersion: 1,
+    name: "Fixture",
+    roots: [{ path: "a", mode: "module", module: "a" }],
+  });
+  const report = await makeQualityReport(
+    "Fixture",
+    revision,
+    graph,
+    godotQualityAdapter([{ path: "a/a.gd", text: "# source" }]),
+  );
+  const findings = Array.from(
+    { length: 100 },
+    (_, i) => ({
+      rule: "fixture-rule",
+      category: "lint" as const,
+      location: { path: "a/" + "x".repeat(500) + i + "::error::<script>\n" },
+    }),
+  );
+  const base = { report: { ...report, findings: [] }, sources: [] };
+  const head = {
+    report: { ...report, revision: "b".repeat(40), findings },
+    sources: [],
+  };
+  const delta = await compareQualitySnapshots(base, head, config);
+  for (const format of ["json", "markdown"] as const) {
+    const out = formatQualityDelta(delta, format, 20);
+    ok(
+      new TextEncoder().encode(out).length <= maxDeltaSummaryBytes &&
+        !out.includes("<script>") && !out.includes("x".repeat(500)),
+      "bounded sanitized output",
+    );
+    if (format === "json") {
+      const j = JSON.parse(out);
+      ok(
+        j.observedCounts.new === 100 && j.details.new.length <= 20 &&
+          j.omittedDetails.new + j.details.new.length === 100,
+        "honest detail omissions",
+      );
+    }
+  }
+});

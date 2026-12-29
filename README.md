@@ -158,6 +158,34 @@ unavailable):
 deno task quality:godot --project . --config architecture.config.json --out dist/quality
 ```
 
+To opt into the additional experimental Godot style hints:
+
+```sh
+deno task quality:godot --project . --config architecture.config.json --out dist/quality --godot-style editor-first-v1
+```
+
+The versioned profile adds advisory snake_case filenames, final newline and
+trailing whitespace, explicit return hints for supported single-line named
+function declarations, and UID-free literal scene/resource references that
+the existing scoped graph confirms (including explicit module-boundary
+violations). Whitespace inside multiline strings is excluded; unsupported
+syntax, UID references, dynamic references and out-of-scope dependencies are
+not proof of a fault. The profile's coverage remains partial because this is
+not a GDScript parser.
+
+The editor-first candidate is intentionally narrow: a direct creation of a
+known built-in Node type in top-level `_ready`, immediately followed by
+`add_child(variable)` at the same indentation. It is **not** a determination
+that the code should be converted to a scene. PackedScene instantiation,
+conditional/loop bodies and other runtime functions are not candidates.
+A justified runtime exception can be recorded immediately above the candidate
+with `# architecture: runtime-node <reason>`; the reason is not included in
+the report. New profile checks omit `addons`, `vendor`, `third_party`,
+`third-party`, `generated`, `dist` and `build` directory segments. Existing
+graph/quality checks still follow the explicitly configured scope. There are
+no automated edits, mandatory rules, or new dependencies. Without the flag,
+the previous report is unchanged.
+
 Both commands read immutable scoped Git blobs (`--ref` selects a commit). The
 TypeScript adapter uses the pinned compiler's syntax tree for line spans and a
 branch estimate (not formal cyclomatic complexity), and Deno built-in lint
@@ -171,6 +199,52 @@ as incomplete; no duplicate-code or unused-export guarantee. Report output is
 separately checksummed and refuses to overwrite user edits. Generated reports
 contain project metadata and source paths: publish only for authorized public
 projects; keep private projects' reports local.
+
+### Revision-bound quality delta (library API)
+
+`compareGitQuality(project, baseRef, headRef, config, language, godotStyle?)` from
+`src/quality-delta.ts` compares two immutable commits with one explicitly
+supplied, parsed configuration and the same analyzer process. It returns both
+resolved commit IDs and a SHA-256 identity of the common configuration, check
+definitions and matching version. It does not write files or invoke project
+code; the existing single-revision report/CLI is unchanged.
+
+Observed results contain added, fixed and matched base/head findings. Match
+module/file findings by name/path and rule, and line findings by rule, same path
+and trimmed source line, independent of absolute line number. Counts of
+duplicate anchors are preserved; their pairing is deterministic, not a proof of
+individual occurrence identity. Same-file moved lines can match; changed source
+lines, moves across paths and renames are conservatively represented as removed
+plus added. A file-level metric may change value without becoming a new finding;
+both values remain available in the matched pair.
+
+If either side truncates findings, lacks check coverage, has unresolved
+dependency references or has a changed committed Deno config, the comparison is
+partial. Observed additions/removals are then candidates, not definitive
+new/fixed findings. No overall clean verdict or quality score is produced. Only
+supported static checks in the specified scope are compared; no dynamic
+dependency or semantic correctness guarantee. Source lines used as matching
+anchors are not emitted. The read-only PR CLI accepts exact lowercase 40-character commit IDs already
+available in local Git, and one independently trusted configuration:
+
+```sh
+deno task quality:delta:godot --project . --config architecture.config.json --base BASE_SHA --head HEAD_SHA --godot-style editor-first-v1 --format markdown
+```
+
+For TypeScript/JavaScript run `deno task semantic:setup` first, then use
+`deno task quality:delta --language typescript` with the same base/head/config
+flags (without the Godot style flag). JSON is the default format. `--limit`
+sets 0–20 details per category (default 10); total counts and detail omission
+counts remain visible, and the output is bounded to 48 KiB. No project names,
+source snippets, raw diagnostic messages or exception text are printed. Paths
+and rule identifiers are sanitized and long paths abbreviated for local review.
+Findings and partial coverage return exit 0; invalid inputs or execution errors
+return 2 and no summary. No comments, gates or automatic publication.
+
+See [read-only public PR CI example](docs/quality-delta-ci.md) for a trusted
+analyzer pin and object-only analysis. It is not installed in consumer repos.
+The [public Cheetah pilot](docs/QUALITY-DELTA-PILOT.md) records measured
+coverage, runtime, limitations and the adoption recommendation.
 
 ## Source and trust boundaries
 

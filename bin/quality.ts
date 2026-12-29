@@ -4,9 +4,13 @@ import {
   type Language,
   makeQualityReport,
 } from "../src/quality.ts";
+import {
+  godotStyleProfile,
+  godotStyleQualityAdapter,
+} from "../src/godot-style.ts";
 import { writeQualityReport } from "../src/quality-render.ts";
 const usage =
-  "Usage: quality --language typescript|godot --project PATH --config FILE [--ref HEAD] [--out dist/quality]";
+  "Usage: quality --language typescript|godot --project PATH --config FILE [--ref HEAD] [--out dist/quality] [--godot-style editor-first-v1]";
 if (import.meta.main) {
   try {
     if (!Deno.args.length || Deno.args[0] === "--help") {
@@ -17,7 +21,14 @@ if (import.meta.main) {
     for (let i = 0; i < Deno.args.length; i += 2) {
       const [k, v] = Deno.args.slice(i, i + 2);
       if (
-        !["--language", "--project", "--config", "--ref", "--out"].includes(
+        ![
+          "--language",
+          "--project",
+          "--config",
+          "--ref",
+          "--out",
+          "--godot-style",
+        ].includes(
           k,
         ) || !v || v.startsWith("--") || flags.has(k)
       ) throw Error("Invalid or repeated flag");
@@ -29,6 +40,13 @@ if (import.meta.main) {
     if (
       !["typescript", "godot"].includes(language) || !project || !file
     ) throw Error("Language, project and config required");
+    const style = flags.get("--godot-style");
+    if (
+      style !== undefined &&
+      (language !== "godot" || style !== godotStyleProfile)
+    ) {
+      throw Error("Unsupported Godot quality style profile");
+    }
     const config = parseConfig(JSON.parse(await Deno.readTextFile(file)));
     const { revision, sources, denoConfig } = await readGitSources(
       project,
@@ -52,10 +70,15 @@ if (import.meta.main) {
         );
         return { graph, adapter: typescriptQualityAdapter(sources, syntax) };
       })()
-      : {
-        graph: buildGraph(sources, config),
-        adapter: godotQualityAdapter(sources),
-      };
+      : (() => {
+        const graph = buildGraph(sources, config);
+        return {
+          graph,
+          adapter: style
+            ? godotStyleQualityAdapter(sources, graph, config)
+            : godotQualityAdapter(sources),
+        };
+      })();
     const report = await makeQualityReport(
       config.name,
       revision,
