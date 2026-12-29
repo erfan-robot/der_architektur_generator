@@ -924,3 +924,110 @@ Deno.test("impact byte limit and result limit preserve candidate omission counts
     "limit only",
   );
 });
+
+Deno.test("server role profile accepts inward dependencies and rejects reverse/type-only edges and cycles", async () => {
+  const { validateGraph, generateArtifacts } = await import("../mod.ts");
+  const raw = {
+    schemaVersion: 1,
+    name: "Server test",
+    roots: [
+      { path: "src/d", mode: "module", module: "logic" },
+      { path: "src/use", mode: "module", module: "usecases" },
+      { path: "src/http", mode: "module", module: "http" },
+      { path: "src/db", mode: "module", module: "db" },
+      { path: "src/main.ts", mode: "file", module: "start" },
+      { path: "tests", mode: "module", module: "tests" },
+    ],
+    serverArchitecture: {
+      profile: "server-layered-v1",
+      productionRoots: ["src"],
+      roles: {
+        logic: "domain",
+        usecases: "application",
+        http: "inbound",
+        db: "outbound",
+        start: "composition",
+        tests: "test",
+      },
+    },
+  };
+  const conf = parseConfig(raw);
+  const files = [
+    { path: "src/d/model.ts", text: "export type Model = {id:string};" },
+    {
+      path: "src/use/service.ts",
+      text:
+        "import type {Model} from '../d/model.ts'; export interface Repo { get():Model }",
+    },
+    {
+      path: "src/db/repo.ts",
+      text:
+        "import type {Repo} from '../use/service.ts'; export const repo:Repo = {get:()=>({id:'x'})};",
+    },
+    {
+      path: "src/http/controller.ts",
+      text:
+        "import type {Repo} from '../use/service.ts'; export const handler=(repo:Repo)=>repo.get();",
+    },
+    {
+      path: "src/main.ts",
+      text:
+        "import {repo} from './db/repo.ts'; import {handler} from './http/controller.ts'; handler(repo);",
+    },
+    {
+      path: "tests/use.ts",
+      text: "import {handler} from '../src/http/controller.ts'; void handler;",
+    },
+  ];
+  const clean = analyzeTypeScript(files, conf);
+  assert(validateGraph(clean, conf).length === 0, "inward layers must pass");
+  const output = generateArtifacts(clean, "a".repeat(40), conf);
+  assert(
+    output["architecture.html"].includes("server-layered-v1") &&
+      output["architecture.html"].includes("Server-Rolle"),
+    "profile visible",
+  );
+  const bad = files.map((f) =>
+    f.path === "src/d/model.ts"
+      ? {
+        ...f,
+        text: f.text + "\nimport type {Repo} from '../use/service.ts';",
+      }
+      : f.path === "src/http/controller.ts"
+      ? {
+        ...f,
+        text: f.text + "\nimport {repo} from '../db/repo.ts'; void repo;",
+      }
+      : f
+  );
+  const violations = validateGraph(analyzeTypeScript(bad, conf), conf);
+  assert(
+    violations.includes("Prohibited module dependency: logic -> usecases"),
+    "domain type coupling",
+  );
+  assert(
+    violations.includes("Prohibited module dependency: http -> db"),
+    "controller bypass",
+  );
+  assert(violations.some((v) => v.startsWith("Cyclic modules:")), "cycle gate");
+  for (
+    const other of [{ ...raw, policy: { logic: [] } }, {
+      ...raw,
+      serverArchitecture: { ...raw.serverArchitecture, profile: "unknown" },
+    }, {
+      ...raw,
+      serverArchitecture: {
+        ...raw.serverArchitecture,
+        roles: { logic: "domain" },
+      },
+    }]
+  ) {
+    let rejected = false;
+    try {
+      parseConfig(other);
+    } catch {
+      rejected = true;
+    }
+    assert(rejected, "invalid profile rejected");
+  }
+});

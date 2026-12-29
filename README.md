@@ -348,3 +348,13 @@ all reachable counts and any omitted entries. The command does not run tests
 or modify source. Dynamic, external and unsupported references are incomplete;
 this search aid does not establish affected runtime behavior or replace the
 full test suite.
+
+### Wiederverwendbare Server-Architektur
+
+Das opt-in [Serverprofil `server-layered-v1`](docs/SERVER-ARCHITECTURE.md)
+definiert Domain, Anwendung/Services, Controller, Repository/DAO und
+Composition Root als Rollen, unabhängig von Modulnamen und Ordnerstruktur.
+Der vorhandene TypeScript-Graph prüft die erlaubten Abhängigkeitsrichtungen,
+Zyklen und nicht klassifizierte Produktionsdateien. Die Qualitätsansicht
+ergänzt Hinweise auf direkte I/O-Aufrufe im Kern; diese sind bewusst
+unverbindlich und kein Beweis für sichere oder reine Geschäftslogik.

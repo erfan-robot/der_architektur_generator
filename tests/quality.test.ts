@@ -719,3 +719,72 @@ Deno.test("quality summary caps detail counts and bytes and sanitizes locations"
     }
   }
 });
+
+Deno.test("server core I/O hints are advisory, static and do not expose source", async () => {
+  const { parseConfig } = await import("../mod.ts");
+  const { analyzeTypeScript } = await import("../src/typescript/analyze.ts");
+  const { serverQualityAdapter } = await import(
+    "../src/typescript/server-quality.ts"
+  );
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Server",
+    roots: [
+      { path: "src/domain", mode: "module", module: "domain" },
+      { path: "src/db", mode: "module", module: "db" },
+    ],
+    serverArchitecture: {
+      profile: "server-layered-v1",
+      roles: { domain: "domain", db: "outbound" },
+      productionRoots: ["src"],
+    },
+  });
+  const sources = [
+    {
+      path: "src/domain/logic.ts",
+      text:
+        'import {db} from "../db/repo.ts";\nimport {readFile} from "node:fs/promises";\nexport async function go(){ await Deno.readTextFile("private-path"); fetch("private-url"); return db; }\n// Deno.readFile("ignored")',
+    },
+    {
+      path: "src/db/repo.ts",
+      text: 'export const db=()=>Deno.readTextFile("adapter-allowed");',
+    },
+  ];
+  const graph = analyzeTypeScript(sources, conf);
+  const base = {
+    language: "typescript" as const,
+    analyze: async () => ({ findings: [], coverage: [], functionsExamined: 0 }),
+  };
+  const report = await makeQualityReport(
+    conf.name,
+    revision,
+    graph,
+    serverQualityAdapter(base, sources, graph, conf),
+  );
+  ok(
+    report.findings.filter((f) => f.rule === "server-core-io-import").length ===
+      1,
+    "I/O import",
+  );
+  ok(
+    report.findings.filter((f) => f.rule === "server-core-direct-io").length ===
+      2,
+    "direct I/O",
+  );
+  ok(
+    report.findings.filter((f) => f.rule === "server-layer-dependency")
+      .length === 1,
+    "layer finding",
+  );
+  ok(
+    report.coverage.some((c) =>
+      c.check === "Server core direct I/O hints" && c.status === "partial"
+    ),
+    "honest partial coverage",
+  );
+  ok(
+    !JSON.stringify(report).includes("private-path") &&
+      !JSON.stringify(report).includes("private-url"),
+    "no source leak",
+  );
+});

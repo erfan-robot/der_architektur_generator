@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c2c8-1333-7067-828a-f86cf375c4df",
+  "number": 32,
+  "title": "Reusable server architecture role profile",
+  "kind": "feature",
+  "description": "Opt-in versioned role and dependency rules for TypeScript server projects with immutable Git source scope, local reports and advisory core I/O checks.",
+  "status": "in_progress",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "acceptance": [
+    {
+      "text": "Role policy rejects reverse dependencies and cycles",
+      "met": true
+    },
+    {
+      "text": "Unclassified production sources rejected",
+      "met": true
+    },
+    {
+      "text": "Default reports unchanged",
+      "met": true
+    },
+    {
+      "text": "Graph and quality expose explicit role policy and partial-coverage hints",
+      "met": true
+    },
+    {
+      "text": "Synthetic positive/negative tests and documented setup",
+      "met": true
+    }
+  ],
+  "files": [
+    "src/config.ts",
+    "src/server-profile.ts",
+    "src/typescript/server-quality.ts",
+    "docs/SERVER-ARCHITECTURE.md"
+  ],
+  "createdAt": "2026-12-29T17:10:21.747Z",
+  "updatedAt": "2026-12-29T17:10:29.654Z",
+  "why": "Share stable architecture decisions across independent server repositories rather than duplicated project rules."
+}

@@ -31,6 +31,9 @@ export function generateArtifacts(
       project: config.name,
       revision,
       scope: config.roots,
+      ...(config.serverArchitecture
+        ? { serverArchitecture: config.serverArchitecture }
+        : {}),
       graph,
       topology,
       diagnostics,
