@@ -244,3 +244,40 @@ Deno.test("mixed source snapshot reads only committed root Deno JSON(C), never d
     await Deno.remove(project, { recursive: true });
   }
 });
+
+Deno.test("server profile refuses committed production files outside classified roots", async () => {
+  const project = await Deno.makeTempDir({ prefix: "server-scope-" });
+  const profile = parseConfig({
+    schemaVersion: 1,
+    name: "Scope",
+    roots: [{ path: "src/domain", mode: "module", module: "domain" }],
+    serverArchitecture: {
+      profile: "server-layered-v1",
+      roles: { domain: "domain" },
+      productionRoots: ["src"],
+    },
+  });
+  try {
+    await git(project, "init", "-q");
+    await git(project, "config", "user.name", "Test");
+    await git(project, "config", "user.email", "test@example.invalid");
+    await Deno.mkdir(project + "/src/domain", { recursive: true });
+    await Deno.writeTextFile(
+      project + "/src/domain/model.ts",
+      "export const x=1;",
+    );
+    await git(project, "add", ".");
+    await git(project, "commit", "-qm", "valid");
+    equal(
+      (await readGitSources(project, "HEAD", profile, "typescript")).sources
+        .length,
+      1,
+    );
+    await Deno.writeTextFile(project + "/src/bypass.ts", "export const x=1;");
+    await git(project, "add", ".");
+    await git(project, "commit", "-qm", "unclassified");
+    await rejects(() => readGitSources(project, "HEAD", profile, "typescript"));
+  } finally {
+    await Deno.remove(project, { recursive: true });
+  }
+});

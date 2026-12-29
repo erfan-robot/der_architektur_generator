@@ -79,7 +79,13 @@ export function renderHtml(
           ? config.descriptions[m]
           : "Projektmodul",
       )
-    }</p><p class="muted">Verweist auf: ${
+    }</p>${
+      config.serverArchitecture
+        ? `<p class="muted">Server-Rolle: <strong>${
+          esc(config.serverArchitecture.roles[m] ?? "nicht zugewiesen")
+        }</strong></p>`
+        : ""
+    }<p class="muted">Verweist auf: ${
       out.map((x) => esc(label(x))).join(", ") ||
       "keine anderen erfassten Module"
     }</p><p class="muted"><strong>Mitkopieren (Projektmodule):</strong> ${
@@ -107,7 +113,13 @@ export function renderHtml(
     revision.slice(0, 7)
   }</code> · automatisch aus den Projektdateien dieses Commits erzeugt.</p>
 <div class="metrics"><div class="metric"><strong>${groups.length}</strong>Module</div><div class="metric"><strong>${graph.files.length}</strong>Projektdateien</div><div class="metric"><strong>${graph.edges.length}</strong>statische Referenzen</div><div class="metric"><strong>${topology.cycles.length}</strong>Module in Zyklen</div></div>
-<h2>Prüfbefund</h2><p>${
+<h2>Prüfbefund</h2>${
+    config.serverArchitecture
+      ? `<p>Aktives Architekturprofil: <code>${
+        esc(config.serverArchitecture.profile)
+      }</code>. Schichtgrenzen und Zyklen werden im erfassten Graphen geprüft.</p>`
+      : ""
+  }<p>${
     diagnostics.length
       ? diagnostics.map(esc).join("<br>")
       : "Keine Verstöße im erfassten Graphen."

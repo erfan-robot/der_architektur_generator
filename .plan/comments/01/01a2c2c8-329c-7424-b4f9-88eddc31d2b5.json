@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c2c8-329c-7424-b4f9-88eddc31d2b5",
+  "ticketId": "01a2c2c8-1333-7067-828a-f86cf375c4df",
+  "body": "Local checks passed: 12 base + 17 semantic + 12 quality tests, including positive/negative role examples and immutable Git production-scope rejection. CI and consumer integration remain pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T17:10:29.788Z"
+}

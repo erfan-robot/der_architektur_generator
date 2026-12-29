@@ -1,3 +1,10 @@
+import {
+  serverPolicy,
+  type ServerProfile,
+  serverProfileVersion,
+  type ServerRole,
+  serverRoles,
+} from "./server-profile.ts";
 export type RootSpec =
   | { path: string; mode: "module" | "file"; module: string }
   | { path: string; mode: "children" };
@@ -8,6 +15,7 @@ export type ArchitectureConfig = {
   roots: RootSpec[];
   descriptions: Record<string, string>;
   policy?: Record<string, string[]>;
+  serverArchitecture?: ServerProfile;
   requireAcyclic: boolean;
   repositoryUrl?: string;
 };
@@ -52,6 +60,7 @@ export function parseConfig(value: unknown): ArchitectureConfig {
     "roots",
     "descriptions",
     "policy",
+    "serverArchitecture",
     "requireAcyclic",
     "repositoryUrl",
   ], "config");
@@ -123,6 +132,67 @@ export function parseConfig(value: unknown): ArchitectureConfig {
     }
     policy = parsedPolicy;
   }
+  let serverArchitecture: ServerProfile | undefined;
+  if (raw.serverArchitecture !== undefined) {
+    if (policy !== undefined) {
+      throw Error("Choose explicit policy or serverArchitecture, not both");
+    }
+    const profile = record(raw.serverArchitecture, "serverArchitecture");
+    onlyKeys(
+      profile,
+      ["profile", "roles", "productionRoots"],
+      "serverArchitecture",
+    );
+    if (profile.profile !== serverProfileVersion) {
+      throw Error("Unsupported server architecture profile");
+    }
+    const entries = Object.entries(record(profile.roles, "server roles"));
+    if (!entries.length || entries.length > 64) {
+      throw Error("Declare 1–64 server module roles");
+    }
+    const roles = Object.fromEntries(
+      entries.map(([k, v]): [string, ServerRole] => {
+        if (!(serverRoles as readonly unknown[]).includes(v)) {
+          throw Error("Unknown server role");
+        }
+        return [name(k, "server module"), v as ServerRole];
+      }).sort(([a], [b]) => order(a, b)),
+    );
+    if (
+      !Array.isArray(profile.productionRoots) ||
+      !profile.productionRoots.length || profile.productionRoots.length > 32
+    ) throw Error("Declare server production roots");
+    const productionRoots = profile.productionRoots.map((p) => {
+      if (typeof p !== "string" || !safePath.test(p)) {
+        throw Error("Invalid production root");
+      }
+      return p;
+    }).sort(order);
+    if (new Set(productionRoots).size !== productionRoots.length) {
+      throw Error("Duplicate production root");
+    }
+    serverArchitecture = {
+      profile: serverProfileVersion,
+      roles,
+      productionRoots,
+    };
+    for (const root of roots) {
+      if (root.mode !== "children" && !Object.hasOwn(roles, root.module)) {
+        throw Error("Missing server role for " + root.module);
+      }
+      if (
+        root.mode !== "children" &&
+        ["test", "tool"].includes(roles[root.module]) &&
+        productionRoots.some((p) =>
+          root.path === p || root.path.startsWith(p + "/") ||
+          p.startsWith(root.path + "/")
+        )
+      ) {
+        throw Error("Test/tool module intersects production root");
+      }
+    }
+    policy = serverPolicy(serverArchitecture);
+  }
   if (
     raw.requireAcyclic !== undefined && typeof raw.requireAcyclic !== "boolean"
   ) throw new Error("requireAcyclic must be boolean");
@@ -146,7 +216,9 @@ export function parseConfig(value: unknown): ArchitectureConfig {
     roots,
     descriptions,
     policy,
-    requireAcyclic: raw.requireAcyclic === true,
+    ...(serverArchitecture ? { serverArchitecture } : {}),
+    requireAcyclic: raw.requireAcyclic === true ||
+      serverArchitecture !== undefined,
     repositoryUrl,
   };
 }

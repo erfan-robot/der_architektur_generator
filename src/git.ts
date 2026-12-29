@@ -1,5 +1,6 @@
 import {
   type ArchitectureConfig,
+  moduleForPath,
   scopedGodotPath,
   scopedTypeScriptPath,
 } from "./config.ts";
@@ -118,6 +119,11 @@ export async function readGitSources(
   const denoConfig = language === "typescript"
     ? await readDenoConfig(path, revision)
     : undefined;
+  if (config.serverArchitecture && language !== "typescript") {
+    throw Error(
+      "Server architecture profile supports TypeScript/JavaScript projects",
+    );
+  }
   const tree = decoder.decode(
     await git(path, [
       "ls-tree",
@@ -126,6 +132,7 @@ export async function readGitSources(
       revision,
       "--",
       ...config.roots.map((r) => r.path),
+      ...(config.serverArchitecture?.productionRoots ?? []),
     ]),
   );
   const records: { path: string; oid: string; size?: number }[] = [];
@@ -146,6 +153,18 @@ export async function readGitSources(
       )
     ) {
       throw Error("Unsupported scoped source path: " + file);
+    }
+    if (
+      config.serverArchitecture &&
+      config.serverArchitecture.productionRoots.some((p) =>
+        file.startsWith(p + "/")
+      )
+    ) {
+      const module = moduleForPath(file, config);
+      const role = module && config.serverArchitecture.roles[module];
+      if (!role || role === "test" || role === "tool") {
+        throw Error("Production source lacks production role: " + file);
+      }
     }
     if (type !== "blob" || !["100644", "100755"].includes(mode)) {
       throw Error("Non-regular scoped source: " + file);

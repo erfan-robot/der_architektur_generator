@@ -68,7 +68,18 @@ if (import.meta.main) {
             (r) => r.path,
           ) ?? [],
         );
-        return { graph, adapter: typescriptQualityAdapter(sources, syntax) };
+        const { serverQualityAdapter } = await import(
+          "../src/typescript/server-quality.ts"
+        );
+        return {
+          graph,
+          adapter: serverQualityAdapter(
+            typescriptQualityAdapter(sources, syntax),
+            sources,
+            graph,
+            config,
+          ),
+        };
       })()
       : (() => {
         const graph = buildGraph(sources, config);
