@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c02f-a797-72bc-a40a-37e87ee28ebf",
+  "number": 30,
+  "title": "Expose concise PR delta CLI and safe CI output",
+  "kind": "task",
+  "description": "Read-only command for exact base/head Git refs and same versioned opt-in policy, bounded Markdown/JSON summary with counts, locations and rule IDs; detailed local output optional. Workflow example uses trusted tool revision, read-only permissions, no execution of untrusted project code or config plugins, no secrets and no auto-publication. Findings advisory by default; only runtime/invalid-input failures return errors. No auto-comment or gate without explicit consumer choice.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2c02f-a5bb-7b9b-acd0-67fe8f8560e6",
+  "why": "Let an agent see only relevant changed findings and a human review them from PR CI.",
+  "acceptance": [
+    {
+      "text": "CLI outputs new/fixed/unchanged and coverage with exact refs",
+      "met": false
+    },
+    {
+      "text": "Real fixture PR pipeline verified",
+      "met": false
+    },
+    {
+      "text": "Default exit status advisory and existing quality CLI unchanged",
+      "met": false
+    },
+    {
+      "text": "Paths/messages sanitized, no private snippets/secrets or unbounded output",
+      "met": false
+    },
+    {
+      "text": "README usage example",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "bin/quality.ts",
+    "src/quality-render.ts",
+    ".github/workflows",
+    "README.md"
+  ],
+  "createdAt": "2026-12-29T05:04:38.295Z",
+  "updatedAt": "2026-12-29T05:04:38.295Z"
+}

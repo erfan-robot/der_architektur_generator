@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c02f-a670-703e-ae1c-84b7c6431027",
+  "number": 28,
+  "title": "Compare revision-bound quality reports and classify new/fixed/existing findings",
+  "kind": "task",
+  "description": "Reuse immutable Git read pipeline, resolve two exact commit SHAs using same scoped config/remapped rules, compare stable identities/counts rather than absolute line alone. Document limitations for duplicate findings, renames, moved lines and changed config. If output truncated, coverage unknown or source unsupported, report partial comparison, not zero new issues.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2c02f-a5bb-7b9b-acd0-67fe8f8560e6",
+  "why": "Old findings must not be reported as fresh after unrelated line insertion.",
+  "acceptance": [
+    {
+      "text": "Paired synthetic Git revisions classify additions/resolutions/unchanged without line-shift false positives",
+      "met": false
+    },
+    {
+      "text": "Both exact revisions and policy identity retained",
+      "met": false
+    },
+    {
+      "text": "Duplicate, move/rename, capped/incomplete findings tested",
+      "met": false
+    },
+    {
+      "text": "Existing quality CLI and outputs remain unchanged",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/quality.ts",
+    "src/git.ts",
+    "bin/quality.ts",
+    "tests/quality.test.ts"
+  ],
+  "createdAt": "2026-12-29T05:04:38.000Z",
+  "updatedAt": "2026-12-29T05:04:38.000Z"
+}

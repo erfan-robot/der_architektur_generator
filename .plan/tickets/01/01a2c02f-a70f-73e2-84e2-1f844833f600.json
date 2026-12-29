@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c02f-a70f-73e2-84e2-1f844833f600",
+  "number": 29,
+  "title": "Add opt-in deterministic Godot style and Editor-first hints",
+  "kind": "task",
+  "description": "Small documented policy profile layered on existing graph adapter. Check objective filename conventions, trailing whitespace/final newline, explicit supported function return annotations with clear parser/lexical scope; graph-resolved module violations and confirmed missing scoped scene refs only when actually resolvable. Identify persistent scene construction candidates in _ready or equivalent using lexical/AST-supported evidence; always advisory, allow explicit justified procedural/runtime exceptions. Exclude vendor addons and generated files.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2c02f-a5bb-7b9b-acd0-67fe8f8560e6",
+  "why": "Make the useful parts of a Godot styleguide visible without pretending semantic judgment is deterministic.",
+  "acceptance": [
+    {
+      "text": "Fixtures include genuine convention violations and clean scenes",
+      "met": false
+    },
+    {
+      "text": "Comments/strings/multiline and supported syntax tested",
+      "met": false
+    },
+    {
+      "text": "Procedural and dynamic spawn exceptions do not become errors",
+      "met": false
+    },
+    {
+      "text": "UID/dynamic/unresolved references and non-supported syntax marked uncertain",
+      "met": false
+    },
+    {
+      "text": "No mandatory dependency or auto-fix",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/quality.ts",
+    "src/graph.ts",
+    "src/config.ts"
+  ],
+  "createdAt": "2026-12-29T05:04:38.159Z",
+  "updatedAt": "2026-12-29T05:04:38.159Z"
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c02f-a84c-7964-a9df-e8ce5bd25c35",
+  "number": 31,
+  "title": "Pilot quality delta on a real public Godot PR and evaluate usefulness",
+  "kind": "task",
+  "description": "Use actual public Cheetah Lab exact base/head read-only or representative reproducible public fixture if PR becomes obsolete. Compare output to human review, report false positives/unknowns and sizing; no private file copies or publishing private reports. Verify legacy Godot/TypeScript graph and quality tests, strict Deno and Pages build. Do not roll out consumer pins or block PRs automatically.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2c02f-a5bb-7b9b-acd0-67fe8f8560e6",
+  "why": "Prevent expensive tooling and alert fatigue before evidence shows actual value.",
+  "acceptance": [
+    {
+      "text": "At least one real scoped diff and a clean/no-change control reviewed",
+      "met": false
+    },
+    {
+      "text": "Actual counts, coverage and false-positive limitations documented",
+      "met": false
+    },
+    {
+      "text": "Existing test matrix/Pages build green",
+      "met": false
+    },
+    {
+      "text": "Specific adoption recommendation and owner review before rollout",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "tests/quality.test.ts",
+    "docs",
+    "README.md"
+  ],
+  "createdAt": "2026-12-29T05:04:38.476Z",
+  "updatedAt": "2026-12-29T05:04:38.476Z"
+}

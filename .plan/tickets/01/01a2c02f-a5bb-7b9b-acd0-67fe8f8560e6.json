@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c02f-a5bb-7b9b-acd0-67fe8f8560e6",
+  "number": 27,
+  "title": "Advisory pull-request quality delta and Godot style checks",
+  "kind": "feature",
+  "description": "Extend existing revision-bound quality report with opt-in deterministic policy and base/head delta, concise PR feedback, no auto-fixes or blanket lint gate. Use generic Godot fixtures, no private game examples. Existing default quality output stays compatible.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Show newly introduced quality risks without repeatedly expanding agent context or drowning the owner in legacy findings.",
+  "acceptance": [
+    {
+      "text": "Base/head difference reliable and deterministic",
+      "met": false
+    },
+    {
+      "text": "Limited Godot style and editor-first advisories with explicit coverage",
+      "met": false
+    },
+    {
+      "text": "Concise read-only PR output and reproducible fixture tests",
+      "met": false
+    },
+    {
+      "text": "Pilot verified without default blocking or unapproved consumer updates",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-29T05:04:37.819Z",
+  "updatedAt": "2026-12-29T05:04:37.819Z"
+}
