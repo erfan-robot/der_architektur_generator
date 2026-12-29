@@ -1,4 +1,9 @@
 import type { ArchitectureConfig } from "./config.ts";
+import {
+  type GodotStyleProfile,
+  godotStyleProfile,
+  godotStyleQualityAdapter,
+} from "./godot-style.ts";
 import { readGitSources } from "./git.ts";
 import { buildGraph, type Source } from "./graph.ts";
 import {
@@ -151,7 +156,12 @@ export async function compareGitQuality(
   headRef: string,
   config: ArchitectureConfig,
   language: Language,
+  godotStyle?: GodotStyleProfile,
 ) {
+  if (
+    godotStyle !== undefined &&
+    (language !== "godot" || godotStyle !== godotStyleProfile)
+  ) throw Error("Unsupported Godot quality style profile");
   const snapshot = async (ref: string) => {
     const { revision, sources, denoConfig } = await readGitSources(
       project,
@@ -173,10 +183,15 @@ export async function compareGitQuality(
         );
         return { graph, adapter: typescriptQualityAdapter(sources, syntax) };
       })()
-      : {
-        graph: buildGraph(sources, config),
-        adapter: godotQualityAdapter(sources),
-      };
+      : (() => {
+        const graph = buildGraph(sources, config);
+        return {
+          graph,
+          adapter: godotStyle
+            ? godotStyleQualityAdapter(sources, graph, config)
+            : godotQualityAdapter(sources),
+        };
+      })();
     return {
       report: await makeQualityReport(config.name, revision, graph, adapter),
       sources,

@@ -158,6 +158,34 @@ unavailable):
 deno task quality:godot --project . --config architecture.config.json --out dist/quality
 ```
 
+To opt into the additional experimental Godot style hints:
+
+```sh
+deno task quality:godot --project . --config architecture.config.json --out dist/quality --godot-style editor-first-v1
+```
+
+The versioned profile adds advisory snake_case filenames, final newline and
+trailing whitespace, explicit return hints for supported single-line named
+function declarations, and UID-free literal scene/resource references that
+the existing scoped graph confirms (including explicit module-boundary
+violations). Whitespace inside multiline strings is excluded; unsupported
+syntax, UID references, dynamic references and out-of-scope dependencies are
+not proof of a fault. The profile's coverage remains partial because this is
+not a GDScript parser.
+
+The editor-first candidate is intentionally narrow: a direct creation of a
+known built-in Node type in top-level `_ready`, immediately followed by
+`add_child(variable)` at the same indentation. It is **not** a determination
+that the code should be converted to a scene. PackedScene instantiation,
+conditional/loop bodies and other runtime functions are not candidates.
+A justified runtime exception can be recorded immediately above the candidate
+with `# architecture: runtime-node <reason>`; the reason is not included in
+the report. New profile checks omit `addons`, `vendor`, `third_party`,
+`third-party`, `generated`, `dist` and `build` directory segments. Existing
+graph/quality checks still follow the explicitly configured scope. There are
+no automated edits, mandatory rules, or new dependencies. Without the flag,
+the previous report is unchanged.
+
 Both commands read immutable scoped Git blobs (`--ref` selects a commit). The
 TypeScript adapter uses the pinned compiler's syntax tree for line spans and a
 branch estimate (not formal cyclomatic complexity), and Deno built-in lint
@@ -174,7 +202,7 @@ projects; keep private projects' reports local.
 
 ### Revision-bound quality delta (library API)
 
-`compareGitQuality(project, baseRef, headRef, config, language)` from
+`compareGitQuality(project, baseRef, headRef, config, language, godotStyle?)` from
 `src/quality-delta.ts` compares two immutable commits with one explicitly
 supplied, parsed configuration and the same analyzer process. It returns both
 resolved commit IDs and a SHA-256 identity of the common configuration, check

@@ -5,7 +5,7 @@
   "title": "Add opt-in deterministic Godot style and Editor-first hints",
   "kind": "task",
   "description": "Small documented policy profile layered on existing graph adapter. Check objective filename conventions, trailing whitespace/final newline, explicit supported function return annotations with clear parser/lexical scope; graph-resolved module violations and confirmed missing scoped scene refs only when actually resolvable. Identify persistent scene construction candidates in _ready or equivalent using lexical/AST-supported evidence; always advisory, allow explicit justified procedural/runtime exceptions. Exclude vendor addons and generated files.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,23 +14,23 @@
   "acceptance": [
     {
       "text": "Fixtures include genuine convention violations and clean scenes",
-      "met": false
+      "met": true
     },
     {
       "text": "Comments/strings/multiline and supported syntax tested",
-      "met": false
+      "met": true
     },
     {
       "text": "Procedural and dynamic spawn exceptions do not become errors",
-      "met": false
+      "met": true
     },
     {
       "text": "UID/dynamic/unresolved references and non-supported syntax marked uncertain",
-      "met": false
+      "met": true
     },
     {
       "text": "No mandatory dependency or auto-fix",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -41,5 +41,18 @@
     "src/config.ts"
   ],
   "createdAt": "2026-12-29T05:04:38.159Z",
-  "updatedAt": "2026-12-29T05:04:38.159Z"
+  "updatedAt": "2026-12-29T06:19:08.193Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Opt-in editor-first-v1 quality adapter reuses immutable graph and snapshots; lexical return hints and direct _ready Node.new/add_child candidates are advisory; justified runtime-node comments, PackedScene, conditional/other runtime functions excluded. Literal UID-free scoped resources; partial coverage. Default output unchanged, no dependencies.",
+    "verifiedBy": "deno task test (11); deno task semantic:test (25), including real default and opt-in Godot CLI; deno task plan validate; clean public demo smoke",
+    "changedFiles": [
+      "src/godot-style.ts",
+      "src/quality-delta.ts",
+      "bin/quality.ts",
+      "tests/quality.test.ts",
+      "README.md"
+    ]
+  },
+  "completedAt": "2026-12-29T06:19:08.193Z"
 }

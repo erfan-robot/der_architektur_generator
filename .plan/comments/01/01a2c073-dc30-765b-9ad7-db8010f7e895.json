@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c073-dc30-765b-9ad7-db8010f7e895",
+  "ticketId": "01a2c02f-a70f-73e2-84e2-1f844833f600",
+  "body": "Opt-in editor-first-v1 quality adapter reuses immutable graph and snapshots; lexical return hints and direct _ready Node.new/add_child candidates are advisory; justified runtime-node comments, PackedScene, conditional/other runtime functions excluded. Literal UID-free scoped resources; partial coverage. Default output unchanged, no dependencies.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T06:19:08.208Z"
+}

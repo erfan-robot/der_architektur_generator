@@ -303,3 +303,231 @@ Deno.test("delta matches duplicate anchors as a multiset and flags truncated or 
     "partial not clean",
   );
 });
+
+Deno.test("opt-in Godot style is advisory, scoped, deterministic and leaves default quality unchanged", async () => {
+  const { godotStyleQualityAdapter } = await import("../src/godot-style.ts");
+  const { buildGraph } = await import("../src/graph.ts");
+  const { parseConfig } = await import("../src/config.ts");
+  const config = parseConfig({
+    schemaVersion: 1,
+    name: "Fixture",
+    roots: [
+      { path: "actor", mode: "module", module: "actor" },
+      { path: "ui", mode: "module", module: "ui" },
+      { path: "addons", mode: "module", module: "vendor" },
+    ],
+    policy: { actor: [], ui: [], vendor: [] },
+  });
+  const scripts = [
+    {
+      path: "actor/BadName.gd",
+      text: [
+        "extends Node",
+        "# func imaginary():",
+        'var text = """',
+        "func fake():",
+        "var fake = Node.new()",
+        "add_child(fake)",
+        '"""',
+        "func missing_return():",
+        "\tpass ",
+        "func typed() -> void:",
+        "\tpass",
+        "func multiline(",
+        "\tx: int",
+        ") -> void:",
+        "\tpass",
+        "func _ready() -> void:",
+        "\tvar visual = Node3D.new()",
+        "\tadd_child(visual)",
+        "\t# architecture: runtime-node generated network actor",
+        "\tvar runtime_actor := Node.new()",
+        "\tadd_child(runtime_actor)",
+        "\tvar packed := scene.instantiate()",
+        "\tadd_child(packed)",
+        "\tif enabled:",
+        "\t\tvar dynamic := Node.new()",
+        "\t\tadd_child(dynamic)",
+        "func spawn() -> void:",
+        "\tvar runtime := Node.new()",
+        "\tadd_child(runtime)",
+      ].join("\n"),
+    },
+    {
+      path: "actor/clean.gd",
+      text: "extends Node\nfunc move() -> void:\n\tpass\n",
+    },
+    { path: "addons/Vendor.gd", text: "func bad():\n\tpass " },
+    { path: "actor/generated/Bad.gd", text: "func bad():\n\tpass " },
+    {
+      path: "actor/scene.tscn",
+      text:
+        '[gd_scene format=3]\n[ext_resource type="Script" path="res://ui/controller.gd" id="1"]\n[ext_resource type="PackedScene" path="res://actor/missing.tscn" id="2"]\n[ext_resource type="PackedScene" uid="uid://uncertain" path="res://actor/old.tscn" id="3"]\n',
+    },
+    { path: "ui/controller.gd", text: "extends Node\n" },
+    {
+      path: "ui/clean.tscn",
+      text: '[gd_scene format=3]\n[node name="Clean" type="Node"]\n',
+    },
+  ];
+  const graph = buildGraph(scripts, config);
+  const a = await makeQualityReport(
+    "Fixture",
+    revision,
+    graph,
+    godotQualityAdapter(scripts),
+  );
+  const b = await makeQualityReport(
+    "Fixture",
+    revision,
+    graph,
+    godotStyleQualityAdapter(scripts, graph, config),
+  );
+  const rules = b.findings.filter((f) => f.rule.startsWith("gd-"));
+  const count = (rule: string) => rules.filter((f) => f.rule === rule).length;
+  ok(a.findings.every((f) => !f.rule.startsWith("gd-")), "default unchanged");
+  ok(
+    count("gd-filename-snake-case") === 1 && count("gd-final-newline") === 1 &&
+      count("gd-trailing-whitespace") === 1,
+    "objective formatting only",
+  );
+  ok(
+    count("gd-explicit-return-hint") === 1,
+    "only supported missing signature",
+  );
+  ok(count("gd-editor-first-candidate") === 1, "only direct static candidate");
+  ok(
+    count("gd-module-boundary") === 1 &&
+      count("gd-missing-scoped-resource") === 1,
+    "concrete scoped evidence",
+  );
+  ok(
+    b.coverage.filter((c) => c.check.startsWith("Godot editor-first")).every((
+      c,
+    ) => c.status === "partial"),
+    "uncertainty explicit",
+  );
+  ok(
+    JSON.stringify(b) ===
+      JSON.stringify(
+        await makeQualityReport(
+          "Fixture",
+          revision,
+          graph,
+          godotStyleQualityAdapter([...scripts].reverse(), graph, config),
+        ),
+      ),
+    "deterministic order",
+  );
+  ok(
+    !JSON.stringify(b).includes("generated network actor"),
+    "exception rationale not published",
+  );
+});
+
+Deno.test("Godot quality CLI opt-in on committed content; default output still compatible and partial delta policy stable", async () => {
+  const { compareGitQuality } = await import("../src/quality-delta.ts");
+  const { parseConfig } = await import("../src/config.ts");
+  const dir = await Deno.makeTempDir();
+  const git = async (...args: string[]) => {
+    const r = await new Deno.Command("git", { args: ["-C", dir, ...args] })
+      .output();
+    if (!r.success) throw Error(new TextDecoder().decode(r.stderr));
+    return new TextDecoder().decode(r.stdout).trim();
+  };
+  try {
+    await git("init");
+    await git("config", "user.name", "Quality fixture");
+    await git("config", "user.email", "fixture@example.invalid");
+    await Deno.mkdir(dir + "/scene");
+    const file = dir + "/scene/Bad.gd";
+    await Deno.writeTextFile(
+      file,
+      "extends Node\nfunc _ready() -> void:\n\tvar item = Node.new()\n\tadd_child(item)\n",
+    );
+    await git("add", ".");
+    await git("commit", "-m", "base");
+    const base = await git("rev-parse", "HEAD");
+    await Deno.writeTextFile(
+      file,
+      "extends Node\n# shifted\nfunc _ready() -> void:\n\tvar item = Node.new()\n\tadd_child(item)\n",
+    );
+    await git("add", ".");
+    await git("commit", "-m", "head");
+    const head = await git("rev-parse", "HEAD");
+    const config = parseConfig({
+      schemaVersion: 1,
+      name: "Fixture",
+      roots: [{ path: "scene", mode: "module", module: "scene" }],
+    });
+    await Deno.writeTextFile(dir + "/config.json", JSON.stringify(config));
+    // Dirty tracked change must not alter requested immutable analysis.
+    await Deno.writeTextFile(file, "extends Node\n");
+    for (
+      const [out, flags] of [["base", []], ["style", [
+        "--godot-style",
+        "editor-first-v1",
+      ]]] as const
+    ) {
+      const result = await new Deno.Command(Deno.execPath(), {
+        args: [
+          "run",
+          "--no-config",
+          "--no-lock",
+          "--no-npm",
+          "--no-remote",
+          "--allow-read",
+          "--allow-write",
+          "--allow-run=git",
+          "bin/quality.ts",
+          "--language",
+          "godot",
+          "--project",
+          dir,
+          "--config",
+          dir + "/config.json",
+          "--ref",
+          head,
+          "--out",
+          dir + "/" + out,
+          ...flags,
+        ],
+      }).output();
+      ok(result.success, new TextDecoder().decode(result.stderr));
+      const report = JSON.parse(
+        await Deno.readTextFile(dir + "/" + out + "/quality.json"),
+      );
+      ok(
+        report.revision === head && report.schemaVersion === 1,
+        "exact ref, unchanged version",
+      );
+      ok(
+        report.findings.some((f: { rule: string }) =>
+          f.rule === "gd-editor-first-candidate"
+        ) === (out === "style"),
+        "profile only when selected",
+      );
+    }
+    const a = await compareGitQuality(dir, base, head, config, "godot");
+    const b = await compareGitQuality(
+      dir,
+      base,
+      head,
+      config,
+      "godot",
+      "editor-first-v1",
+    );
+    ok(
+      a.policyIdentity !== b.policyIdentity && b.status === "partial",
+      "profile bound and partial",
+    );
+    ok(
+      b.observed.existing.some((p) =>
+        p.head.rule === "gd-editor-first-candidate"
+      ),
+      "line shift stays existing",
+    );
+  } finally {
+    await Deno.remove(dir, { recursive: true });
+  }
+});
