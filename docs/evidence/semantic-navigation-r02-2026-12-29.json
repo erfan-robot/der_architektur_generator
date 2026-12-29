@@ -1,0 +1,1981 @@
+{
+  "schemaVersion": 1,
+  "ticket": "ARCH-24",
+  "sourceRevision": "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+  "sourceTree": "85bd7475c3851e17be332ba5dc0ff314d6e9a6af",
+  "seedRevision": "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+  "seedTree": "50eab011fd22f14613e29f39519318708de110ba",
+  "reviewedMain": "4d3935677f4c866daaf3de966ad4e72feee97aed",
+  "plantoolPin": "4ac2ea89aabee55b75926a46009ba4ba6f8c1c71",
+  "semanticLockSha256": "6be5b1a1d0acbde06ec83e7ed7f57497cbece5b437b383b3ef5f70b3c771c026",
+  "denoVersion": "deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)\nv8 15.8.62.23-rusty\ntypescript 6.0.3",
+  "startedUtc": "2026-12-29T00:18:42.194607+00:00",
+  "completedUtc": "2026-12-29T00:18:48.555119+00:00",
+  "witnesses": [
+    {
+      "name": "buildSymbolContext",
+      "graph": [
+        {
+          "runs": [
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "inspect",
+                "--project",
+                ".",
+                "--config",
+                "architecture.config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "buildSymbolContext"
+              ],
+              "elapsedMs": 577.947,
+              "exit": 0,
+              "stdoutBytes": 4443,
+              "stderrBytes": 364,
+              "stdoutSha256": "6b37ab16a6b9e5853169d18272feca2eebdeaf02a4b81f7a8f5610f7b0775bc0"
+            },
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "inspect",
+                "--project",
+                ".",
+                "--config",
+                "architecture.config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "buildSymbolContext"
+              ],
+              "elapsedMs": 406.459,
+              "exit": 0,
+              "stdoutBytes": 4443,
+              "stderrBytes": 364,
+              "stdoutSha256": "6b37ab16a6b9e5853169d18272feca2eebdeaf02a4b81f7a8f5610f7b0775bc0"
+            },
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "inspect",
+                "--project",
+                ".",
+                "--config",
+                "architecture.config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "buildSymbolContext"
+              ],
+              "elapsedMs": 415.301,
+              "exit": 0,
+              "stdoutBytes": 4443,
+              "stderrBytes": 364,
+              "stdoutSha256": "6b37ab16a6b9e5853169d18272feca2eebdeaf02a4b81f7a8f5610f7b0775bc0"
+            }
+          ],
+          "identicalBytes": true,
+          "medianMs": 415.301,
+          "stdoutBytes": 4443,
+          "output": {
+            "schemaVersion": 1,
+            "command": "inspect",
+            "revision": "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+            "query": "buildSymbolContext",
+            "match": "exact",
+            "budget": 24000,
+            "limit": 50,
+            "status": "matched",
+            "counts": {
+              "matches": 1,
+              "calls": 14,
+              "sites": 5
+            },
+            "omitted": {
+              "matches": 0,
+              "calls": 0,
+              "sites": 0
+            },
+            "unresolved": {
+              "graph": 1337,
+              "namedImports": 3,
+              "ambiguousNamedSites": 0
+            },
+            "limitations": "Static scoped declarations and resolved calls; uses are named-import sites only. Unresolved counts are graph-wide, not attributable to this query. Dynamic/external/unsupported references may be missing; absence is not proof.",
+            "matches": [
+              {
+                "id": "src/symbol-context.ts#buildSymbolContext@2109",
+                "path": "src/symbol-context.ts",
+                "name": "buildSymbolContext",
+                "kind": "function",
+                "line": 55,
+                "signature": "(graph: Graph, sources: Source[], seeds: string[], revision: string, budget: number): { schemaVersion: number; mode: string; revision: string; budget: number; seeds: any; files: {}; excerpts: {}; omitted: {}; unrelated: any; limitations: string; }"
+              }
+            ],
+            "calls": [
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#buildSymbolContext.priority@6366",
+                "path": "src/symbol-context.ts",
+                "line": 174
+              },
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#buildSymbolContext.priority@6366",
+                "path": "src/symbol-context.ts",
+                "line": 174
+              },
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#buildSymbolContext.removeOmitted@5567",
+                "path": "src/symbol-context.ts",
+                "line": 185
+              },
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#buildSymbolContext.size@5440",
+                "path": "src/symbol-context.ts",
+                "line": 149
+              },
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#buildSymbolContext.size@5440",
+                "path": "src/symbol-context.ts",
+                "line": 194
+              },
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#buildSymbolContext.size@5440",
+                "path": "src/symbol-context.ts",
+                "line": 207
+              },
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#buildSymbolContext.size@5440",
+                "path": "src/symbol-context.ts",
+                "line": 227
+              },
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#buildSymbolContext.tryFull@5807",
+                "path": "src/symbol-context.ts",
+                "line": 164
+              },
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#buildSymbolContext.tryFull@5807",
+                "path": "src/symbol-context.ts",
+                "line": 222
+              },
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#buildSymbolContext.tryFull@5807",
+                "path": "src/symbol-context.ts",
+                "line": 224
+              },
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#order@641",
+                "path": "src/symbol-context.ts",
+                "line": 219
+              },
+              {
+                "from": "src/symbol-context.ts#buildSymbolContext@2109",
+                "to": "src/symbol-context.ts#sectionsFor@805",
+                "path": "src/symbol-context.ts",
+                "line": 173
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/symbol-context.ts#buildSymbolContext@2109",
+                "path": "tests/semantic.test.ts",
+                "line": 491
+              },
+              {
+                "from": "tests/semantic.test.ts#make@13130",
+                "to": "src/symbol-context.ts#buildSymbolContext@2109",
+                "path": "tests/semantic.test.ts",
+                "line": 421
+              }
+            ],
+            "sites": [
+              {
+                "path": "bin/semantic.ts",
+                "targetPath": "src/symbol-context.ts",
+                "viaPath": "src/symbol-context.ts",
+                "symbol": "buildSymbolContext",
+                "local": "buildSymbolContext",
+                "typeOnly": false,
+                "kind": "import",
+                "owner": "bin/semantic.ts",
+                "startLine": 13,
+                "endLine": 13
+              },
+              {
+                "path": "bin/semantic.ts",
+                "targetPath": "src/symbol-context.ts",
+                "viaPath": "src/symbol-context.ts",
+                "symbol": "buildSymbolContext",
+                "local": "buildSymbolContext",
+                "typeOnly": false,
+                "kind": "reference",
+                "owner": "bin/semantic.ts",
+                "startLine": 106,
+                "endLine": 106
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/symbol-context.ts",
+                "viaPath": "src/symbol-context.ts",
+                "symbol": "buildSymbolContext",
+                "local": "buildSymbolContext",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 491,
+                "endLine": 497
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/symbol-context.ts",
+                "viaPath": "src/symbol-context.ts",
+                "symbol": "buildSymbolContext",
+                "local": "buildSymbolContext",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts#make@13130",
+                "startLine": 421,
+                "endLine": 427
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/symbol-context.ts",
+                "viaPath": "src/symbol-context.ts",
+                "symbol": "buildSymbolContext",
+                "local": "buildSymbolContext",
+                "typeOnly": false,
+                "kind": "import",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 4,
+                "endLine": 4
+              }
+            ]
+          }
+        }
+      ],
+      "manual": [
+        {
+          "runs": [
+            {
+              "command": [
+                "git",
+                "grep",
+                "-n",
+                "-w",
+                "buildSymbolContext",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--",
+                "*.ts"
+              ],
+              "elapsedMs": 5.878,
+              "exit": 0,
+              "stdoutBytes": 674,
+              "stderrBytes": 0,
+              "stdoutSha256": "74918b06b63053d85fc7046449e803694110258d23adf9db442cb25c9358403a"
+            },
+            {
+              "command": [
+                "git",
+                "grep",
+                "-n",
+                "-w",
+                "buildSymbolContext",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--",
+                "*.ts"
+              ],
+              "elapsedMs": 4.369,
+              "exit": 0,
+              "stdoutBytes": 674,
+              "stderrBytes": 0,
+              "stdoutSha256": "74918b06b63053d85fc7046449e803694110258d23adf9db442cb25c9358403a"
+            },
+            {
+              "command": [
+                "git",
+                "grep",
+                "-n",
+                "-w",
+                "buildSymbolContext",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--",
+                "*.ts"
+              ],
+              "elapsedMs": 4.299,
+              "exit": 0,
+              "stdoutBytes": 674,
+              "stderrBytes": 0,
+              "stdoutSha256": "74918b06b63053d85fc7046449e803694110258d23adf9db442cb25c9358403a"
+            }
+          ],
+          "identicalBytes": true,
+          "medianMs": 4.369,
+          "stdoutBytes": 674,
+          "output": "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:bin/semantic.ts:13:import { buildSymbolContext } from \"../src/symbol-context.ts\";\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:bin/semantic.ts:106:          (mode === \"symbol\" ? buildSymbolContext : buildContext)(\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:src/symbol-context.ts:55:export function buildSymbolContext(\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:4:import { buildSymbolContext } from \"../src/symbol-context.ts\";\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:421:    buildSymbolContext(\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:491:  const p = buildSymbolContext(\n"
+        }
+      ],
+      "checks": [
+        {
+          "witness": "declaration in src/symbol-context.ts",
+          "passed": true
+        },
+        {
+          "witness": "resolved direct CLI call in bin/semantic.ts",
+          "passed": false
+        },
+        {
+          "witness": "resolved direct test call in tests/semantic.test.ts",
+          "passed": true
+        }
+      ],
+      "manualFollowUp": "Read matched call-site lines and resolve import aliases/callee expressions; a lexical match does not prove a call.",
+      "missingWitnessReason": "Actual CLI uses a conditional callee. Named reference captured at line 106; no fabricated resolved direct call."
+    },
+    {
+      "name": "analyzeTypeScript",
+      "graph": [
+        {
+          "runs": [
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "inspect",
+                "--project",
+                ".",
+                "--config",
+                "architecture.config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "analyzeTypeScript"
+              ],
+              "elapsedMs": 392.116,
+              "exit": 0,
+              "stdoutBytes": 15460,
+              "stderrBytes": 363,
+              "stdoutSha256": "befcd70cb9121a0896e35f0e055f68049ccb4e7687316126e664872cea873f66"
+            },
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "inspect",
+                "--project",
+                ".",
+                "--config",
+                "architecture.config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "analyzeTypeScript"
+              ],
+              "elapsedMs": 440.868,
+              "exit": 0,
+              "stdoutBytes": 15460,
+              "stderrBytes": 363,
+              "stdoutSha256": "befcd70cb9121a0896e35f0e055f68049ccb4e7687316126e664872cea873f66"
+            },
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "inspect",
+                "--project",
+                ".",
+                "--config",
+                "architecture.config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "analyzeTypeScript"
+              ],
+              "elapsedMs": 418.985,
+              "exit": 0,
+              "stdoutBytes": 15460,
+              "stderrBytes": 363,
+              "stdoutSha256": "befcd70cb9121a0896e35f0e055f68049ccb4e7687316126e664872cea873f66"
+            }
+          ],
+          "identicalBytes": true,
+          "medianMs": 418.985,
+          "stdoutBytes": 15460,
+          "output": {
+            "schemaVersion": 1,
+            "command": "inspect",
+            "revision": "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+            "query": "analyzeTypeScript",
+            "match": "exact",
+            "budget": 24000,
+            "limit": 50,
+            "status": "matched",
+            "counts": {
+              "matches": 1,
+              "calls": 52,
+              "sites": 27
+            },
+            "omitted": {
+              "matches": 0,
+              "calls": 2,
+              "sites": 0
+            },
+            "unresolved": {
+              "graph": 1337,
+              "namedImports": 3,
+              "ambiguousNamedSites": 0
+            },
+            "limitations": "Static scoped declarations and resolved calls; uses are named-import sites only. Unresolved counts are graph-wide, not attributable to this query. Dynamic/external/unsupported references may be missing; absence is not proof.",
+            "matches": [
+              {
+                "id": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "src/typescript/analyze.ts",
+                "name": "analyzeTypeScript",
+                "kind": "function",
+                "line": 28,
+                "signature": "(inputs: Source[], config: ArchitectureConfig, denoConfig?: DenoConfigSnapshot, options?: { symbolSites?: boolean; }): Graph"
+              }
+            ],
+            "calls": [
+              {
+                "from": "bin/semantic.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "bin/semantic.ts",
+                "line": 76
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/config.ts#moduleForPath@5095",
+                "path": "src/typescript/analyze.ts",
+                "line": 294
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/config.ts#scopedTypeScriptPath@5924",
+                "path": "src/typescript/analyze.ts",
+                "line": 34
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 302
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 302
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 304
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 304
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 307
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 307
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 308
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 308
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 311
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 311
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 313
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.key@9970",
+                "path": "src/typescript/analyze.ts",
+                "line": 313
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.pathOf@4147",
+                "path": "src/typescript/analyze.ts",
+                "line": 159
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.pathOf@4147",
+                "path": "src/typescript/analyze.ts",
+                "line": 190
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.resolve@1890",
+                "path": "src/typescript/analyze.ts",
+                "line": 284
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.visit@5605",
+                "path": "src/typescript/analyze.ts",
+                "line": 187
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript.visit@7588",
+                "path": "src/typescript/analyze.ts",
+                "line": 264
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#compare@529",
+                "path": "src/typescript/analyze.ts",
+                "line": 302
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#compare@529",
+                "path": "src/typescript/analyze.ts",
+                "line": 304
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#compare@529",
+                "path": "src/typescript/analyze.ts",
+                "line": 306
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#compare@529",
+                "path": "src/typescript/analyze.ts",
+                "line": 307
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#compare@529",
+                "path": "src/typescript/analyze.ts",
+                "line": 308
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#compare@529",
+                "path": "src/typescript/analyze.ts",
+                "line": 311
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#compare@529",
+                "path": "src/typescript/analyze.ts",
+                "line": 313
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/analyze.ts#compare@529",
+                "path": "src/typescript/analyze.ts",
+                "line": 35
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/imports.ts#createLocalResolver@2765",
+                "path": "src/typescript/analyze.ts",
+                "line": 52
+              },
+              {
+                "from": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "to": "src/typescript/sites.ts#collectSymbolSites@387",
+                "path": "src/typescript/analyze.ts",
+                "line": 279
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 102
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 125
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 188
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 232
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 255
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 293
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 32
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 338
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 339
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 386
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 417
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 492
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 639
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 709
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 70
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 75
+              },
+              {
+                "from": "tests/semantic.test.ts",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 810
+              },
+              {
+                "from": "tests/semantic.test.ts#impactGraph@22729",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 757
+              },
+              {
+                "from": "tests/semantic.test.ts#make@13130",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 422
+              },
+              {
+                "from": "tests/semantic.test.ts#query@16920",
+                "to": "src/typescript/analyze.ts#analyzeTypeScript@907",
+                "path": "tests/semantic.test.ts",
+                "line": 551
+              }
+            ],
+            "sites": [
+              {
+                "path": "bin/semantic.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "bin/semantic.ts",
+                "startLine": 76,
+                "endLine": 78
+              },
+              {
+                "path": "bin/semantic.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "import",
+                "owner": "bin/semantic.ts",
+                "startLine": 8,
+                "endLine": 11
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 102,
+                "endLine": 106
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 125,
+                "endLine": 133
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 188,
+                "endLine": 188
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 232,
+                "endLine": 232
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 255,
+                "endLine": 262
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 293,
+                "endLine": 293
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 32,
+                "endLine": 32
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 338,
+                "endLine": 338
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 339,
+                "endLine": 341
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 386,
+                "endLine": 388
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 417,
+                "endLine": 419
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 492,
+                "endLine": 492
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 639,
+                "endLine": 641
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 70,
+                "endLine": 70
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 709,
+                "endLine": 711
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 75,
+                "endLine": 75
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 810,
+                "endLine": 815
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts#impactGraph@22729",
+                "startLine": 757,
+                "endLine": 759
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts#make@13130",
+                "startLine": 422,
+                "endLine": 422
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tests/semantic.test.ts#query@16920",
+                "startLine": 551,
+                "endLine": 556
+              },
+              {
+                "path": "tests/semantic.test.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "import",
+                "owner": "tests/semantic.test.ts",
+                "startLine": 2,
+                "endLine": 2
+              },
+              {
+                "path": "tools/measure_context.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tools/measure_context.ts",
+                "startLine": 27,
+                "endLine": 27
+              },
+              {
+                "path": "tools/measure_context.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "import",
+                "owner": "tools/measure_context.ts",
+                "startLine": 2,
+                "endLine": 5
+              },
+              {
+                "path": "tools/measure_mixed.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "tools/measure_mixed.ts",
+                "startLine": 42,
+                "endLine": 42
+              },
+              {
+                "path": "tools/measure_mixed.ts",
+                "targetPath": "src/typescript/analyze.ts",
+                "viaPath": "src/typescript/analyze.ts",
+                "symbol": "analyzeTypeScript",
+                "local": "analyzeTypeScript",
+                "typeOnly": false,
+                "kind": "import",
+                "owner": "tools/measure_mixed.ts",
+                "startLine": 4,
+                "endLine": 7
+              }
+            ]
+          }
+        }
+      ],
+      "manual": [
+        {
+          "runs": [
+            {
+              "command": [
+                "git",
+                "grep",
+                "-n",
+                "-w",
+                "analyzeTypeScript",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--",
+                "*.ts"
+              ],
+              "elapsedMs": 4.202,
+              "exit": 0,
+              "stdoutBytes": 3328,
+              "stderrBytes": 0,
+              "stdoutSha256": "9d07c9c26dde8b8f4ec39b8d2ceb398f75d4659d75f42b6a461972a4d7f6d675"
+            },
+            {
+              "command": [
+                "git",
+                "grep",
+                "-n",
+                "-w",
+                "analyzeTypeScript",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--",
+                "*.ts"
+              ],
+              "elapsedMs": 3.636,
+              "exit": 0,
+              "stdoutBytes": 3328,
+              "stderrBytes": 0,
+              "stdoutSha256": "9d07c9c26dde8b8f4ec39b8d2ceb398f75d4659d75f42b6a461972a4d7f6d675"
+            },
+            {
+              "command": [
+                "git",
+                "grep",
+                "-n",
+                "-w",
+                "analyzeTypeScript",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--",
+                "*.ts"
+              ],
+              "elapsedMs": 3.401,
+              "exit": 0,
+              "stdoutBytes": 3328,
+              "stderrBytes": 0,
+              "stdoutSha256": "9d07c9c26dde8b8f4ec39b8d2ceb398f75d4659d75f42b6a461972a4d7f6d675"
+            }
+          ],
+          "identicalBytes": true,
+          "medianMs": 3.636,
+          "stdoutBytes": 3328,
+          "output": "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:bin/semantic.ts:9:  analyzeTypeScript,\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:bin/semantic.ts:76:    const graph = analyzeTypeScript(sources, config, denoConfig, {\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:src/typescript/analyze.ts:28:export function analyzeTypeScript(\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:2:import { analyzeTypeScript } from \"../src/typescript/analyze.ts\";\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:32:  const graph = analyzeTypeScript(sources, config);\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:70:      JSON.stringify(analyzeTypeScript([...sources].reverse(), config)),\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:75:  const graph = analyzeTypeScript(sources, config);\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:102:  const graph = analyzeTypeScript([{\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:125:  const graph = analyzeTypeScript([\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:188:  const graph = analyzeTypeScript(mixed, conf, configSnapshot);\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:232:        analyzeTypeScript([...mixed].reverse(), conf, configSnapshot),\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:255:  const graph = analyzeTypeScript(\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:293:  const graph = analyzeTypeScript(mixed, conf);\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:338:  const regular = analyzeTypeScript(inputs, conf);\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:339:  const captured = analyzeTypeScript(inputs, conf, undefined, {\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:386:        analyzeTypeScript([...inputs].reverse(), conf, undefined, {\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:417:  const graph = analyzeTypeScript(inputs, conf, undefined, {\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:422:      analyzeTypeScript(input, conf, undefined, { symbolSites: true }),\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:492:    analyzeTypeScript(inputs, conf, undefined, { symbolSites: true }),\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:551:      analyzeTypeScript(\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:639:  const graph = analyzeTypeScript(inputs, conf, undefined, {\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:709:  const graph = analyzeTypeScript(inputs, conf, undefined, {\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:757:  analyzeTypeScript(impactSources, impactConfig, undefined, {\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tests/semantic.test.ts:810:          analyzeTypeScript(\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tools/measure_context.ts:3:  analyzeTypeScript,\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tools/measure_context.ts:27:const graph = analyzeTypeScript(sources, conf, denoConfig);\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tools/measure_mixed.ts:5:  analyzeTypeScript,\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:tools/measure_mixed.ts:42:const graph = analyzeTypeScript(sources, config, denoConfig);\n"
+        }
+      ],
+      "checks": [
+        {
+          "witness": "declaration in src/typescript/analyze.ts",
+          "passed": true
+        },
+        {
+          "witness": "resolved direct CLI call in bin/semantic.ts",
+          "passed": true
+        },
+        {
+          "witness": "resolved direct test call in tests/semantic.test.ts",
+          "passed": true
+        }
+      ],
+      "manualFollowUp": "Read matched call-site lines and resolve import aliases/callee expressions; a lexical match does not prove a call."
+    },
+    {
+      "name": "duplicate name and cycle",
+      "graph": [
+        {
+          "runs": [
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "find",
+                "--project",
+                ".",
+                "--config",
+                "fixtures/navigation/config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "run"
+              ],
+              "elapsedMs": 130.827,
+              "exit": 0,
+              "stdoutBytes": 914,
+              "stderrBytes": 353,
+              "stdoutSha256": "df7700c648d906cb59893f9f93364188d469488587e37c5d25d219aadee61d63"
+            },
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "find",
+                "--project",
+                ".",
+                "--config",
+                "fixtures/navigation/config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "run"
+              ],
+              "elapsedMs": 127.252,
+              "exit": 0,
+              "stdoutBytes": 914,
+              "stderrBytes": 353,
+              "stdoutSha256": "df7700c648d906cb59893f9f93364188d469488587e37c5d25d219aadee61d63"
+            },
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "find",
+                "--project",
+                ".",
+                "--config",
+                "fixtures/navigation/config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "run"
+              ],
+              "elapsedMs": 129.475,
+              "exit": 0,
+              "stdoutBytes": 914,
+              "stderrBytes": 353,
+              "stdoutSha256": "df7700c648d906cb59893f9f93364188d469488587e37c5d25d219aadee61d63"
+            }
+          ],
+          "identicalBytes": true,
+          "medianMs": 129.475,
+          "stdoutBytes": 914,
+          "output": {
+            "schemaVersion": 1,
+            "command": "find",
+            "revision": "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+            "query": "run",
+            "match": "exact",
+            "budget": 24000,
+            "limit": 50,
+            "status": "ambiguous",
+            "counts": {
+              "matches": 2,
+              "calls": 0,
+              "sites": 0
+            },
+            "omitted": {
+              "matches": 0,
+              "calls": 0,
+              "sites": 0
+            },
+            "unresolved": {
+              "graph": 3,
+              "namedImports": 0,
+              "ambiguousNamedSites": 0
+            },
+            "limitations": "Static scoped declarations and resolved calls; uses are named-import sites only. Unresolved counts are graph-wide, not attributable to this query. Dynamic/external/unsupported references may be missing; absence is not proof.",
+            "matches": [
+              {
+                "id": "fixtures/navigation/core/a.ts#run@39",
+                "path": "fixtures/navigation/core/a.ts",
+                "name": "run",
+                "kind": "function",
+                "line": 2,
+                "signature": "(n: number): number"
+              },
+              {
+                "id": "fixtures/navigation/core/b.ts#run@39",
+                "path": "fixtures/navigation/core/b.ts",
+                "name": "run",
+                "kind": "function",
+                "line": 2,
+                "signature": "(n: number): number"
+              }
+            ],
+            "calls": [],
+            "sites": []
+          }
+        },
+        {
+          "runs": [
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "inspect",
+                "--project",
+                ".",
+                "--config",
+                "fixtures/navigation/config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "fixtures/navigation/core/a.ts#run@39"
+              ],
+              "elapsedMs": 127.27,
+              "exit": 0,
+              "stdoutBytes": 1588,
+              "stderrBytes": 389,
+              "stdoutSha256": "f1d049397070726a85e1b5a2e6a3ffe97eefe2e76a20023ce11e877085cdf6ff"
+            },
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "inspect",
+                "--project",
+                ".",
+                "--config",
+                "fixtures/navigation/config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "fixtures/navigation/core/a.ts#run@39"
+              ],
+              "elapsedMs": 124.086,
+              "exit": 0,
+              "stdoutBytes": 1588,
+              "stderrBytes": 389,
+              "stdoutSha256": "f1d049397070726a85e1b5a2e6a3ffe97eefe2e76a20023ce11e877085cdf6ff"
+            },
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "inspect",
+                "--project",
+                ".",
+                "--config",
+                "fixtures/navigation/config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "fixtures/navigation/core/a.ts#run@39"
+              ],
+              "elapsedMs": 131.029,
+              "exit": 0,
+              "stdoutBytes": 1588,
+              "stderrBytes": 389,
+              "stdoutSha256": "f1d049397070726a85e1b5a2e6a3ffe97eefe2e76a20023ce11e877085cdf6ff"
+            }
+          ],
+          "identicalBytes": true,
+          "medianMs": 127.27,
+          "stdoutBytes": 1588,
+          "output": {
+            "schemaVersion": 1,
+            "command": "inspect",
+            "revision": "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+            "query": "fixtures/navigation/core/a.ts#run@39",
+            "match": "exact",
+            "budget": 24000,
+            "limit": 50,
+            "status": "matched",
+            "counts": {
+              "matches": 1,
+              "calls": 2,
+              "sites": 2
+            },
+            "omitted": {
+              "matches": 0,
+              "calls": 0,
+              "sites": 0
+            },
+            "unresolved": {
+              "graph": 3,
+              "namedImports": 0,
+              "ambiguousNamedSites": 0
+            },
+            "limitations": "Static scoped declarations and resolved calls; uses are named-import sites only. Unresolved counts are graph-wide, not attributable to this query. Dynamic/external/unsupported references may be missing; absence is not proof.",
+            "matches": [
+              {
+                "id": "fixtures/navigation/core/a.ts#run@39",
+                "path": "fixtures/navigation/core/a.ts",
+                "name": "run",
+                "kind": "function",
+                "line": 2,
+                "signature": "(n: number): number"
+              }
+            ],
+            "calls": [
+              {
+                "from": "fixtures/navigation/core/a.ts#run@39",
+                "to": "fixtures/navigation/core/b.ts#run@39",
+                "path": "fixtures/navigation/core/a.ts",
+                "line": 3
+              },
+              {
+                "from": "fixtures/navigation/core/b.ts#run@39",
+                "to": "fixtures/navigation/core/a.ts#run@39",
+                "path": "fixtures/navigation/core/b.ts",
+                "line": 3
+              }
+            ],
+            "sites": [
+              {
+                "path": "fixtures/navigation/core/b.ts",
+                "targetPath": "fixtures/navigation/core/a.ts",
+                "viaPath": "fixtures/navigation/core/a.ts",
+                "symbol": "run",
+                "local": "other",
+                "typeOnly": false,
+                "kind": "call",
+                "owner": "fixtures/navigation/core/b.ts#run@39",
+                "startLine": 3,
+                "endLine": 3
+              },
+              {
+                "path": "fixtures/navigation/core/b.ts",
+                "targetPath": "fixtures/navigation/core/a.ts",
+                "viaPath": "fixtures/navigation/core/a.ts",
+                "symbol": "run",
+                "local": "other",
+                "typeOnly": false,
+                "kind": "import",
+                "owner": "fixtures/navigation/core/b.ts",
+                "startLine": 1,
+                "endLine": 1
+              }
+            ]
+          }
+        },
+        {
+          "runs": [
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "impact",
+                "--project",
+                ".",
+                "--config",
+                "fixtures/navigation/config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "fixtures/navigation/core/a.ts#run@39"
+              ],
+              "elapsedMs": 117.834,
+              "exit": 0,
+              "stdoutBytes": 3764,
+              "stderrBytes": 388,
+              "stdoutSha256": "3e4b4aba862b387276be0a45a9503d4856a7d535a361c3862e879527f3c216d1"
+            },
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "impact",
+                "--project",
+                ".",
+                "--config",
+                "fixtures/navigation/config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "fixtures/navigation/core/a.ts#run@39"
+              ],
+              "elapsedMs": 120.567,
+              "exit": 0,
+              "stdoutBytes": 3764,
+              "stderrBytes": 388,
+              "stdoutSha256": "3e4b4aba862b387276be0a45a9503d4856a7d535a361c3862e879527f3c216d1"
+            },
+            {
+              "command": [
+                "deno",
+                "task",
+                "semantic",
+                "impact",
+                "--project",
+                ".",
+                "--config",
+                "fixtures/navigation/config.json",
+                "--ref",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--query",
+                "fixtures/navigation/core/a.ts#run@39"
+              ],
+              "elapsedMs": 119.986,
+              "exit": 0,
+              "stdoutBytes": 3764,
+              "stderrBytes": 388,
+              "stdoutSha256": "3e4b4aba862b387276be0a45a9503d4856a7d535a361c3862e879527f3c216d1"
+            }
+          ],
+          "identicalBytes": true,
+          "medianMs": 119.986,
+          "stdoutBytes": 3764,
+          "output": {
+            "schemaVersion": 1,
+            "command": "impact",
+            "revision": "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+            "query": "fixtures/navigation/core/a.ts#run@39",
+            "mode": "symbol",
+            "budget": 24000,
+            "limit": 50,
+            "counts": {
+              "dependents": 6,
+              "candidateTests": 1
+            },
+            "omitted": {
+              "dependents": 0,
+              "candidateTests": 0
+            },
+            "unresolved": {
+              "graph": 3,
+              "nonliteralDynamic": 1,
+              "missingScoped": 0,
+              "namedImports": 0,
+              "ambiguousNamedSites": 0,
+              "unmodeledNamedSites": 0
+            },
+            "limitations": "Static search aid, incomplete dynamic/external/unsupported references. File mode follows file edges; symbol mode follows resolved calls and unambiguous named uses without promoting to file dependencies. Test names are candidates, not proof; run the full project suite.",
+            "dependents": [
+              {
+                "node": "fixtures/navigation/core/b.ts",
+                "path": "fixtures/navigation/core/b.ts",
+                "distance": 1,
+                "witness": [
+                  {
+                    "from": "fixtures/navigation/core/b.ts",
+                    "to": "fixtures/navigation/core/a.ts#run@39",
+                    "kind": "named-import",
+                    "path": "fixtures/navigation/core/b.ts",
+                    "line": 1
+                  }
+                ]
+              },
+              {
+                "node": "fixtures/navigation/core/b.ts#run@39",
+                "path": "fixtures/navigation/core/b.ts",
+                "distance": 1,
+                "witness": [
+                  {
+                    "from": "fixtures/navigation/core/b.ts#run@39",
+                    "to": "fixtures/navigation/core/a.ts#run@39",
+                    "path": "fixtures/navigation/core/b.ts",
+                    "line": 3,
+                    "kind": "call"
+                  }
+                ]
+              },
+              {
+                "node": "fixtures/navigation/core/a.ts",
+                "path": "fixtures/navigation/core/a.ts",
+                "distance": 2,
+                "witness": [
+                  {
+                    "from": "fixtures/navigation/core/a.ts",
+                    "to": "fixtures/navigation/core/b.ts#run@39",
+                    "kind": "named-import",
+                    "path": "fixtures/navigation/core/a.ts",
+                    "line": 1
+                  },
+                  {
+                    "from": "fixtures/navigation/core/b.ts#run@39",
+                    "to": "fixtures/navigation/core/a.ts#run@39",
+                    "path": "fixtures/navigation/core/b.ts",
+                    "line": 3,
+                    "kind": "call"
+                  }
+                ]
+              },
+              {
+                "node": "fixtures/navigation/core/entry.ts",
+                "path": "fixtures/navigation/core/entry.ts",
+                "distance": 2,
+                "witness": [
+                  {
+                    "from": "fixtures/navigation/core/entry.ts",
+                    "to": "fixtures/navigation/core/b.ts#run@39",
+                    "kind": "named-import",
+                    "path": "fixtures/navigation/core/entry.ts",
+                    "line": 1
+                  },
+                  {
+                    "from": "fixtures/navigation/core/b.ts#run@39",
+                    "to": "fixtures/navigation/core/a.ts#run@39",
+                    "path": "fixtures/navigation/core/b.ts",
+                    "line": 3,
+                    "kind": "call"
+                  }
+                ]
+              },
+              {
+                "node": "fixtures/navigation/core/entry.ts#entry@41",
+                "path": "fixtures/navigation/core/entry.ts",
+                "distance": 2,
+                "witness": [
+                  {
+                    "from": "fixtures/navigation/core/entry.ts#entry@41",
+                    "to": "fixtures/navigation/core/b.ts#run@39",
+                    "path": "fixtures/navigation/core/entry.ts",
+                    "line": 3,
+                    "kind": "call"
+                  },
+                  {
+                    "from": "fixtures/navigation/core/b.ts#run@39",
+                    "to": "fixtures/navigation/core/a.ts#run@39",
+                    "path": "fixtures/navigation/core/b.ts",
+                    "line": 3,
+                    "kind": "call"
+                  }
+                ]
+              },
+              {
+                "node": "fixtures/navigation/tests/cycle.test.ts",
+                "path": "fixtures/navigation/tests/cycle.test.ts",
+                "distance": 3,
+                "witness": [
+                  {
+                    "from": "fixtures/navigation/tests/cycle.test.ts",
+                    "to": "fixtures/navigation/core/entry.ts#entry@41",
+                    "path": "fixtures/navigation/tests/cycle.test.ts",
+                    "line": 3,
+                    "kind": "call"
+                  },
+                  {
+                    "from": "fixtures/navigation/core/entry.ts#entry@41",
+                    "to": "fixtures/navigation/core/b.ts#run@39",
+                    "path": "fixtures/navigation/core/entry.ts",
+                    "line": 3,
+                    "kind": "call"
+                  },
+                  {
+                    "from": "fixtures/navigation/core/b.ts#run@39",
+                    "to": "fixtures/navigation/core/a.ts#run@39",
+                    "path": "fixtures/navigation/core/b.ts",
+                    "line": 3,
+                    "kind": "call"
+                  }
+                ]
+              }
+            ],
+            "candidateTests": [
+              {
+                "node": "fixtures/navigation/tests/cycle.test.ts",
+                "path": "fixtures/navigation/tests/cycle.test.ts",
+                "distance": 3,
+                "witness": [
+                  {
+                    "from": "fixtures/navigation/tests/cycle.test.ts",
+                    "to": "fixtures/navigation/core/entry.ts#entry@41",
+                    "path": "fixtures/navigation/tests/cycle.test.ts",
+                    "line": 3,
+                    "kind": "call"
+                  },
+                  {
+                    "from": "fixtures/navigation/core/entry.ts#entry@41",
+                    "to": "fixtures/navigation/core/b.ts#run@39",
+                    "path": "fixtures/navigation/core/entry.ts",
+                    "line": 3,
+                    "kind": "call"
+                  },
+                  {
+                    "from": "fixtures/navigation/core/b.ts#run@39",
+                    "to": "fixtures/navigation/core/a.ts#run@39",
+                    "path": "fixtures/navigation/core/b.ts",
+                    "line": 3,
+                    "kind": "call"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "manual": [
+        {
+          "runs": [
+            {
+              "command": [
+                "git",
+                "grep",
+                "-n",
+                "-w",
+                "run",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--",
+                "fixtures/navigation"
+              ],
+              "elapsedMs": 2.707,
+              "exit": 0,
+              "stdoutBytes": 570,
+              "stderrBytes": 0,
+              "stdoutSha256": "52984b24b7944c20a6797f9cc7996b349065f36659636c93a94f1418491bc804"
+            },
+            {
+              "command": [
+                "git",
+                "grep",
+                "-n",
+                "-w",
+                "run",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--",
+                "fixtures/navigation"
+              ],
+              "elapsedMs": 6.607,
+              "exit": 0,
+              "stdoutBytes": 570,
+              "stderrBytes": 0,
+              "stdoutSha256": "52984b24b7944c20a6797f9cc7996b349065f36659636c93a94f1418491bc804"
+            },
+            {
+              "command": [
+                "git",
+                "grep",
+                "-n",
+                "-w",
+                "run",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+                "--",
+                "fixtures/navigation"
+              ],
+              "elapsedMs": 3.061,
+              "exit": 0,
+              "stdoutBytes": 570,
+              "stderrBytes": 0,
+              "stdoutSha256": "52984b24b7944c20a6797f9cc7996b349065f36659636c93a94f1418491bc804"
+            }
+          ],
+          "identicalBytes": true,
+          "medianMs": 3.061,
+          "stdoutBytes": 570,
+          "output": "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/a.ts:1:import { run as other } from \"./b.ts\";\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/a.ts:2:export function run(n: number): number {\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/b.ts:1:import { run as other } from \"./a.ts\";\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/b.ts:2:export function run(n: number): number {\n7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/entry.ts:1:import { run as wrapped } from \"./b.ts\";\n"
+        },
+        {
+          "runs": [
+            {
+              "command": [
+                "git",
+                "show",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/a.ts",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/b.ts",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/entry.ts",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/tests/cycle.test.ts"
+              ],
+              "elapsedMs": 1.69,
+              "exit": 0,
+              "stdoutBytes": 538,
+              "stderrBytes": 0,
+              "stdoutSha256": "1546933412e3e8a9a50b1f94c9c97afadd7dbb13635ce1fed1c32208c7370a41"
+            },
+            {
+              "command": [
+                "git",
+                "show",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/a.ts",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/b.ts",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/entry.ts",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/tests/cycle.test.ts"
+              ],
+              "elapsedMs": 1.466,
+              "exit": 0,
+              "stdoutBytes": 538,
+              "stderrBytes": 0,
+              "stdoutSha256": "1546933412e3e8a9a50b1f94c9c97afadd7dbb13635ce1fed1c32208c7370a41"
+            },
+            {
+              "command": [
+                "git",
+                "show",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/a.ts",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/b.ts",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/core/entry.ts",
+                "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc:fixtures/navigation/tests/cycle.test.ts"
+              ],
+              "elapsedMs": 1.845,
+              "exit": 0,
+              "stdoutBytes": 538,
+              "stderrBytes": 0,
+              "stdoutSha256": "1546933412e3e8a9a50b1f94c9c97afadd7dbb13635ce1fed1c32208c7370a41"
+            }
+          ],
+          "identicalBytes": true,
+          "medianMs": 1.69,
+          "stdoutBytes": 538,
+          "output": "import { run as other } from \"./b.ts\";\nexport function run(n: number): number {\n  return n > 0 ? other(n - 1) : 0;\n}\nimport { run as other } from \"./a.ts\";\nexport function run(n: number): number {\n  return n > 0 ? other(n - 1) : 0;\n}\nimport { run as wrapped } from \"./b.ts\";\nexport function entry(n: number): number {\n  return wrapped(n);\n}\nexport function late(path: string) {\n  return import(path);\n}\nimport { entry } from \"../core/entry.ts\";\nDeno.test(\"cycle entry\", () => {\n  if (entry(2) !== 0) throw Error(\"Unexpected result\");\n});\n"
+        }
+      ],
+      "checks": [
+        {
+          "witness": "unqualified returns both",
+          "passed": true
+        },
+        {
+          "witness": "canonical id selects exact declaration",
+          "passed": true
+        },
+        {
+          "witness": "cycle terminates with direct and transitive paths",
+          "passed": true
+        },
+        {
+          "witness": "candidate test with three-edge witness",
+          "passed": true
+        }
+      ],
+      "manualFollowUp": "Follow explicit aliases and visited files by hand; lexical search is not a resolved reverse traversal."
+    }
+  ],
+  "legacyControls": [
+    {
+      "command": [
+        "deno",
+        "task",
+        "semantic",
+        "context",
+        "--project",
+        ".",
+        "--config",
+        "architecture.config.json",
+        "--ref",
+        "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+        "--seed",
+        "src/symbol-context.ts",
+        "--mode",
+        "full",
+        "--budget",
+        "64000"
+      ],
+      "elapsedMs": 346.431,
+      "exit": 0,
+      "stdoutBytes": 63557,
+      "stderrBytes": 401,
+      "stdoutSha256": "fd53107cb4d8b4908460173f8728cc73ddbfb5271618a17bd8086d54c6b8a343",
+      "expectedFrozenSha256": "fd53107cb4d8b4908460173f8728cc73ddbfb5271618a17bd8086d54c6b8a343",
+      "identicalBytes": true
+    },
+    {
+      "command": [
+        "deno",
+        "task",
+        "semantic",
+        "context",
+        "--project",
+        ".",
+        "--config",
+        "architecture.config.json",
+        "--ref",
+        "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+        "--seed",
+        "src/symbol-context.ts",
+        "--mode",
+        "symbol",
+        "--budget",
+        "64000"
+      ],
+      "elapsedMs": 449.08,
+      "exit": 0,
+      "stdoutBytes": 62903,
+      "stderrBytes": 403,
+      "stdoutSha256": "694cbda314cdada10afe38923efc7abbcf2142a1725129f87e9b112c51a24358",
+      "expectedFrozenSha256": "694cbda314cdada10afe38923efc7abbcf2142a1725129f87e9b112c51a24358",
+      "identicalBytes": true
+    },
+    {
+      "command": [
+        "deno",
+        "task",
+        "semantic",
+        "check",
+        "--project",
+        ".",
+        "--config",
+        "architecture.config.json",
+        "--ref",
+        "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4"
+      ],
+      "elapsedMs": 378.14,
+      "exit": 0,
+      "stdoutBytes": 259100,
+      "stderrBytes": 331,
+      "stdoutSha256": "e0374b55746feb358f26778b319543e51809784a4dd301b169451050115f5f72",
+      "expectedFrozenSha256": "e0374b55746feb358f26778b319543e51809784a4dd301b169451050115f5f72",
+      "identicalBytes": true
+    }
+  ],
+  "checks": [
+    {
+      "command": [
+        "deno",
+        "task",
+        "test"
+      ],
+      "elapsedMs": 287.52,
+      "exit": 0,
+      "stdoutBytes": 928,
+      "stderrBytes": 353,
+      "stdoutSha256": "38ea8e34f6e6039286d066c3ca9ee248673b35b0a42a45a4e780f9308e4a327e",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "command": [
+        "deno",
+        "task",
+        "semantic:test"
+      ],
+      "elapsedMs": 325.094,
+      "exit": 0,
+      "stdoutBytes": 1574,
+      "stderrBytes": 201,
+      "stdoutSha256": "13a230224dbdbc2e8611f8b0ba77fc9eb3944fe899c21ab86c1e2b778ca47ff8",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "command": [
+        "deno",
+        "test",
+        "--no-npm",
+        "--no-remote",
+        "tools/probe_lint_positions_test.ts"
+      ],
+      "elapsedMs": 37.916,
+      "exit": 0,
+      "stdoutBytes": 782,
+      "stderrBytes": 0,
+      "stdoutSha256": "42775f8abf4e6803a8043276ac573e71e8835c1e66e73e3a19fdac01c6880490",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "command": [
+        "deno",
+        "check",
+        "--cached-only",
+        "--lock=semantic.lock",
+        "--frozen-lockfile",
+        "--no-remote",
+        "bin/semantic.ts",
+        "tools/measure_symbols.ts",
+        "tools/measure_mixed.ts"
+      ],
+      "elapsedMs": 12.022,
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "deno",
+        "task",
+        "pages:build"
+      ],
+      "elapsedMs": 690.314,
+      "exit": 0,
+      "stdoutBytes": 311864,
+      "stderrBytes": 1697,
+      "stdoutSha256": "f583756425da34b00ed41d8017d9890887868d66b07d97212edbdfa5d3046bed"
+    }
+  ],
+  "priorCI": {
+    "runId": 52407816359,
+    "conclusion": "success",
+    "exactHead": "7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc",
+    "logFirstTimestamp": "2026-12-28T23:23:58.9906660Z",
+    "logLastTimestamp": "2026-12-28T23:24:11.6170603Z",
+    "logSpanSeconds": 12.627
+  },
+  "notes": [
+    "Same frozen source revision for lexical lookup and new graph. Manual commands are lexical retrieval, not equivalent resolved graph outputs; no coding or token estimates.",
+    "All graph queries returned byte-identical output in three repeats.",
+    "No runtime-code change during this evaluation; one earlier implementation fixture correction documented in round 1.",
+    "The graph's bounded static scope is not exhaustive. Missing witness explicitly reported; direct CLI conditional callee not invented."
+  ]
+}

@@ -5,7 +5,7 @@
   "title": "Validate three frozen navigation witnesses and record milestone metrics",
   "kind": "task",
   "description": "ARCH24: repeat three generator/fixture queries 3x, check required paths/sites, commands, actual payload bytes, timings, errors and CI; no coding speed inference. Document failure too. Separate lab coding trial ARCH20 unchanged.",
-  "status": "todo",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,22 +14,28 @@
   "acceptance": [
     {
       "text": "All witness checks reported with raw data",
-      "met": false
+      "met": true
     },
     {
       "text": "exact source and tool pins",
-      "met": false
+      "met": true
     },
     {
       "text": "tests/build green",
-      "met": false
+      "met": true
     },
     {
       "text": "draft PR.",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T22:45:12.896Z",
-  "updatedAt": "2026-12-28T22:45:12.896Z"
+  "updatedAt": "2026-12-29T00:18:58.133Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Frozen utility evaluation: 9/10 witness checks, missing canonical direct conditional CLI call accurately classified as reference. Five graph queries x3 byte-identical; lexical search is faster but not equivalent typed reverse traversal. 25 tests, strict check, pages build and exact prior runtime CI52407816359 green. Raw evidence recorded.",
+    "verifiedBy": "docs/evidence/semantic-navigation-r02-2026-12-29.json; exact code 7dd493ba8189b8a4e2b7576ec9d372bcbc8d97bc; 3 unchanged legacy hashes"
+  },
+  "completedAt": "2026-12-29T00:18:58.133Z"
 }
