@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf51-a1ae-7747-8fff-9a190b4b94be",
+  "number": 25,
+  "title": "Readable deterministic SVG module layout and interactive architecture focus",
+  "kind": "feature",
+  "description": "Replace circular-all-on-cycle and compressed vertical SVG layout with a deterministic dependency-layered diagram, isolate strongly connected cycle groups and route arrows outside intervening nodes. Show readable module labels, leaves, and reference direction/count. Add lightweight HTML zoom, scroll and selection of immediate dependencies/dependents; static SVG remains portable script-free. Keep graph JSON, PlantUML, CLI, context and policy semantics unchanged; no new dependencies or persistence. Freeze baseline and compare actual self/Godot/TS examples and cycles/long names; real browser check desktop/mobile, accessibility keyboard and deterministic output. Consumer pins are separately reviewed after release.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner wants a more readable visual overview; presentation only, no extra agent-context payload.",
+  "acceptance": [
+    {
+      "text": "All module nodes/edges remain rendered under supported bound, leaf/cycle/direction accurate with deterministic layout and no label overflow",
+      "met": true
+    },
+    {
+      "text": "Interactive focus/zoom and module detail navigation work offline and on narrow screens while SVG remains script-free",
+      "met": true
+    },
+    {
+      "text": "Graph JSON, PlantUML and CLI/context output remain compatible and no new dependencies",
+      "met": true
+    },
+    {
+      "text": "Fixture tests and actual browser previews, exact CI and Draft PR review",
+      "met": true
+    }
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-29T01:02:07.789Z",
+  "updatedAt": "2026-12-29T01:12:55.446Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Reviewed exact candidate c6c2e31; GitHub CI 52423188819 all steps green. 27 tests, reproducible artifact hashes, three browser previews, no graph or context changes. Draft PR 4 awaiting owner release approval, consumer pins untouched."
+  },
+  "completedAt": "2026-12-29T01:12:55.446Z"
+}
