@@ -1,0 +1,942 @@
+{
+  "schemaVersion": 1,
+  "ticket": [
+    "ARCH-22",
+    "ARCH-23"
+  ],
+  "seedRevision": "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+  "seedTree": "50eab011fd22f14613e29f39519318708de110ba",
+  "reviewedMain": "4d3935677f4c866daaf3de966ad4e72feee97aed",
+  "reviewedMainTree": "694ede4f5c38a54da0326a5c970d77991ce5ebb4",
+  "implementationRevision": "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+  "implementationTree": "bbe4989122342672073e4369a8c3a417d646fef5",
+  "implementationParent": "bdb1f2bf0dc9720d2cd8348cdcc245cf0561ad04",
+  "plantoolPin": "4ac2ea89aabee55b75926a46009ba4ba6f8c1c71",
+  "semanticLockSha256": "6be5b1a1d0acbde06ec83e7ed7f57497cbece5b437b383b3ef5f70b3c771c026",
+  "denoVersion": "deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)\nv8 15.8.62.23-rusty\ntypescript 6.0.3",
+  "startedUtc": "2026-12-28T23:18:37Z",
+  "scope": "Local bounded implementation verification. ARCH-24 controlled utility comparison remains separate. No human/AI coding time inferred.",
+  "checks": [
+    {
+      "command": [
+        "deno",
+        "task",
+        "test"
+      ],
+      "elapsedMs": 922.95,
+      "exit": 0,
+      "stdoutBytes": 929,
+      "stderrBytes": 353,
+      "stdoutSha256": "e5027ed7993e01a6a86478ed39c14ef87bc4122940e6608fc6d88544e133021d",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "command": [
+        "deno",
+        "task",
+        "semantic:test"
+      ],
+      "elapsedMs": 614.825,
+      "exit": 0,
+      "stdoutBytes": 1573,
+      "stderrBytes": 201,
+      "stdoutSha256": "5fadc3fe9e11761980d9ea7517cba95778c2c386f3ed1ffacb2d8c18d92f1391",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "command": [
+        "deno",
+        "test",
+        "--no-npm",
+        "--no-remote",
+        "tools/probe_lint_positions_test.ts"
+      ],
+      "elapsedMs": 96.48,
+      "exit": 0,
+      "stdoutBytes": 782,
+      "stderrBytes": 0,
+      "stdoutSha256": "a60060b6ba0f039ec7177947cab4daf3202bd6ba8ce55925d9ddfa55cd85d955",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "command": [
+        "deno",
+        "check",
+        "--cached-only",
+        "--lock=semantic.lock",
+        "--frozen-lockfile",
+        "--no-remote",
+        "bin/semantic.ts",
+        "tools/measure_symbols.ts",
+        "tools/measure_mixed.ts"
+      ],
+      "elapsedMs": 793.778,
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 82,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "deno",
+        "task",
+        "pages:build"
+      ],
+      "elapsedMs": 772.518,
+      "exit": 0,
+      "stdoutBytes": 311864,
+      "stderrBytes": 1697,
+      "stdoutSha256": "24c5bdd253a93aabb5702791a0a582954507fb19f898cc4f942c20b9774e3204"
+    },
+    {
+      "command": [
+        "deno",
+        "task",
+        "semantic",
+        "impact",
+        "--project",
+        ".",
+        "--config",
+        "fixtures/navigation/config.json",
+        "--ref",
+        "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+        "--query",
+        "fixtures/navigation/core/a.ts#run@39",
+        "--budget",
+        "1024",
+        "--limit",
+        "1"
+      ],
+      "elapsedMs": 153.201,
+      "exit": 0,
+      "stdoutBytes": 981,
+      "stderrBytes": 420,
+      "stdoutSha256": "70383d5dc37ec1ae2292a38e6642d1362e56a912e0991f4f85674719f64693fd",
+      "observations": {
+        "counts": {
+          "dependents": 6,
+          "candidateTests": 1
+        },
+        "omitted": {
+          "dependents": 5,
+          "candidateTests": 1
+        }
+      }
+    },
+    {
+      "command": [
+        "deno",
+        "task",
+        "semantic",
+        "find",
+        "--project",
+        ".",
+        "--config",
+        "fixtures/navigation/config.json",
+        "--ref",
+        "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+        "--query",
+        "run",
+        "--match",
+        "substring"
+      ],
+      "elapsedMs": 138.319,
+      "exit": 2,
+      "stdoutBytes": 0,
+      "stderrBytes": 628,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "deno",
+        "task",
+        "semantic",
+        "inspect",
+        "--project",
+        ".",
+        "--config",
+        "fixtures/navigation/config.json",
+        "--ref",
+        "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+        "--query",
+        "run",
+        "--match",
+        "contains"
+      ],
+      "elapsedMs": 92.066,
+      "exit": 2,
+      "stdoutBytes": 0,
+      "stderrBytes": 636,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "deno",
+        "run",
+        "--cached-only",
+        "--lock=semantic.lock",
+        "--frozen-lockfile",
+        "--no-remote",
+        "--allow-env=TSC_*,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS,NODE_ENV",
+        "--allow-read",
+        "--allow-run=git",
+        "bin/semantic.ts",
+        "impact",
+        "--project",
+        ".",
+        "--config",
+        "fixtures/navigation/config.json",
+        "--ref",
+        "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+        "--query",
+        "fixtures/navigation/core/a.ts#run@39"
+      ],
+      "elapsedMs": 137.917,
+      "exit": 0,
+      "stdoutBytes": 3764,
+      "stderrBytes": 0,
+      "stdoutSha256": "f92860e0335e2bd0ae7debf0ee66fd25af9a836f189b06d3564d17828f62dd51"
+    }
+  ],
+  "controls": [
+    {
+      "command": [
+        "deno",
+        "task",
+        "semantic",
+        "context",
+        "--project",
+        ".",
+        "--config",
+        "architecture.config.json",
+        "--ref",
+        "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+        "--seed",
+        "src/symbol-context.ts",
+        "--mode",
+        "full",
+        "--budget",
+        "64000"
+      ],
+      "elapsedMs": 411.552,
+      "exit": 0,
+      "stdoutBytes": 63557,
+      "stderrBytes": 401,
+      "stdoutSha256": "fd53107cb4d8b4908460173f8728cc73ddbfb5271618a17bd8086d54c6b8a343",
+      "mode": "full",
+      "beforeBytes": 63557,
+      "beforeSha256": "fd53107cb4d8b4908460173f8728cc73ddbfb5271618a17bd8086d54c6b8a343",
+      "identicalBytes": true
+    },
+    {
+      "command": [
+        "deno",
+        "task",
+        "semantic",
+        "context",
+        "--project",
+        ".",
+        "--config",
+        "architecture.config.json",
+        "--ref",
+        "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+        "--seed",
+        "src/symbol-context.ts",
+        "--mode",
+        "symbol",
+        "--budget",
+        "64000"
+      ],
+      "elapsedMs": 451.561,
+      "exit": 0,
+      "stdoutBytes": 62903,
+      "stderrBytes": 403,
+      "stdoutSha256": "694cbda314cdada10afe38923efc7abbcf2142a1725129f87e9b112c51a24358",
+      "mode": "symbol",
+      "beforeBytes": 62903,
+      "beforeSha256": "694cbda314cdada10afe38923efc7abbcf2142a1725129f87e9b112c51a24358",
+      "identicalBytes": true
+    },
+    {
+      "command": [
+        "deno",
+        "task",
+        "semantic",
+        "check",
+        "--project",
+        ".",
+        "--config",
+        "architecture.config.json",
+        "--ref",
+        "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4"
+      ],
+      "elapsedMs": 364.626,
+      "exit": 0,
+      "stdoutBytes": 259100,
+      "stderrBytes": 331,
+      "stdoutSha256": "e0374b55746feb358f26778b319543e51809784a4dd301b169451050115f5f72",
+      "mode": "graph",
+      "beforeBytes": 259100,
+      "beforeSha256": "e0374b55746feb358f26778b319543e51809784a4dd301b169451050115f5f72",
+      "identicalBytes": true
+    }
+  ],
+  "queries": [
+    {
+      "label": "buildSymbolContext",
+      "commandCountPerRun": 1,
+      "repeatCount": 3,
+      "identicalBytes": true,
+      "runs": [
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "inspect",
+            "--project",
+            ".",
+            "--config",
+            "architecture.config.json",
+            "--ref",
+            "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+            "--query",
+            "src/symbol-context.ts#buildSymbolContext"
+          ],
+          "elapsedMs": 423.368,
+          "exit": 0,
+          "stdoutBytes": 4463,
+          "stderrBytes": 386,
+          "stdoutSha256": "005a157dd24900d3706ac4b1f723ada43c856b88176765faf8c14f3faca31626"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "inspect",
+            "--project",
+            ".",
+            "--config",
+            "architecture.config.json",
+            "--ref",
+            "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+            "--query",
+            "src/symbol-context.ts#buildSymbolContext"
+          ],
+          "elapsedMs": 477.683,
+          "exit": 0,
+          "stdoutBytes": 4463,
+          "stderrBytes": 386,
+          "stdoutSha256": "005a157dd24900d3706ac4b1f723ada43c856b88176765faf8c14f3faca31626"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "inspect",
+            "--project",
+            ".",
+            "--config",
+            "architecture.config.json",
+            "--ref",
+            "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+            "--query",
+            "src/symbol-context.ts#buildSymbolContext"
+          ],
+          "elapsedMs": 428.353,
+          "exit": 0,
+          "stdoutBytes": 4463,
+          "stderrBytes": 386,
+          "stdoutSha256": "005a157dd24900d3706ac4b1f723ada43c856b88176765faf8c14f3faca31626"
+        }
+      ],
+      "observations": {
+        "id": "src/symbol-context.ts#buildSymbolContext@2109",
+        "line": 55,
+        "directIncomingCallPaths": [
+          "tests/semantic.test.ts"
+        ],
+        "namedReferencePaths": [
+          "bin/semantic.ts"
+        ],
+        "counts": {
+          "matches": 1,
+          "calls": 14,
+          "sites": 5
+        },
+        "unresolved": {
+          "graph": 1170,
+          "namedImports": 3,
+          "ambiguousNamedSites": 0
+        }
+      }
+    },
+    {
+      "label": "analyzeTypeScript",
+      "commandCountPerRun": 1,
+      "repeatCount": 3,
+      "identicalBytes": true,
+      "runs": [
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "inspect",
+            "--project",
+            ".",
+            "--config",
+            "architecture.config.json",
+            "--ref",
+            "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+            "--query",
+            "src/typescript/analyze.ts#analyzeTypeScript"
+          ],
+          "elapsedMs": 410.45,
+          "exit": 0,
+          "stdoutBytes": 13712,
+          "stderrBytes": 389,
+          "stdoutSha256": "f5893991eadc13d33edc54a19a5bab15c3efc743f96ac5e7ffff9e2d6c360829"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "inspect",
+            "--project",
+            ".",
+            "--config",
+            "architecture.config.json",
+            "--ref",
+            "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+            "--query",
+            "src/typescript/analyze.ts#analyzeTypeScript"
+          ],
+          "elapsedMs": 442.244,
+          "exit": 0,
+          "stdoutBytes": 13712,
+          "stderrBytes": 389,
+          "stdoutSha256": "f5893991eadc13d33edc54a19a5bab15c3efc743f96ac5e7ffff9e2d6c360829"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "inspect",
+            "--project",
+            ".",
+            "--config",
+            "architecture.config.json",
+            "--ref",
+            "b3d82595bd81c08adeb2b869f5db0f0bf5524cf4",
+            "--query",
+            "src/typescript/analyze.ts#analyzeTypeScript"
+          ],
+          "elapsedMs": 421.866,
+          "exit": 0,
+          "stdoutBytes": 13712,
+          "stderrBytes": 389,
+          "stdoutSha256": "f5893991eadc13d33edc54a19a5bab15c3efc743f96ac5e7ffff9e2d6c360829"
+        }
+      ],
+      "observations": {
+        "id": "src/typescript/analyze.ts#analyzeTypeScript@907",
+        "line": 28,
+        "directIncomingCallPaths": [
+          "bin/semantic.ts",
+          "tests/semantic.test.ts",
+          "tools/measure_context.ts",
+          "tools/measure_mixed.ts"
+        ],
+        "namedReferencePaths": [],
+        "counts": {
+          "matches": 1,
+          "calls": 47,
+          "sites": 22
+        },
+        "unresolved": {
+          "graph": 1170,
+          "namedImports": 3,
+          "ambiguousNamedSites": 0
+        }
+      }
+    },
+    {
+      "label": "duplicateName",
+      "commandCountPerRun": 1,
+      "repeatCount": 3,
+      "identicalBytes": true,
+      "runs": [
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "find",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "run"
+          ],
+          "elapsedMs": 152.489,
+          "exit": 0,
+          "stdoutBytes": 914,
+          "stderrBytes": 353,
+          "stdoutSha256": "89efa0d70f255f8b496f3e442cb2dcba02f7e7b4b536f8c707aa19e62a25fcc6"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "find",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "run"
+          ],
+          "elapsedMs": 132.854,
+          "exit": 0,
+          "stdoutBytes": 914,
+          "stderrBytes": 353,
+          "stdoutSha256": "89efa0d70f255f8b496f3e442cb2dcba02f7e7b4b536f8c707aa19e62a25fcc6"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "find",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "run"
+          ],
+          "elapsedMs": 142.453,
+          "exit": 0,
+          "stdoutBytes": 914,
+          "stderrBytes": 353,
+          "stdoutSha256": "89efa0d70f255f8b496f3e442cb2dcba02f7e7b4b536f8c707aa19e62a25fcc6"
+        }
+      ],
+      "observations": {
+        "status": "ambiguous",
+        "ids": [
+          "fixtures/navigation/core/a.ts#run@39",
+          "fixtures/navigation/core/b.ts#run@39"
+        ]
+      }
+    },
+    {
+      "label": "exactDuplicateId",
+      "commandCountPerRun": 1,
+      "repeatCount": 3,
+      "identicalBytes": true,
+      "runs": [
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "inspect",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "fixtures/navigation/core/a.ts#run@39"
+          ],
+          "elapsedMs": 156.684,
+          "exit": 0,
+          "stdoutBytes": 1588,
+          "stderrBytes": 389,
+          "stdoutSha256": "ce0aef5d4b3542fb2d84bf4da17740775a41600ed9360e3eda58530878f877ff"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "inspect",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "fixtures/navigation/core/a.ts#run@39"
+          ],
+          "elapsedMs": 136.422,
+          "exit": 0,
+          "stdoutBytes": 1588,
+          "stderrBytes": 389,
+          "stdoutSha256": "ce0aef5d4b3542fb2d84bf4da17740775a41600ed9360e3eda58530878f877ff"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "inspect",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "fixtures/navigation/core/a.ts#run@39"
+          ],
+          "elapsedMs": 140.103,
+          "exit": 0,
+          "stdoutBytes": 1588,
+          "stderrBytes": 389,
+          "stdoutSha256": "ce0aef5d4b3542fb2d84bf4da17740775a41600ed9360e3eda58530878f877ff"
+        }
+      ],
+      "observations": {
+        "id": "fixtures/navigation/core/a.ts#run@39",
+        "counts": {
+          "matches": 1,
+          "calls": 2,
+          "sites": 2
+        }
+      }
+    },
+    {
+      "label": "fileImpact",
+      "commandCountPerRun": 1,
+      "repeatCount": 3,
+      "identicalBytes": true,
+      "runs": [
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "impact",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "fixtures/navigation/core/a.ts"
+          ],
+          "elapsedMs": 145.579,
+          "exit": 0,
+          "stdoutBytes": 2049,
+          "stderrBytes": 381,
+          "stdoutSha256": "1caa7e07b25c72c435c05768ab1f0afe845ecad993675ba2608cdfa71d7ff14c"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "impact",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "fixtures/navigation/core/a.ts"
+          ],
+          "elapsedMs": 142.112,
+          "exit": 0,
+          "stdoutBytes": 2049,
+          "stderrBytes": 381,
+          "stdoutSha256": "1caa7e07b25c72c435c05768ab1f0afe845ecad993675ba2608cdfa71d7ff14c"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "impact",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "fixtures/navigation/core/a.ts"
+          ],
+          "elapsedMs": 150.796,
+          "exit": 0,
+          "stdoutBytes": 2049,
+          "stderrBytes": 381,
+          "stdoutSha256": "1caa7e07b25c72c435c05768ab1f0afe845ecad993675ba2608cdfa71d7ff14c"
+        }
+      ],
+      "observations": {
+        "mode": "file",
+        "counts": {
+          "dependents": 3,
+          "candidateTests": 1
+        },
+        "omitted": {
+          "dependents": 0,
+          "candidateTests": 0
+        },
+        "dependents": [
+          {
+            "node": "fixtures/navigation/core/b.ts",
+            "distance": 1
+          },
+          {
+            "node": "fixtures/navigation/core/entry.ts",
+            "distance": 2
+          },
+          {
+            "node": "fixtures/navigation/tests/cycle.test.ts",
+            "distance": 3
+          }
+        ],
+        "candidateTests": [
+          {
+            "node": "fixtures/navigation/tests/cycle.test.ts",
+            "path": "fixtures/navigation/tests/cycle.test.ts",
+            "distance": 3,
+            "witness": [
+              {
+                "from": "fixtures/navigation/tests/cycle.test.ts",
+                "to": "fixtures/navigation/core/entry.ts",
+                "kind": "call"
+              },
+              {
+                "from": "fixtures/navigation/core/entry.ts",
+                "to": "fixtures/navigation/core/b.ts",
+                "kind": "call"
+              },
+              {
+                "from": "fixtures/navigation/core/b.ts",
+                "to": "fixtures/navigation/core/a.ts",
+                "kind": "call"
+              }
+            ]
+          }
+        ],
+        "unresolved": {
+          "graph": 3,
+          "nonliteralDynamic": 1,
+          "missingScoped": 0,
+          "namedImports": 0,
+          "ambiguousNamedSites": 0,
+          "unmodeledNamedSites": 0
+        }
+      }
+    },
+    {
+      "label": "symbolImpact",
+      "commandCountPerRun": 1,
+      "repeatCount": 3,
+      "identicalBytes": true,
+      "runs": [
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "impact",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "fixtures/navigation/core/a.ts#run@39"
+          ],
+          "elapsedMs": 149.954,
+          "exit": 0,
+          "stdoutBytes": 3764,
+          "stderrBytes": 388,
+          "stdoutSha256": "f92860e0335e2bd0ae7debf0ee66fd25af9a836f189b06d3564d17828f62dd51"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "impact",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "fixtures/navigation/core/a.ts#run@39"
+          ],
+          "elapsedMs": 206.981,
+          "exit": 0,
+          "stdoutBytes": 3764,
+          "stderrBytes": 388,
+          "stdoutSha256": "f92860e0335e2bd0ae7debf0ee66fd25af9a836f189b06d3564d17828f62dd51"
+        },
+        {
+          "command": [
+            "deno",
+            "task",
+            "semantic",
+            "impact",
+            "--project",
+            ".",
+            "--config",
+            "fixtures/navigation/config.json",
+            "--ref",
+            "a175c4fd09e597dce9107884e84efc9b8c3cf0f1",
+            "--query",
+            "fixtures/navigation/core/a.ts#run@39"
+          ],
+          "elapsedMs": 148.146,
+          "exit": 0,
+          "stdoutBytes": 3764,
+          "stderrBytes": 388,
+          "stdoutSha256": "f92860e0335e2bd0ae7debf0ee66fd25af9a836f189b06d3564d17828f62dd51"
+        }
+      ],
+      "observations": {
+        "mode": "symbol",
+        "counts": {
+          "dependents": 6,
+          "candidateTests": 1
+        },
+        "omitted": {
+          "dependents": 0,
+          "candidateTests": 0
+        },
+        "dependents": [
+          {
+            "node": "fixtures/navigation/core/b.ts",
+            "distance": 1
+          },
+          {
+            "node": "fixtures/navigation/core/b.ts#run@39",
+            "distance": 1
+          },
+          {
+            "node": "fixtures/navigation/core/a.ts",
+            "distance": 2
+          },
+          {
+            "node": "fixtures/navigation/core/entry.ts",
+            "distance": 2
+          },
+          {
+            "node": "fixtures/navigation/core/entry.ts#entry@41",
+            "distance": 2
+          },
+          {
+            "node": "fixtures/navigation/tests/cycle.test.ts",
+            "distance": 3
+          }
+        ],
+        "candidateTests": [
+          {
+            "node": "fixtures/navigation/tests/cycle.test.ts",
+            "path": "fixtures/navigation/tests/cycle.test.ts",
+            "distance": 3,
+            "witness": [
+              {
+                "from": "fixtures/navigation/tests/cycle.test.ts",
+                "to": "fixtures/navigation/core/entry.ts#entry@41",
+                "path": "fixtures/navigation/tests/cycle.test.ts",
+                "line": 3,
+                "kind": "call"
+              },
+              {
+                "from": "fixtures/navigation/core/entry.ts#entry@41",
+                "to": "fixtures/navigation/core/b.ts#run@39",
+                "path": "fixtures/navigation/core/entry.ts",
+                "line": 3,
+                "kind": "call"
+              },
+              {
+                "from": "fixtures/navigation/core/b.ts#run@39",
+                "to": "fixtures/navigation/core/a.ts#run@39",
+                "path": "fixtures/navigation/core/b.ts",
+                "line": 3,
+                "kind": "call"
+              }
+            ]
+          }
+        ],
+        "unresolved": {
+          "graph": 3,
+          "nonliteralDynamic": 1,
+          "missingScoped": 0,
+          "namedImports": 0,
+          "ambiguousNamedSites": 0,
+          "unmodeledNamedSites": 0
+        }
+      }
+    }
+  ],
+  "firstCheckIssues": [
+    {
+      "ticket": "ARCH-22",
+      "test": "navigation bounds Unicode",
+      "firstResult": "12 passed, 1 failed",
+      "cause": "Fixture used non-ASCII source paths which are outside the existing configured ASCII scope; did not test supported identifiers.",
+      "correction": "Changed paths to ASCII and used Unicode identifiers and signature parameter names. No scope or analyzer change.",
+      "reworkCount": 1
+    }
+  ],
+  "ci": "not run locally; existing Draft PR update and hosted checks are parent follow-up",
+  "limitations": [
+    "Frozen witness 1: the CLI calls a conditional expression selecting buildSymbolContext or buildContext. Compiler graph resolves the tests direct call and the CLI named reference, not a direct canonical CLI call. No fabricated edge.",
+    "Existing analyzer restricts ASCII source paths; Unicode identifiers/signatures remain supported.",
+    "Candidate test names and graph witnesses are search evidence, not coverage.",
+    "Three repeats here are functional CLI checks, not the ARCH-24 utility comparison."
+  ],
+  "finishedUtc": "2026-12-28T23:22:16.740458+00:00",
+  "elapsedWallSecondsFromRecordedStart": 219.74,
+  "plantoolAcceptance": {
+    "ARCH-21": "todo (parent not completed)",
+    "ARCH-22": {
+      "status": "done",
+      "acceptanceMet": 3,
+      "acceptanceTotal": 3,
+      "sourceCommit": "bdb1f2bf0dc9720d2cd8348cdcc245cf0561ad04"
+    },
+    "ARCH-23": {
+      "status": "done",
+      "acceptanceMet": 3,
+      "acceptanceTotal": 3,
+      "sourceCommit": "a175c4fd09e597dce9107884e84efc9b8c3cf0f1"
+    },
+    "ARCH-24": "todo; next bounded evaluation, not closed by this round"
+  },
+  "workflowCorrections": [
+    "ARCH-21 was in_planning, transitioned to todo to make seeded child work ready.",
+    "Plantool claim needed existing writable HOME and done needed explicit PLANTOOL_AGENT; resolved without source modification."
+  ]
+}

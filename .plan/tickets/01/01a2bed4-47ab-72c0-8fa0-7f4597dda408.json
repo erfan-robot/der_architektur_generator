@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bed4-47ab-72c0-8fa0-7f4597dda408",
+  "number": 22,
+  "title": "Add bounded exact-ID and deterministic symbol search/inspect CLI",
+  "kind": "task",
+  "description": "ARCH22 seed: exact graph ID, qualified symbol, bounded stable name lookup, disambiguation, path/kind/signature/line and direct resolved sites. No guess for ambiguity, no default graph change. Tests mixed JS/TS and Unicode output.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2bed4-4754-7208-b265-b60e5fb40bd0",
+  "why": "Avoid manually searching for the right seed module.",
+  "acceptance": [
+    {
+      "text": "Exact symbol lookup and ambiguity fixture pass",
+      "met": true
+    },
+    {
+      "text": "stable bounded structured results",
+      "met": true
+    },
+    {
+      "text": "CLI and native regression checks.",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T22:45:12.747Z",
+  "updatedAt": "2026-12-28T23:20:37.520Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact-ID/name find and inspect; verified semantic tests and frozen CLI queries; compatibility and suite evidence recorded separately.",
+    "changedFiles": [
+      "README.md",
+      "bin/semantic.ts",
+      "src/navigation.ts",
+      "tests/semantic.test.ts"
+    ],
+    "commits": [
+      "bdb1f2bf0dc9720d2cd8348cdcc245cf0561ad04"
+    ]
+  },
+  "completedAt": "2026-12-28T23:20:37.520Z"
+}

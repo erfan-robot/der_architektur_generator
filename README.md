@@ -193,3 +193,45 @@ The context output is local and is not included in public graph artifacts.
 `deno task semantic:measure:symbol /path/to/mimico_active_ragdoll` runs the frozen
 RAG100 case three times per mode and independently checks seven exact source
 witnesses. See [seed and evaluation plan](docs/SYMBOL-CONTEXT-SEED.md).
+
+### Deterministic symbol navigation (experimental)
+
+```sh
+deno task semantic find --project . --config architecture.config.json --query buildSymbolContext
+deno task semantic find --project . --config architecture.config.json --query Context --match contains --limit 10
+deno task semantic inspect --project . --config architecture.config.json --query 'src/symbol-context.ts#buildSymbolContext' --budget 24000
+```
+
+Search is case-sensitive and exact by default. Fully qualified names use
+`path#name`; canonical IDs additionally include the revision-local character
+offset returned in `matches[].id`. Explicit `--match contains` ranks exact
+names first, then prefixes, then other substrings, with ID tie breaks.
+Inspection accepts only exact matches. Ambiguity returns a list without choosing
+a target, even under tight limits. A unique inspected declaration includes
+incoming/outgoing resolved calls and named-import uses where attributable.
+The separate JSON response reports counts and omissions; defaults are 50
+entries per list and 24,000 UTF-8 bytes including the final newline.
+Query results are static evidence, not exhaustive runtime dispatch; IDs must
+be used with the same revision. Named-import references and actual calls are
+different evidence types (notably conditional callees and overloads).
+
+### Reverse impact and test candidates (experimental)
+
+```sh
+deno task semantic impact --project . --config architecture.config.json --query src/symbol-context.ts --limit 20
+deno task semantic impact --project . --config architecture.config.json --query 'src/symbol-context.ts#buildSymbolContext@2109' --ref b3d82595bd81c08adeb2b869f5db0f0bf5524cf4
+```
+
+Supply an exact scoped source path or a canonical ID returned by `find` at
+the same revision. File mode follows file dependencies; symbol mode follows
+compiler-resolved calls and unambiguous named uses without promoting the
+query to broad file-level dependencies. Each result includes a shortest
+reverse distance and directed witness chain from dependent back to the seed.
+Cycles terminate; equal-distance choices are deterministic. Test candidates are
+distinct connected files with conventional `*.test.ts`, `*_test.ts`,
+`*.spec.ts` or similar JS/TS test filenames (not every helper in a test
+directory). Candidate tests receive budget priority, but both lists report
+all reachable counts and any omitted entries. The command does not run tests
+or modify source. Dynamic, external and unsupported references are incomplete;
+this search aid does not establish affected runtime behavior or replace the
+full test suite.

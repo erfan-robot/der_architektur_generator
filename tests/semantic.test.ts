@@ -2,6 +2,8 @@ import { parseConfig } from "../mod.ts";
 import { analyzeTypeScript } from "../src/typescript/analyze.ts";
 import { buildContext } from "../src/context.ts";
 import { buildSymbolContext } from "../src/symbol-context.ts";
+import { navigateSymbols } from "../src/navigation.ts";
+import { reverseImpact } from "../src/impact.ts";
 const config = parseConfig({
   schemaVersion: 1,
   name: "Fixture",
@@ -507,5 +509,418 @@ Deno.test("symbol context explicitly omits oversized call sections without trunc
   assert(
     new TextEncoder().encode(JSON.stringify(p)).length <= 2200,
     "over budget",
+  );
+});
+
+Deno.test("navigation exact IDs and qualified names resolve aliases without guessing duplicates", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Navigation",
+    roots: [{ path: "src", mode: "module", module: "src" }],
+  });
+  const inputs = [
+    {
+      path: "src/a.ts",
+      text:
+        "export function run(n:number){return n;}\nexport interface Shape {x:number}",
+    },
+    {
+      path: "src/b.ts",
+      text:
+        "export function run(){return 2;}\nexport function Run(){return 3;}",
+    },
+    { path: "src/barrel.ts", text: 'export {run, type Shape} from "./a.ts";' },
+    {
+      path: "src/caller.mjs",
+      text:
+        'import { run as alias } from "./barrel.ts";\nexport function caller(){alias(1);const f=alias;function shadow(alias){alias(2);}}',
+    },
+    {
+      path: "src/use.ts",
+      text:
+        'import {type Shape as S} from "./a.ts";\nconst x:S={x:1};\nconst file="./a.ts";import(file);',
+    },
+  ];
+  const query = (
+    name: string,
+    command: "inspect" | "find" = "inspect",
+    match: "exact" | "contains" = "exact",
+    reverse = false,
+  ) =>
+    navigateSymbols(
+      analyzeTypeScript(
+        reverse ? [...inputs].reverse() : inputs,
+        conf,
+        undefined,
+        { symbolSites: true },
+      ),
+      {
+        command,
+        query: name,
+        match,
+        revision: "a".repeat(40),
+        budget: 24000,
+        limit: 50,
+      },
+    );
+  const ambiguous = query("run");
+  assert(
+    ambiguous.status === "ambiguous" && ambiguous.matches.length === 2,
+    "same-name ambiguity lost",
+  );
+  assert(
+    ambiguous.sites.length === 0 && ambiguous.calls.length === 0,
+    "arbitrary target",
+  );
+  const a = query("src/a.ts#run");
+  assert(
+    a.status === "matched" && a.matches.length === 1,
+    "qualified resolution",
+  );
+  assert(
+    a.matches[0].path === "src/a.ts" && a.matches[0].line === 1 &&
+      a.matches[0].kind === "function" &&
+      a.matches[0].signature.includes("n: number"),
+    "declaration metadata missing",
+  );
+  assert(
+    JSON.stringify(a.calls) === JSON.stringify(query(a.matches[0].id).calls),
+    "ID mismatch",
+  );
+  assert(
+    a.calls.some((c) =>
+      c.path === "src/caller.mjs" && c.to === a.matches[0].id
+    ),
+    "alias call missing",
+  );
+  assert(
+    a.sites.length === 3 &&
+      a.sites.every((s) =>
+        s.local === "alias" && s.viaPath === "src/barrel.ts"
+      ),
+    "alias or shadow sites wrong",
+  );
+  assert(query("src/b.ts#run").sites.length === 0, "unrelated name attributed");
+  assert(
+    query("Run").matches.length === 1 && query("RUN").status === "not-found",
+    "case insensitive",
+  );
+  assert(
+    query("ru", "find").status === "not-found",
+    "implicit substring search",
+  );
+  assert(
+    query("ru", "find", "contains").matches.length === 2,
+    "explicit substring",
+  );
+  const type = query("Shape");
+  assert(
+    type.sites.some((s) => s.typeOnly && s.kind === "reference"),
+    "type use missing",
+  );
+  assert(a.unresolved.graph > 0, "unknown references hidden");
+  assert(
+    JSON.stringify(a) ===
+      JSON.stringify(query("src/a.ts#run", "inspect", "exact", true)),
+    "nondeterministic",
+  );
+});
+
+Deno.test("navigation bounds Unicode and admits no partial or arbitrary results", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Unicode",
+    roots: [{ path: "src", mode: "module", module: "src" }],
+  });
+  const inputs = Array.from({ length: 22 }, (_, i) => ({
+    path: "src/file" + i + ".ts",
+    text: "export function prüfen(" + "ä".repeat(30) + ":number){}",
+  }));
+  const graph = analyzeTypeScript(inputs, conf, undefined, {
+    symbolSites: true,
+  });
+  const result = navigateSymbols(graph, {
+    command: "inspect",
+    query: "prüfen",
+    match: "exact",
+    revision: "a".repeat(40),
+    budget: 1200,
+    limit: 2,
+  });
+  assert(
+    result.status === "ambiguous" && result.counts.matches === 22,
+    "ambiguity not preserved under budget",
+  );
+  assert(
+    result.matches.length <= 2 &&
+      result.omitted.matches === 22 - result.matches.length,
+    "limit count",
+  );
+  assert(
+    new TextEncoder().encode(JSON.stringify(result) + "\n").length <= 1200,
+    "UTF-8 budget",
+  );
+  assert(
+    result.matches.every((s) => graph.symbols?.some((x) => x.id === s.id)),
+    "truncated entry",
+  );
+  const ample = navigateSymbols(graph, {
+    command: "find",
+    query: "prüfen",
+    match: "exact",
+    revision: "a".repeat(40),
+    budget: 24000,
+    limit: 2,
+  });
+  assert(
+    ample.matches.length === 2 && ample.omitted.matches === 20,
+    "explicit count limit",
+  );
+  let rejected = false;
+  try {
+    navigateSymbols(graph, {
+      command: "find",
+      query: "prüfen",
+      match: "exact",
+      revision: "a".repeat(40),
+      budget: 100,
+      limit: 2,
+    });
+  } catch {
+    rejected = true;
+  }
+  assert(rejected, "invalid budget accepted");
+});
+
+Deno.test("navigation never attributes ambiguous overload named sites to an exact declaration ID", () => {
+  const conf = parseConfig({
+    schemaVersion: 1,
+    name: "Overloads",
+    roots: [{ path: "src", mode: "module", module: "src" }],
+  });
+  const inputs = [
+    {
+      path: "src/a.ts",
+      text:
+        "export function run(x:number):number; export function run(x:string):string; export function run(x:number|string):number|string{return x;}",
+    },
+    { path: "src/b.ts", text: 'import {run} from "./a.ts";run(1);run("a");' },
+  ];
+  const graph = analyzeTypeScript(inputs, conf, undefined, {
+    symbolSites: true,
+  });
+  const opts = {
+    command: "inspect" as const,
+    match: "exact" as const,
+    revision: "a".repeat(40),
+    budget: 24000,
+    limit: 50,
+  };
+  const found = navigateSymbols(graph, { ...opts, query: "src/a.ts#run" });
+  assert(
+    found.status === "ambiguous" && found.matches.length === 3,
+    "overload ambiguity",
+  );
+  const exact = navigateSymbols(graph, { ...opts, query: found.matches[0].id });
+  assert(
+    exact.status === "matched" && exact.sites.length === 0 &&
+      exact.unresolved.ambiguousNamedSites > 0,
+    "ambiguous uses misattributed",
+  );
+  assert(
+    exact.calls.every((c) =>
+      c.from === found.matches[0].id || c.to === found.matches[0].id
+    ),
+    "unrelated calls",
+  );
+});
+
+const navigationPrefix = "fixtures/navigation/";
+const navigationPaths = [
+  "core/a.ts",
+  "core/b.ts",
+  "core/entry.ts",
+  "tests/cycle.test.ts",
+];
+const impactConfig = parseConfig({
+  schemaVersion: 1,
+  name: "Impact",
+  roots: [{ path: "fixtures/navigation", mode: "children" }],
+});
+const impactSources = await Promise.all(navigationPaths.map(async (path) => ({
+  path: navigationPrefix + path,
+  text: await Deno.readTextFile(
+    new URL("../" + navigationPrefix + path, import.meta.url),
+  ),
+})));
+const impactGraph = () =>
+  analyzeTypeScript(impactSources, impactConfig, undefined, {
+    symbolSites: true,
+  });
+const impactOptions = { revision: "a".repeat(40), budget: 24000, limit: 100 };
+
+Deno.test("file impact finds shortest direct and transitive paths across a cycle with test evidence", () => {
+  const graph = impactGraph();
+  const seed = navigationPrefix + "core/a.ts";
+  const result = reverseImpact(graph, { ...impactOptions, query: seed });
+  assert(
+    result.mode === "file" && result.counts.dependents === 3,
+    "cycle or unrelated nodes",
+  );
+  assert(
+    result.dependents.some((x) =>
+      x.node === navigationPrefix + "core/b.ts" && x.distance === 1
+    ),
+    "missing direct dependency",
+  );
+  assert(
+    result.dependents.some((x) =>
+      x.node === navigationPrefix + "core/entry.ts" && x.distance === 2
+    ),
+    "missing transitive dependency",
+  );
+  assert(
+    result.candidateTests.length === 1 &&
+      result.candidateTests[0].path ===
+        navigationPrefix + "tests/cycle.test.ts" &&
+      result.candidateTests[0].distance === 3,
+    "test witness missing",
+  );
+  for (const entry of [...result.dependents, ...result.candidateTests]) {
+    assert(
+      entry.witness.length === entry.distance &&
+        entry.witness[0].from === entry.node &&
+        entry.witness.at(-1)?.to === seed,
+      "broken witness",
+    );
+    assert(
+      entry.witness.every((e, i) =>
+        graph.edges.some((g) =>
+          g.from === e.from && g.to === e.to && g.kind === e.kind
+        ) && (i === 0 || entry.witness[i - 1].to === e.from)
+      ),
+      "fabricated edge",
+    );
+  }
+  assert(result.unresolved.nonliteralDynamic === 1, "dynamic unknown lost");
+  assert(
+    JSON.stringify(result) ===
+      JSON.stringify(
+        reverseImpact(
+          analyzeTypeScript(
+            [...impactSources].reverse(),
+            impactConfig,
+            undefined,
+            { symbolSites: true },
+          ),
+          { ...impactOptions, query: seed },
+        ),
+      ),
+    "unstable",
+  );
+});
+
+Deno.test("symbol impact follows resolved calls and named uses, never guesses unqualified seeds", () => {
+  const graph = impactGraph();
+  const a = graph.symbols!.find((s) =>
+    s.path === navigationPrefix + "core/a.ts" && s.name === "run"
+  )!;
+  const b = graph.symbols!.find((s) =>
+    s.path === navigationPrefix + "core/b.ts" && s.name === "run"
+  )!;
+  const result = reverseImpact(graph, { ...impactOptions, query: a.id });
+  assert(
+    result.mode === "symbol" &&
+      result.dependents.some((x) =>
+        x.node === b.id && x.distance === 1 && x.witness[0].kind === "call"
+      ),
+    "symbol cycle direct call",
+  );
+  assert(
+    result.dependents.some((x) =>
+      x.node.includes("#entry@") && x.distance === 2
+    ),
+    "symbol transitive",
+  );
+  assert(
+    result.candidateTests.length === 1 &&
+      result.candidateTests[0].path ===
+        navigationPrefix + "tests/cycle.test.ts",
+    "symbol test witness",
+  );
+  assert(
+    !result.dependents.some((x) =>
+      x.node === a.id || x.node.includes("#late@")
+    ),
+    "cycle seed or unrelated function reported",
+  );
+  for (const entry of result.dependents) {
+    assert(
+      entry.witness.at(-1)?.to === a.id &&
+        entry.witness.every((edge, i) =>
+          i === 0 || entry.witness[i - 1].to === edge.from
+        ),
+      "witness chain broken",
+    );
+    assert(
+      entry.witness.every((edge) =>
+        edge.kind === "call"
+          ? graph.calls!.some((c) =>
+            c.from === edge.from && c.to === edge.to && c.path === edge.path &&
+            c.line === edge.line
+          )
+          : graph.symbolSites!.some((s) =>
+            s.owner === edge.from &&
+            s.targetPath + "#" + s.symbol ===
+              graph.symbols!.find((g) => g.id === edge.to)?.path + "#" +
+                graph.symbols!.find((g) => g.id === edge.to)?.name &&
+            s.path === edge.path && s.startLine === edge.line &&
+            "named-" + s.kind === edge.kind
+          )
+      ),
+      "unproven symbol edge",
+    );
+  }
+  assert(
+    reverseImpact(graph, { ...impactOptions, query: "run" }).mode ===
+      "not-found",
+    "ambiguous name accepted as seed",
+  );
+});
+
+Deno.test("impact byte limit and result limit preserve candidate omission counts and whole evidence", () => {
+  const graph = impactGraph();
+  const query = navigationPrefix + "core/a.ts";
+  const result = reverseImpact(graph, {
+    ...impactOptions,
+    query,
+    budget: 1024,
+    limit: 1,
+  });
+  assert(
+    new TextEncoder().encode(JSON.stringify(result) + "\n").length <= 1024,
+    "over budget",
+  );
+  assert(
+    result.counts.dependents === 3 &&
+      result.omitted.dependents === 3 - result.dependents.length &&
+      result.counts.candidateTests === 1 &&
+      result.omitted.candidateTests === 1 - result.candidateTests.length,
+    "missing omission counts",
+  );
+  assert(
+    result.dependents.length <= 1 && result.candidateTests.length <= 1,
+    "limit not honored",
+  );
+  assert(
+    result.dependents.every((d) => d.witness.length === d.distance) &&
+      result.candidateTests.every((d) => d.witness.length === d.distance),
+    "partial witness",
+  );
+  const noBudget = reverseImpact(graph, { ...impactOptions, query, limit: 1 });
+  assert(
+    noBudget.dependents.length === 1 && noBudget.candidateTests.length === 1 &&
+      noBudget.omitted.dependents === 2,
+    "limit only",
   );
 });
