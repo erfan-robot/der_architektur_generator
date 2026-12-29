@@ -5,7 +5,7 @@
   "title": "Compare revision-bound quality reports and classify new/fixed/existing findings",
   "kind": "task",
   "description": "Reuse immutable Git read pipeline, resolve two exact commit SHAs using same scoped config/remapped rules, compare stable identities/counts rather than absolute line alone. Document limitations for duplicate findings, renames, moved lines and changed config. If output truncated, coverage unknown or source unsupported, report partial comparison, not zero new issues.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,19 +14,19 @@
   "acceptance": [
     {
       "text": "Paired synthetic Git revisions classify additions/resolutions/unchanged without line-shift false positives",
-      "met": false
+      "met": true
     },
     {
       "text": "Both exact revisions and policy identity retained",
-      "met": false
+      "met": true
     },
     {
       "text": "Duplicate, move/rename, capped/incomplete findings tested",
-      "met": false
+      "met": true
     },
     {
       "text": "Existing quality CLI and outputs remain unchanged",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -38,5 +38,16 @@
     "tests/quality.test.ts"
   ],
   "createdAt": "2026-12-29T05:04:38.000Z",
-  "updatedAt": "2026-12-29T05:04:38.000Z"
+  "updatedAt": "2026-12-29T05:17:36.428Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Revision-bound advisory delta implemented with path-local source-line anchors and duplicate multisets. Renames and changed line text remain conservative removal/addition; coverage truncation, incomplete references and root configuration changes mark observed results partial. Existing CLI unaffected.",
+    "verifiedBy": "deno task test (11); deno task semantic:test (23); deno task plan validate",
+    "changedFiles": [
+      "src/quality-delta.ts",
+      "tests/quality.test.ts",
+      "README.md"
+    ]
+  },
+  "completedAt": "2026-12-29T05:17:36.428Z"
 }

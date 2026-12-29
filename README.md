@@ -172,6 +172,32 @@ separately checksummed and refuses to overwrite user edits. Generated reports
 contain project metadata and source paths: publish only for authorized public
 projects; keep private projects' reports local.
 
+### Revision-bound quality delta (library API)
+
+`compareGitQuality(project, baseRef, headRef, config, language)` from
+`src/quality-delta.ts` compares two immutable commits with one explicitly
+supplied, parsed configuration and the same analyzer process. It returns both
+resolved commit IDs and a SHA-256 identity of the common configuration, check
+definitions and matching version. It does not write files or invoke project
+code; the existing single-revision report/CLI is unchanged.
+
+Observed results contain added, fixed and matched base/head findings. Match
+module/file findings by name/path and rule, and line findings by rule, same path
+and trimmed source line, independent of absolute line number. Counts of
+duplicate anchors are preserved; their pairing is deterministic, not a proof of
+individual occurrence identity. Same-file moved lines can match; changed source
+lines, moves across paths and renames are conservatively represented as removed
+plus added. A file-level metric may change value without becoming a new finding;
+both values remain available in the matched pair.
+
+If either side truncates findings, lacks check coverage, has unresolved
+dependency references or has a changed committed Deno config, the comparison is
+partial. Observed additions/removals are then candidates, not definitive
+new/fixed findings. No overall clean verdict or quality score is produced. Only
+supported static checks in the specified scope are compared; no dynamic
+dependency or semantic correctness guarantee. Source lines used as matching
+anchors are not emitted. A read-only PR-facing command is planned separately.
+
 ## Source and trust boundaries
 
 Only regular, tracked `.gd`, `.tscn` and `.tres` blobs under explicit roots at

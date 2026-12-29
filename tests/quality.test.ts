@@ -178,3 +178,128 @@ Deno.test("Godot file-span smell excludes scene/resource files and does not pret
     "one long script, no function inference",
   );
 });
+
+Deno.test("immutable paired Git quality delta handles shifts, duplicate anchors, additions and resolutions", async () => {
+  const { compareGitQuality } = await import("../src/quality-delta.ts");
+  const { parseConfig } = await import("../src/config.ts");
+  const dir = await Deno.makeTempDir();
+  const git = async (...args: string[]) => {
+    const r = await new Deno.Command("git", { args: ["-C", dir, ...args] })
+      .output();
+    if (!r.success) throw Error(new TextDecoder().decode(r.stderr));
+    return new TextDecoder().decode(r.stdout).trim();
+  };
+  try {
+    await git("init");
+    await git("config", "user.name", "Delta fixture");
+    await git("config", "user.email", "fixture@example.invalid");
+    await Deno.mkdir(dir + "/src");
+    const file = dir + "/src/a.ts";
+    await Deno.writeTextFile(
+      file,
+      "export function f(x: any) { return x; }\nexport function g(x: any) { return x; }\nexport const x: any = 1;\nexport const y: any = 2;\n",
+    );
+    await Deno.writeTextFile(dir + "/src/old.ts", "export const q: any = 1;\n");
+    await git("add", ".");
+    await git("commit", "-m", "base");
+    const base = await git("rev-parse", "HEAD");
+    await Deno.writeTextFile(
+      file,
+      "// inserted\nexport function g(x: any) { return x; }\nexport function f(x: any) { return x; }\nexport const x: any = 1;\nexport const z: any = 3;\n",
+    );
+    await git("mv", "src/old.ts", "src/new.ts");
+    await git("add", ".");
+    await git("commit", "-m", "head");
+    const head = await git("rev-parse", "HEAD");
+    // Dirty worktree must have no effect.
+    await Deno.writeTextFile(file, "invalid syntax!");
+    const config = parseConfig({
+      schemaVersion: 1,
+      name: "Fixture",
+      roots: [{ path: "src", mode: "module", module: "src" }],
+    });
+    const delta = await compareGitQuality(
+      dir,
+      base,
+      head,
+      config,
+      "typescript",
+    );
+    ok(
+      delta.base.revision === base && delta.head.revision === head &&
+        /^[a-f0-9]{64}$/.test(delta.policyIdentity),
+      "revision and policy identity",
+    );
+    ok(delta.status === "complete", JSON.stringify(delta.partialReasons));
+    const { added, fixed, existing } = delta.observed;
+    ok(
+      existing.filter((p) => p.head.rule === "no-explicit-any").length === 3,
+      "three shifted/moved findings matched",
+    );
+    ok(
+      added.filter((f) => f.rule === "no-explicit-any").length === 2,
+      "new line and renamed file",
+    );
+    ok(
+      fixed.filter((f) => f.rule === "no-explicit-any").length === 2,
+      "removed line and old file",
+    );
+    ok(
+      !JSON.stringify(delta).includes("export const"),
+      "source contents not exposed",
+    );
+    ok(
+      JSON.stringify(delta) ===
+        JSON.stringify(
+          await compareGitQuality(dir, base, head, config, "typescript"),
+        ),
+      "deterministic delta",
+    );
+  } finally {
+    await Deno.remove(dir, { recursive: true });
+  }
+});
+
+Deno.test("delta matches duplicate anchors as a multiset and flags truncated or unsupported coverage", async () => {
+  const { compareQualitySnapshots } = await import("../src/quality-delta.ts");
+  const { parseConfig } = await import("../src/config.ts");
+  const config = parseConfig({
+    schemaVersion: 1,
+    name: "Fixture",
+    roots: [{ path: "a", mode: "module", module: "a" }],
+  });
+  const report = await makeQualityReport(
+    "Fixture",
+    revision,
+    graph,
+    godotQualityAdapter([{ path: "a/a.gd", text: "# fixture" }]),
+  );
+  const finding = (line: number) => ({
+    rule: "fixture-rule",
+    category: "lint" as const,
+    location: { path: "a/a.gd", line },
+  });
+  const a = {
+    report: {
+      ...report,
+      omittedFindings: 1,
+      findings: [finding(1), finding(2)],
+    },
+    sources: [{ path: "a/a.gd", text: "same\nsame\n" }],
+  };
+  const b = {
+    report: { ...report, revision: "b".repeat(40), findings: [finding(3)] },
+    sources: [{ path: "a/a.gd", text: "new\n\nsame\n" }],
+  };
+  const delta = await compareQualitySnapshots(a, b, config);
+  ok(
+    delta.observed.existing.length === 1 && delta.observed.fixed.length === 1,
+    "duplicate counts",
+  );
+  ok(
+    delta.status === "partial" &&
+      delta.partialReasons.some((r) => r.includes("truncated")) &&
+      delta.partialReasons.some((r) => r.includes("not-supported")),
+    "partial not clean",
+  );
+});

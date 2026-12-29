@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c03b-873b-7d8a-a69a-8900da0583e6",
+  "ticketId": "01a2c02f-a670-703e-ae1c-84b7c6431027",
+  "body": "Revision-bound advisory delta implemented with path-local source-line anchors and duplicate multisets. Renames and changed line text remain conservative removal/addition; coverage truncation, incomplete references and root configuration changes mark observed results partial. Existing CLI unaffected.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T05:17:36.443Z"
+}
