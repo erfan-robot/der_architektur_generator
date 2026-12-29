@@ -182,3 +182,34 @@ Deno.test("large graph fallback preserves full data export and accessible explan
     JSON.parse(out["architecture.json"]).topology.groups.length !== 51
   ) throw Error("Fallback lost evidence");
 });
+
+Deno.test("terminal cycle is not mislabeled as leaves", () => {
+  const config = parseConfig({
+    schemaVersion: 1,
+    name: "Terminal cycle",
+    roots: ["a", "b"].map((module) => ({
+      path: module,
+      mode: "module",
+      module,
+    })),
+  });
+  const graph = {
+    files: ["a", "b"].map((module) => ({
+      path: module + "/a.gd",
+      module,
+      className: null,
+      base: null,
+    })),
+    edges: [["a", "b"], ["b", "a"]].map(([a, b]) => ({
+      from: a + "/a.gd",
+      to: b + "/a.gd",
+      kind: "resource" as const,
+    })),
+    missingScopedReferences: [],
+  };
+  const svg =
+    generateArtifacts(graph, "e".repeat(40), config)["architecture.svg"];
+  if (!svg.includes("Basis / Endgruppen") || svg.includes("Basis / Leaves")) {
+    throw Error("A terminal cycle is not a leaf");
+  }
+});

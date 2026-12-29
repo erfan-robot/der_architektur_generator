@@ -18,7 +18,7 @@ Headless Chromium opened all three real generated HTML reports with no page or
 HTTP errors. It verified all nodes and edges, both dependency directions and
 counts, keyboard activation, detail navigation, a 180% zoom, narrow-screen
 scrolling, reset and fit. The standalone SVG remains script-free. No dependency
-or graph model change; local strict checks, 10 core/render and 16 semantic
+or graph model change; local strict checks, 11 core/render and 16 semantic
 tests, and the Pages build passed. Separate lint position probe also passed
 before this presentation-only change. The visible benefit is readability and
 navigation, not a claim of higher coding throughput.

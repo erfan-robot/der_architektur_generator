@@ -273,7 +273,13 @@ export function renderModuleSvg(
       x = first ? nodes.get(first)!.x + BOX_W / 2 : width / 2;
     return '<text x="' + round(x) +
       '" y="30" text-anchor="middle" fill="#a9bad0" font-size="13" font-weight="600">' +
-      (i === l.ranks.length - 1 ? "Basis / Leaves" : "Ebene " + (i + 1)) +
+      (i === l.ranks.length - 1
+        ? rank.every((c) =>
+            c.members.every((m) => topology.direct[m].length === 0)
+          )
+          ? "Basis / Leaves"
+          : "Basis / Endgruppen"
+        : "Ebene " + (i + 1)) +
       "</text>";
   }).join("");
   const content = topology.groups.map((m) => {
