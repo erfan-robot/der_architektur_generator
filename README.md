@@ -224,7 +224,25 @@ partial. Observed additions/removals are then candidates, not definitive
 new/fixed findings. No overall clean verdict or quality score is produced. Only
 supported static checks in the specified scope are compared; no dynamic
 dependency or semantic correctness guarantee. Source lines used as matching
-anchors are not emitted. A read-only PR-facing command is planned separately.
+anchors are not emitted. The read-only PR CLI accepts exact lowercase 40-character commit IDs already
+available in local Git, and one independently trusted configuration:
+
+```sh
+deno task quality:delta:godot --project . --config architecture.config.json --base BASE_SHA --head HEAD_SHA --godot-style editor-first-v1 --format markdown
+```
+
+For TypeScript/JavaScript run `deno task semantic:setup` first, then use
+`deno task quality:delta --language typescript` with the same base/head/config
+flags (without the Godot style flag). JSON is the default format. `--limit`
+sets 0–20 details per category (default 10); total counts and detail omission
+counts remain visible, and the output is bounded to 48 KiB. No project names,
+source snippets, raw diagnostic messages or exception text are printed. Paths
+and rule identifiers are sanitized and long paths abbreviated for local review.
+Findings and partial coverage return exit 0; invalid inputs or execution errors
+return 2 and no summary. No comments, gates or automatic publication.
+
+See [read-only public PR CI example](docs/quality-delta-ci.md) for a trusted
+analyzer pin and object-only analysis. It is not installed in consumer repos.
 
 ## Source and trust boundaries
 
