@@ -243,6 +243,8 @@ return 2 and no summary. No comments, gates or automatic publication.
 
 See [read-only public PR CI example](docs/quality-delta-ci.md) for a trusted
 analyzer pin and object-only analysis. It is not installed in consumer repos.
+The [public Cheetah pilot](docs/QUALITY-DELTA-PILOT.md) records measured
+coverage, runtime, limitations and the adoption recommendation.
 
 ## Source and trust boundaries
 
