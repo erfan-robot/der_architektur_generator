@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf6b-f448-7216-87a6-6cf9d1673ea2",
+  "number": 26,
+  "title": "Non-blocking revision-bound code quality view with analyzer adapters",
+  "kind": "feature",
+  "description": "Generate quality.json and quality.html separately from architecture/context. Shared versioned finding/coverage interface, TypeScript/JavaScript Deno builtin lint using immutable Git blobs, compiler AST function length/branching, generic module cycle/fan-out for TypeScript and Godot. No target execution/config/plugin, raw source snippets, automatic fixes, score or mandatory PR gate. Godot syntax/quality coverage explicitly partial, not TypeScript pretending to be GDScript. Include current own-project report and Godot fixture report in Pages. Stable output and focused tests, no consumer pin updates.",
+  "status": "in_progress",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "createdAt": "2026-12-29T01:30:52.872Z",
+  "updatedAt": "2026-12-29T01:31:11.314Z",
+  "why": "Owner wants a neutral early-warning overview of code quality, independent of agent throughput and without blocking unrelated PRs.",
+  "acceptance": [
+    {
+      "text": "Shared typed findings and explicit language/coverage with no raw code or false completeness",
+      "met": false
+    },
+    {
+      "text": "TypeScript lint and branch/size hotspots and Godot graph rules on immutable commit, no dependency additions",
+      "met": false
+    },
+    {
+      "text": "HTML/JSON separately generated, linked on Pages, no change to default context graph or checks",
+      "met": false
+    },
+    {
+      "text": "Deterministic fixtures, real report comparison and CI green",
+      "met": false
+    },
+    {
+      "text": "owner approval before merging",
+      "met": false
+    }
+  ],
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T01:31:11.283Z",
+    "expiresAt": "2026-12-29T02:31:11.283Z"
+  }
+}
