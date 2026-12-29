@@ -5,7 +5,7 @@
   "title": "Reusable server architecture role profile",
   "kind": "feature",
   "description": "Opt-in versioned role and dependency rules for TypeScript server projects with immutable Git source scope, local reports and advisory core I/O checks.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -39,6 +39,18 @@
     "docs/SERVER-ARCHITECTURE.md"
   ],
   "createdAt": "2026-12-29T17:10:21.747Z",
-  "updatedAt": "2026-12-29T17:10:29.654Z",
-  "why": "Share stable architecture decisions across independent server repositories rather than duplicated project rules."
+  "updatedAt": "2026-12-29T17:14:24.712Z",
+  "why": "Share stable architecture decisions across independent server repositories rather than duplicated project rules.",
+  "assignee": null,
+  "outcome": {
+    "summary": "Versioned server role policy and quality hints verified; PR 7 merged and exact Main CI/Pages succeeded.",
+    "verifiedBy": "41 local tests; CI 52571824081; Main 52572168902 and 52572168893.",
+    "changedFiles": [
+      "src/config.ts",
+      "src/server-profile.ts",
+      "src/typescript/server-quality.ts",
+      "docs/SERVER-ARCHITECTURE.md"
+    ]
+  },
+  "completedAt": "2026-12-29T17:14:24.712Z"
 }
