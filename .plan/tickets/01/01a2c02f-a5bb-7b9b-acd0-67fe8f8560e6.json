@@ -5,7 +5,7 @@
   "title": "Advisory pull-request quality delta and Godot style checks",
   "kind": "feature",
   "description": "Extend existing revision-bound quality report with opt-in deterministic policy and base/head delta, concise PR feedback, no auto-fixes or blanket lint gate. Use generic Godot fixtures, no private game examples. Existing default quality output stays compatible.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,22 +14,28 @@
   "acceptance": [
     {
       "text": "Base/head difference reliable and deterministic",
-      "met": false
+      "met": true
     },
     {
       "text": "Limited Godot style and editor-first advisories with explicit coverage",
-      "met": false
+      "met": true
     },
     {
       "text": "Concise read-only PR output and reproducible fixture tests",
-      "met": false
+      "met": true
     },
     {
       "text": "Pilot verified without default blocking or unapproved consumer updates",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-29T05:04:37.819Z",
-  "updatedAt": "2026-12-29T05:04:37.819Z"
+  "updatedAt": "2026-12-29T09:21:05.328Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "ARCH28–31 complete. Deterministic bounded PR comparison, opt-in Godot style hints, reproducible tests and public pilot; exact upstream main CI and Pages green. Advisory only; no automatic blocking or broad rollout.",
+    "verifiedBy": "docs/QUALITY-DELTA-PILOT.md; exact main f748c9427ef368aace5663163278c7ff6f32348f"
+  },
+  "completedAt": "2026-12-29T09:21:05.328Z"
 }

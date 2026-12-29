@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c11a-713c-7942-b794-fba66af3c0b2",
+  "ticketId": "01a2c02f-a5bb-7b9b-acd0-67fe8f8560e6",
+  "body": "ARCH28–31 complete. Deterministic bounded PR comparison, opt-in Godot style hints, reproducible tests and public pilot; exact upstream main CI and Pages green. Advisory only; no automatic blocking or broad rollout.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T09:21:05.340Z"
+}

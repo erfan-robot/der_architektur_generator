@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c11a-39f1-7674-b1f9-82336af8ce87",
+  "ticketId": "01a2c02f-a84c-7964-a9df-e8ce5bd25c35",
+  "body": "Pilot report reviewed; owner approved exact PR6 and optional adoption in one intended Godot project. Main Deno and Pages checks green, published roadmap revision verified. Keep advisory optional, no automatic blocking or broad rollout.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T09:20:51.185Z"
+}
