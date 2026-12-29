@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf2b-4983-7616-914b-1e5d24e52a2a",
+  "ticketId": "01a2bed4-4754-7208-b265-b60e5fb40bd0",
+  "body": "ARCH22–24 complete. Bounded deterministic find/inspect/impact; frozen check 9/10 (conditional CLI callee reference only), 5 queries x3 identical; legacy graph and contexts byte-identical. Exact report head d5b10882ecbd4c70356dfc9fc6c91e4bc676fb2a CI52415868518 success. Draft PR3 only; no consumer updates or main merge.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T00:20:14.851Z"
+}
