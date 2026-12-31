@@ -4,17 +4,181 @@
     {
       "id": "resumable-long-process",
       "title": "Make expensive or long-running processes resumable",
-      "tags": ["planning", "recovery"],
+      "tags": [
+        "planning",
+        "recovery"
+      ],
       "appliesWhen": {
-        "anyOf": ["expensive", "long-running"],
-        "noneOf": ["trivial-short"]
+        "anyOf": [
+          "expensive",
+          "long-running"
+        ],
+        "noneOf": [
+          "trivial-short"
+        ]
       },
       "result": "Consider independent steps, or a minimum number of meaningful serialized checkpoints, so that recovery does not recompute completed work.",
       "check": "Interrupt the process after a completed step, restart it, and confirm that the completed work is reused."
+    },
+    {
+      "id": "godot-authored-dependencies",
+      "title": "Prefer inspectable authored dependencies in fixed scenes",
+      "tags": [
+        "godot",
+        "core",
+        "editor",
+        "dependencies"
+      ],
+      "appliesWhen": {
+        "anyOf": [
+          "godot-authored-dependencies"
+        ],
+        "noneOf": [
+          "godot-runtime-composition-only"
+        ]
+      },
+      "result": "For fixed scene structure, prefer serialized scenes and typed @export references for node/resource dependencies; use an explicit NodePath or initialization contract where appropriate and group internal exported links separately in the Inspector if useful. Keep legitimate preloads, globals, direct links and dynamic composition where they fit; do not require all dependencies to be editor-wired.",
+      "check": "Inspect the saved scene and Inspector or documented initialization path, verify required references resolve with the expected type, and exercise an ordinary instance plus relevant missing-reference or runtime-wiring cases."
+    },
+    {
+      "id": "godot-instance-resource-ownership",
+      "title": "Isolate mutable resources by instance ownership",
+      "tags": [
+        "godot",
+        "core",
+        "resources",
+        "ownership"
+      ],
+      "appliesWhen": {
+        "anyOf": [
+          "godot-instance-mutable-resource"
+        ],
+        "noneOf": [
+          "godot-immutable-resource-only"
+        ]
+      },
+      "result": "Give each independent instance its own mutable resource state using appropriate per-instance creation or duplication; intentionally shared immutable resources may remain shared. Duplicate nested resources only where mutation actually requires isolation, rather than copying all resources by default.",
+      "check": "Create two instances from the same authored source, mutate the relevant resource and any actually mutable nested state in one, confirm the other is unchanged, and verify deliberately shared immutable data remains unmodified."
+    },
+    {
+      "id": "godot-observable-state-transition",
+      "title": "Express meaningful state transitions with an explicit notification contract",
+      "tags": [
+        "godot",
+        "core",
+        "state",
+        "signals"
+      ],
+      "appliesWhen": {
+        "anyOf": [
+          "godot-observable-state-transition"
+        ],
+        "noneOf": [
+          "godot-local-state-only"
+        ]
+      },
+      "result": "Express meaningful externally observed state changes through a setter or defined command with a signal contract whose payload and ordering accurately describe the change. Specify when the observer sees committed state and whether a no-op notifies. Local simple updates and stable direct calls remain appropriate; do not force signals or setters on every assignment.",
+      "check": "Exercise an actual transition and the intended no-op or repeat behavior; observe the documented signal count, exact arguments and state visible to receivers at the specified time."
+    },
+    {
+      "id": "godot-activatable-component",
+      "title": "Use explicit lifecycle transitions for optionally activatable components",
+      "tags": [
+        "godot",
+        "optional",
+        "lifecycle",
+        "components"
+      ],
+      "appliesWhen": {
+        "anyOf": [
+          "godot-explicit-activation-lifecycle"
+        ],
+        "noneOf": [
+          "godot-simple-node-no-activation"
+        ]
+      },
+      "result": "Where controlled lifecycle is needed, offer explicit activate/deactivate transitions independent of _ready; derived classes may own _ready without a required super._ready call. Disable relevant initial processing/input in derived _ready until activated; let each component opt into applicable process/input/hooks. Specify state and hook ordering, run activation/deactivation once per transition, and clean up on deactivation. Simple nodes need no such contract.",
+      "check": "Observe initial inactive behavior and applicable processing/input, exercise early activation before initialization with documented reject/defer behavior, repeated activate/deactivate, interrupted activation and deactivation cleanup; confirm stable state, hook ordering and exactly-once hooks per completed transition."
+    },
+    {
+      "id": "godot-multiplayer-state-authority",
+      "title": "Separate multiplayer state authority and replication from presentation",
+      "tags": [
+        "godot",
+        "optional",
+        "multiplayer",
+        "ownership"
+      ],
+      "appliesWhen": {
+        "anyOf": [
+          "godot-replicated-state"
+        ],
+        "noneOf": [
+          "godot-nonreplicated-state"
+        ]
+      },
+      "result": "For replicated game state, identify the authorized writer or authority and fields, the replication boundary, and any separate local prediction or derived presentation. Presentation consumes snapshots or events and does not accidentally write authoritative state; ordinary nonreplicated local presentation stays local. This is not a general anti-cheat requirement.",
+      "check": "For the actual replicated fields, exercise an authorized state change, observer presentation update and attempted unintended presentation write; compare the authoritative and observed state on the applicable peer or controlled authority fixture."
+    },
+    {
+      "id": "godot-editor-authoring-isolation",
+      "title": "Keep authoring-only tools out of ordinary runtime and export",
+      "tags": [
+        "godot",
+        "conditional",
+        "editor",
+        "export"
+      ],
+      "appliesWhen": {
+        "anyOf": [
+          "godot-editor-authoring-tool"
+        ],
+        "noneOf": [
+          "godot-runtime-only"
+        ]
+      },
+      "result": "When an editor-only tool authors fixed scene structure, persist serialized scenes/resources and inspectable references so the ordinary runtime uses saved artifacts without that authoring tool. Isolate authoring-only scripts, assets and dependencies from the runtime/export; @tool alone is not an export boundary. Runtime procedural maps, spawning and other legitimate dynamic behavior remain allowed.",
+      "check": "Inspect the saved authored scene and references without invoking the authoring tool, inspect the actual target export/package inventory for authoring-only dependencies, and run an ordinary runtime smoke using the saved artifacts without the authoring tool."
     }
   ],
   "profiles": [
-    { "name": "batch-job", "conditions": ["long-running"] },
-    { "name": "short-helper", "conditions": ["trivial-short"] }
+    {
+      "name": "batch-job",
+      "conditions": [
+        "long-running"
+      ]
+    },
+    {
+      "name": "short-helper",
+      "conditions": [
+        "trivial-short"
+      ]
+    },
+    {
+      "name": "godot-component",
+      "conditions": [
+        "godot-authored-dependencies",
+        "godot-instance-mutable-resource",
+        "godot-observable-state-transition"
+      ]
+    },
+    {
+      "name": "godot-editor-authoring",
+      "conditions": [
+        "godot-editor-authoring-tool"
+      ]
+    },
+    {
+      "name": "godot-activatable",
+      "conditions": [
+        "godot-explicit-activation-lifecycle"
+      ]
+    },
+    {
+      "name": "godot-multiplayer",
+      "conditions": [
+        "godot-replicated-state"
+      ]
+    }
   ]
 }

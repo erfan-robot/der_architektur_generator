@@ -29,8 +29,8 @@ const rule = (id: string) => ({
   result: "R",
 });
 
-Deno.test("shipped library has one rule with explicit relevance", () => {
-  equal(library.rules.length, 1);
+Deno.test("shipped library preserves the original recovery rule and profiles", () => {
+  equal(library.rules.length, 7);
   equal(ids(["expensive"]), ["resumable-long-process"]);
   equal(ids(["long-running"]), ["resumable-long-process"]);
   equal(ids(["trivial-short"]), []);
@@ -124,4 +124,201 @@ Deno.test("CLI selects from the default library and fails on bad input", async (
   );
   equal((await cli(["select", "--when", "nope"])).code, 2);
   equal((await cli(["list", "--library", "README.md"])).code, 2);
+});
+
+const godotCore = [
+  "godot-authored-dependencies",
+  "godot-instance-resource-ownership",
+  "godot-observable-state-transition",
+];
+const allGodot = [
+  "godot-activatable-component",
+  "godot-authored-dependencies",
+  "godot-editor-authoring-isolation",
+  "godot-instance-resource-ownership",
+  "godot-multiplayer-state-authority",
+  "godot-observable-state-transition",
+];
+const selected = (profile: string, conditions: string[] = []) =>
+  queryRules(library, "select", { profile, conditions }).rules.map((r) => r.id);
+
+Deno.test("Godot core profile selects exactly three scoped rules", () => {
+  equal(selected("godot-component"), godotCore);
+  equal(ids(["godot-authored-dependencies"]), [godotCore[0]]);
+  equal(ids(["godot-instance-mutable-resource"]), [godotCore[1]]);
+  equal(ids(["godot-observable-state-transition"]), [godotCore[2]]);
+  equal(
+    queryRules(library, "list", { tags: ["godot"] }).rules.map((r) => r.id),
+    allGodot,
+  );
+  equal(
+    queryRules(library, "list", { tags: ["godot", "core"] }).rules.map((r) =>
+      r.id
+    ),
+    godotCore,
+  );
+});
+
+Deno.test("Godot lifecycle, multiplayer and authoring are independently selected", () => {
+  equal(selected("godot-activatable"), ["godot-activatable-component"]);
+  equal(selected("godot-multiplayer"), ["godot-multiplayer-state-authority"]);
+  equal(selected("godot-editor-authoring"), [
+    "godot-editor-authoring-isolation",
+  ]);
+  equal(selected("godot-component", ["godot-explicit-activation-lifecycle"]), [
+    "godot-activatable-component",
+    ...godotCore,
+  ]);
+  equal(
+    queryRules(library, "list", { tags: ["godot", "optional"] }).rules.map((
+      r,
+    ) => r.id),
+    [
+      "godot-activatable-component",
+      "godot-multiplayer-state-authority",
+    ],
+  );
+  equal(
+    queryRules(library, "list", { tags: ["godot", "conditional"] }).rules.map((
+      r,
+    ) => r.id),
+    [
+      "godot-editor-authoring-isolation",
+    ],
+  );
+});
+
+Deno.test("Godot exclusions win only for the corresponding scoped rule", () => {
+  equal(
+    selected("godot-component", ["godot-runtime-composition-only"]),
+    godotCore.slice(1),
+  );
+  equal(selected("godot-component", ["godot-immutable-resource-only"]), [
+    godotCore[0],
+    godotCore[2],
+  ]);
+  equal(
+    selected("godot-component", ["godot-local-state-only"]),
+    godotCore.slice(0, 2),
+  );
+  equal(selected("godot-activatable", ["godot-simple-node-no-activation"]), []);
+  equal(selected("godot-multiplayer", ["godot-nonreplicated-state"]), []);
+  equal(selected("godot-editor-authoring", ["godot-runtime-only"]), []);
+  equal(
+    ids([
+      "godot-runtime-composition-only",
+      "godot-immutable-resource-only",
+      "godot-local-state-only",
+    ]),
+    [],
+  );
+  equal(ids(["expensive", "godot-runtime-only"]), ["resumable-long-process"]);
+});
+
+Deno.test("Godot CLI list, scoped profiles, combination and local override file", async () => {
+  const cli = (args: string[]) =>
+    new Deno.Command(Deno.execPath(), {
+      args: [
+        "run",
+        "--no-lock",
+        "--no-npm",
+        "--no-remote",
+        "--allow-read",
+        "bin/rules.ts",
+        ...args,
+      ],
+    }).output();
+  const report = async (args: string[]) => {
+    const out = await cli(args);
+    equal(out.code, 0);
+    const parsed = JSON.parse(new TextDecoder().decode(out.stdout));
+    equal(parsed.schemaVersion, 1);
+    equal(parsed.advisory, true);
+    return parsed.rules.map((r: { id: string }) => r.id);
+  };
+  equal(await report(["list", "--tag", "godot"]), allGodot);
+  equal(await report(["select", "--profile", "godot-component"]), godotCore);
+  equal(await report(["select", "--profile", "godot-editor-authoring"]), [
+    "godot-editor-authoring-isolation",
+  ]);
+  equal(await report(["select", "--profile", "godot-activatable"]), [
+    "godot-activatable-component",
+  ]);
+  equal(await report(["select", "--profile", "godot-multiplayer"]), [
+    "godot-multiplayer-state-authority",
+  ]);
+  equal(
+    await report([
+      "select",
+      "--profile",
+      "godot-component",
+      "--when",
+      "godot-runtime-composition-only",
+    ]),
+    godotCore.slice(1),
+  );
+  equal(
+    await report([
+      "select",
+      "--profile",
+      "godot-component",
+      "--when",
+      "godot-replicated-state",
+    ]),
+    [
+      ...godotCore.slice(0, 2),
+      "godot-multiplayer-state-authority",
+      godotCore[2],
+    ],
+  );
+  const markdown = await cli([
+    "select",
+    "--profile",
+    "godot-activatable",
+    "--format",
+    "markdown",
+  ]);
+  equal(markdown.code, 0);
+  equal(
+    new TextDecoder().decode(markdown.stdout).includes(
+      "Architecture rules (advisory)",
+    ),
+    true,
+  );
+
+  const local = await Deno.makeTempFile({
+    prefix: "local-rules-",
+    suffix: ".json",
+  });
+  try {
+    await Deno.writeTextFile(
+      local,
+      JSON.stringify({
+        schemaVersion: 1,
+        rules: [rule("local-rule")],
+        profiles: [{ name: "local-only", conditions: ["x"] }],
+      }),
+    );
+    equal(await report(["list", "--library", local]), ["local-rule"]);
+    equal(
+      await report(["select", "--library", local, "--profile", "local-only"]),
+      ["local-rule"],
+    );
+    equal(
+      (await cli([
+        "select",
+        "--library",
+        local,
+        "--profile",
+        "godot-component",
+      ])).code,
+      2,
+    );
+    equal(
+      (await cli(["select", "--library", local, "--when", "expensive"])).code,
+      2,
+    );
+  } finally {
+    await Deno.remove(local);
+  }
 });
