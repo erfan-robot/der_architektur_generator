@@ -117,6 +117,12 @@ revision-local, not stable across edits.
 
 [Initial Plantool context measurement](docs/TYPE-SCRIPT-ANALYSIS.md).
 
+## Architecture rules (advisory)
+
+`deno task rules select --when expensive --format markdown` lists planning rules
+for conditions you select explicitly. See
+[Architecture rules](docs/ARCHITECTURE-RULES.md).
+
 ## Outputs
 
 | File              | Content                                                                 |

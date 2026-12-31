@@ -3,8 +3,9 @@
   "tasks": {
     "plan:setup": "git submodule update --init --depth=1 -- tools/plantool",
     "plan": "deno run --no-config --no-lock --no-npm --no-remote --allow-read --allow-write --allow-env --allow-sys --allow-run=git --allow-net=127.0.0.1,localhost tools/plantool/bin/plantool.ts",
-    "check": "deno check --no-lock --no-npm --no-remote mod.ts bin/architecture.ts tests/graph.test.ts tests/integration.test.ts tests/render.test.ts tools/build_pages.ts",
-    "test": "deno task check && deno test --no-lock --no-npm --no-remote --allow-read --allow-write --allow-run=git,deno tests/graph.test.ts tests/integration.test.ts tests/render.test.ts",
+    "check": "deno check --no-lock --no-npm --no-remote mod.ts bin/architecture.ts tests/graph.test.ts tests/integration.test.ts tests/render.test.ts tests/rules.test.ts bin/rules.ts tools/build_pages.ts",
+    "test": "deno task check && deno test --no-lock --no-npm --no-remote --allow-read --allow-write --allow-run=git,deno tests/graph.test.ts tests/integration.test.ts tests/render.test.ts tests/rules.test.ts",
+    "rules": "deno run --no-lock --no-npm --no-remote --allow-read bin/rules.ts",
     "generate": "deno run --no-lock --no-npm --no-remote --allow-read --allow-write --allow-run=git bin/architecture.ts",
     "demo": "deno task generate generate --project . --config fixtures/demo/config.json --out dist/demo-architecture",
     "plan:roadmap": "deno run --no-config --no-lock --no-npm --no-remote --allow-read --allow-write=dist --allow-env=GITHUB_SHA --allow-sys tools/plantool/tools/export-pages.ts",

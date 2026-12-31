@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "resumable-long-process",
+      "title": "Make expensive or long-running processes resumable",
+      "tags": ["planning", "recovery"],
+      "appliesWhen": {
+        "anyOf": ["expensive", "long-running"],
+        "noneOf": ["trivial-short"]
+      },
+      "result": "Consider independent steps, or a minimum number of meaningful serialized checkpoints, so that recovery does not recompute completed work.",
+      "check": "Interrupt the process after a completed step, restart it, and confirm that the completed work is reused."
+    }
+  ],
+  "profiles": [
+    { "name": "batch-job", "conditions": ["long-running"] },
+    { "name": "short-helper", "conditions": ["trivial-short"] }
+  ]
+}
