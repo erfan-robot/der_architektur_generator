@@ -5,3 +5,4 @@ export * from "./src/git.ts";
 export * from "./src/render.ts";
 export * from "./src/output.ts";
 export * from "./src/server-profile.ts";
+export * from "./src/rules.ts";
